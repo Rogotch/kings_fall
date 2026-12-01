@@ -33,6 +33,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	container.bind(MapDisplayer)                 .from_instance(battle.displayer)
 	container.bind(BattleSceneParameters)        .from_instance(battle.scene_parameters)
 	container.bind(SkillsVFXPlayer)              .from_instance(battle.vfx_player)
+	container.bind(TimersProvider)               .from_instance(battle.timers_provider)
 	
 	container.bind(SERVICE_BATTLE_INITIATIVE)    .as_single()
 	container.bind(SERVICE_MOVE)                 .as_single()

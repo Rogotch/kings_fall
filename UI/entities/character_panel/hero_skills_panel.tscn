@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b86e7pjidbp3r"]
+
+[ext_resource type="Script" uid="uid://bisssvn8nqiuk" path="res://Scripts/UI/entities/character_panel/skills_hero_panel.gd" id="1_p5nmc"]
+[ext_resource type="PackedScene" uid="uid://cu6kg88ctk8oq" path="res://UI/entities/character_panel/avatar.tscn" id="2_raat6"]
+[ext_resource type="PackedScene" uid="uid://b1i4po7kngi7y" path="res://UI/entities/character_panel/skills_container.tscn" id="3_4s2hi"]
+
+[node name="skills_panel" type="MarginContainer" unique_id=121994075 node_paths=PackedStringArray("avatar", "skills_container", "box")]
+offset_right = 120.0
+offset_bottom = 88.0
+size_flags_horizontal = 3
+script = ExtResource("1_p5nmc")
+avatar = NodePath("box/avatar")
+skills_container = NodePath("box/skills_container")
+box = NodePath("box")
+
+[node name="box" type="HBoxContainer" parent="." unique_id=1920283221]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="avatar" parent="box" unique_id=1048137294 instance=ExtResource("2_raat6")]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="skills_container" parent="box" unique_id=1962982995 instance=ExtResource("3_4s2hi")]
+layout_mode = 2
+
+[connection signal="skill_input_toggled" from="box/skills_container" to="." method="_on_skills_container_skill_input_toggled"]
+[connection signal="skill_mouse_entered" from="box/skills_container" to="." method="_on_skills_container_skill_mouse_entered"]
+[connection signal="skill_mouse_exited" from="box/skills_container" to="." method="_on_skills_container_skill_mouse_exited"]

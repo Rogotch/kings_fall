@@ -21,6 +21,12 @@ var field_displayer : FieldDrawer:
 	get:
 		return displayer.field_displayer
 
+var events          : BattleEvents:
+	set(value):
+		return
+	get:
+		return input_sm.events
+
 func _init(
 		_input_sm      : SMBattleInput,
 		_input_service : InputListener,
@@ -198,6 +204,7 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 		super.Enter()
 		show_potential_targets(skills_manager.base_skill)
 		show_move_area()
+		focus_cell(input_service.focused_cell)
 		pass
 	
 	func Exit()   -> void:
@@ -268,6 +275,13 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 		skill.EndFocus()
 		pass
 	
+	func action_canceled() -> void:
+		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS)
+		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED)
+		events.cancel.emit()
+		input_sm.SelectCellSingleBase(character)
+		pass
+	
 	func focus_cell(cell : Vector2i)  -> void:
 		if  can_use_skill(skill, cell):
 			skill_context = skill.FocusCell(cell)
@@ -277,6 +291,7 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 	
 	func select_cell(cell : Vector2i) -> void:
 		if can_use_skill(skill, cell):
+			events.skill_used.emit(skill.skill.tag)
 			state_machine.Attack(skill, cell)
 		unfocus_cell(cell)
 		pass

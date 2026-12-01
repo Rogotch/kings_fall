@@ -1,5 +1,5 @@
 class_name DamageContext
-extends    Resource
+extends    RefCounted
 
 var source_character : BaseCharacter
 var value            : int

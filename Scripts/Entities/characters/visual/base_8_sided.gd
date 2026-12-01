@@ -38,8 +38,11 @@ func get_state_by_anim_name(anim_name : String) -> ANIMATION_STATE:
 	return STATES_ANIM_NAMES.keys()[index]
 	pass
 
-func SetState(new_state : ANIMATION_STATE) -> void:
-	playback.travel(STATES_ANIM_NAMES[new_state])
+func SetState(new_state : ANIMATION_STATE, instant : bool = false) -> void:
+	if instant:
+		playback.start(STATES_ANIM_NAMES[new_state], true)
+	else:
+		playback.travel(STATES_ANIM_NAMES[new_state])
 	#set_spritelist(new_state)
 	pass
 

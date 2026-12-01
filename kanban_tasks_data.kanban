@@ -45,7 +45,7 @@
 			"uuid": "61497d9d-b14c-4775-bba3-b2003b9609ff",
 			"title": "INPROG",
 			"tasks": [
-				"46a7639e-da8f-49bc-8133-456ce1ec5b21"
+				"7540f5ae-88d7-45b2-9b89-4ec4270f48ea"
 			]
 		},
 		{
@@ -55,7 +55,8 @@
 				"a31589bc-fe9a-476b-9650-3f0b1bca559b",
 				"9e618f52-9622-4ba4-8f1b-b8d5cac8cd57",
 				"cb7deb08-24b3-4c83-a399-7d36728a1654",
-				"a8094852-780d-4661-aa26-9f6d16c65354"
+				"a8094852-780d-4661-aa26-9f6d16c65354",
+				"46a7639e-da8f-49bc-8133-456ce1ec5b21"
 			]
 		},
 		{
@@ -264,6 +265,13 @@
 			"uuid": "b165a20a-69fe-4417-8ead-10978679828e",
 			"title": "Добавить сущность героя",
 			"description": "Сущность героя. Пока должна хранить только список абилок и, возможно, Visual component \n",
+			"category": "faaeab66-a59c-484c-8245-9069e5b516b6",
+			"steps": []
+		},
+		{
+			"uuid": "7540f5ae-88d7-45b2-9b89-4ec4270f48ea",
+			"title": "Сделать State Machine интерфейса",
+			"description": "Перенести логику с Character panels на states",
 			"category": "faaeab66-a59c-484c-8245-9069e5b516b6",
 			"steps": []
 		}

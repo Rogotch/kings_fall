@@ -4,5 +4,5 @@ extends    ArcaNodeContext
 
 @export var round_label: BattleRoundLabel
 
-@export var character_panels               : Array[BattleCharacterPanel]
+@export var character_panels               : Array[SkillsPanel]
 @export var scene_pathes_battle_interface  : ScenePathesBattleInterface

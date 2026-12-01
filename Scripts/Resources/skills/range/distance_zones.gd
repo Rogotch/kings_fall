@@ -1,2 +1,2 @@
 class_name SkillRangeDistanceZones
-extends SkillRangeBase
+extends    SkillRangeBase

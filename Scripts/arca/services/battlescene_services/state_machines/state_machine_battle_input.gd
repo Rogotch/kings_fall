@@ -7,22 +7,26 @@ var current_state    : StatesBattleInput
 var input_service    : InputListener
 var move_system      : BattleMoveSystem
 var displayer        : MapDisplayer
+var events           : BattleEvents
 
 static func get_dependencies() -> Array:
 	return [
 			InputListener,
 			BattleMoveSystem,
 			MapDisplayer,
+			BattleEvents,
 		]
 
 func _init(
 		_input_service : InputListener,
 		_move_system   : BattleMoveSystem,
-		_displayer     : MapDisplayer
+		_displayer     : MapDisplayer,
+		_events        : BattleEvents,
 	) -> void:
 	input_service = _input_service
 	move_system   = _move_system
 	displayer     = _displayer
+	events        = _events
 	pass
 
 func change_current_input(new_input_state : StatesBattleInput) -> void:

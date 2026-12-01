@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://b3ke8vmviy0g2" path="res://Resources/battle_grid_parameters/cells/move_point.tres" id="14_mkbjm"]
 [ext_resource type="Resource" uid="uid://db8r8wquhcktu" path="res://Resources/battle_grid_parameters/cells/move_zone.tres" id="15_625yh"]
 [ext_resource type="Resource" uid="uid://crd83v5d2gs4p" path="res://Resources/battle_grid_parameters/cells/attack_zone_focus.tres" id="16_fqit6"]
+[ext_resource type="Script" uid="uid://dia8p81ilu3sl" path="res://Scripts/Entities/instruments/timers_provider.gd" id="17_i30ph"]
 [ext_resource type="Resource" uid="uid://7bsgxi8ef0hn" path="res://Resources/battle_grid_parameters/cells/attack_zone_range.tres" id="17_vllr3"]
 [ext_resource type="Resource" uid="uid://c7tu1pxe6phi5" path="res://Resources/battle_grid_parameters/cells/attack_targets_potential.tres" id="18_3toe2"]
 [ext_resource type="Resource" uid="uid://75cknnbpmgej" path="res://Resources/battle_grid_parameters/cells/attack_targets_selected.tres" id="19_38up8"]
@@ -493,13 +494,13 @@ sources/0 = SubResource("TileSetAtlasSource_6bfml")
 script = ExtResource("1_ejxvy")
 battle_context = NodePath("Context")
 
-[node name="Context" type="Node" parent="." unique_id=1886788445 node_paths=PackedStringArray("scene_pathes", "displayer", "scene_parameters", "vfx_player")]
+[node name="Context" type="Node" parent="." unique_id=1886788445 node_paths=PackedStringArray("scene_pathes", "displayer", "scene_parameters", "vfx_player", "timers_provider")]
 script = ExtResource("2_kps5m")
 scene_pathes = NodePath("../Pathes")
 displayer = NodePath("../main_map/grid_displayer")
 scene_parameters = NodePath("../Parameters")
-vfx_player = NodePath("../main_map/VFXPlayer")
-scope_mode = null
+vfx_player = NodePath("../VFXPlayer")
+timers_provider = NodePath("../TimersProvider")
 installers_path = Array[String](["uid://l8b0aaa0ml1i", "uid://dnip0wxkyg38n", "uid://bn2ykdswolt7f"])
 metadata/_custom_type_script = "uid://l4sx0duq733s"
 
@@ -517,6 +518,10 @@ cells_drawer_parameters = SubResource("Resource_ex51q")
 grid_displayer = NodePath("../main_map/grid_displayer")
 metadata/_custom_type_script = "uid://cxtohpgxebqib"
 
+[node name="TimersProvider" type="Node" parent="." unique_id=1671329638]
+script = ExtResource("17_i30ph")
+metadata/_custom_type_script = "uid://dia8p81ilu3sl"
+
 [node name="main_map" type="TileMapLayer" parent="." unique_id=977545984]
 tile_set = SubResource("TileSet_lxrbl")
 
@@ -526,11 +531,11 @@ script = ExtResource("22_2g88e")
 [node name="focus_zones_map" type="TileMapLayer" parent="main_map" unique_id=1587445370]
 tile_set = SubResource("TileSet_egjww")
 
-[node name="VFXPlayer" type="Node2D" parent="main_map" unique_id=1382342037]
-script = ExtResource("23_vkh57")
-
 [node name="characters" type="Node2D" parent="." unique_id=1717323850]
 y_sort_enabled = true
+
+[node name="VFXPlayer" type="Node2D" parent="." unique_id=1382342037]
+script = ExtResource("23_vkh57")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1409351287]
 position = Vector2(-18, 72)

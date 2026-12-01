@@ -14,6 +14,13 @@
 [sub_resource type="Resource" id="Resource_lq6ai"]
 script = ExtResource("4_epdkf")
 vfx_scene = "uid://xsl2cc5ba8ym"
+playing_target = 1
+delay_to_hit = 0.2
+randomed_delay = true
+delay_rand_to = 0.2
+randomed_speed_scale = true
+speed_scale_rand_from = 0.9
+speed_scale_rand_to = 1.1
 metadata/_custom_type_script = "uid://dsmep11l0d54p"
 
 [sub_resource type="Resource" id="Resource_w2j7e"]
@@ -29,6 +36,7 @@ metadata/_custom_type_script = "uid://dbfx76tsglpk6"
 [sub_resource type="Resource" id="Resource_ls6hx"]
 script = ExtResource("5_epdkf")
 max_distance = 2
+min_distance = -1
 target_type = SubResource("Resource_m8seu")
 metadata/_custom_type_script = "uid://dl3r6xhlctlm"
 

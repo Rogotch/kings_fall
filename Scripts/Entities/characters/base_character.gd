@@ -79,3 +79,7 @@ func disable_character() -> void:
 	input_pickable = false
 	collision.disabled = true
 	pass
+
+func GetPosition() -> Vector2i:
+	return move_service.map_position
+	pass

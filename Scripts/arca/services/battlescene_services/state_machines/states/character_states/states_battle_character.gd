@@ -148,7 +148,11 @@ class Hurt    extends StatesBaseCharacter:
 	
 	func Enter()  -> void:
 		super.Enter()
-		visual.SetState(BaseCharacterVisual.ANIMATION_STATE.HURT)
+		deal_damage()
+		pass
+	
+	func deal_damage() -> void:
+		visual.SetState(BaseCharacterVisual.ANIMATION_STATE.HURT, true)
 		parameters.Hurt(damage)
 		# TODO Добавить реакцию?
 		pass

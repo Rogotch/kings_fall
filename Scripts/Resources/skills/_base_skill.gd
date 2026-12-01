@@ -17,7 +17,7 @@ extends Resource
 @export var char_animation_key : BaseCharacterVisual.ANIMATION_STATE
 @export var skill_range        : SkillRangeBase
 @export var targeting          : TargetingBaseSkill
-@export var mechanics          : Array[BaseSkillMechanic]
+@export var mechanics          : Array[MechanicBaseSkill]
 
 func GetNameKey() -> String:
 	return "ABILITY_NAME_KEY_" + tag.to_upper()

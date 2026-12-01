@@ -1,4 +1,4 @@
-class_name SkillsPanel
+class_name SkillsBox
 extends MarginContainer
 
 signal skill_input_toggled(toggled : bool, index : int)
