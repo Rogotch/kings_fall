@@ -6,11 +6,11 @@ var parent_node : Node2D
 
 static func get_inject_dependencies() -> Array:
 	return [
-		BattleScenePathes,
+		ScenePathesBattle,
 	]
 	pass
 
-func inject_dependencies(pathes : BattleScenePathes) -> void:
+func inject_dependencies(pathes : ScenePathesBattle) -> void:
 	parent_node = pathes.characters_node
 	pass
 

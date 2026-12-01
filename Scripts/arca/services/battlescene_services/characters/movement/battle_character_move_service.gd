@@ -27,13 +27,13 @@ func get_aviable_move_cells() -> Array[Vector2i]:
 	pass
 
 func place_on_position(new_position : Vector2i) -> void:
-	MoveSystem.set_character_on_cell(body, new_position)
+	MoveSystem.SetCharacterOnCell(body, new_position)
 	map_position = new_position
 	set_body_on_cell(new_position)
 	pass
 
 func set_body_on_cell(cell : Vector2i) -> void:
-	body.global_position = MoveSystem.get_position_by_map(cell)
+	body.global_position = MoveSystem.GetPositionByMap(cell)
 	pass
 
 func move_to_cell(to_cell : Vector2i, speed_override : float = speed) -> void:
@@ -49,12 +49,12 @@ func move_alongside_path(to_cell : Vector2i, cells_speed : int, speed_override :
 	pass
 
 func build_path(from_cell : Vector2i, to_cell : Vector2i, cells_speed : int) -> Array[Vector2i]:
-	return MoveSystem.get_path_by_speed(from_cell, to_cell, cells_speed)
+	return MoveSystem.GetPathBySpeed(from_cell, to_cell, cells_speed)
 	pass
 
 func step_on_cell(cell : Vector2i) -> void:
 	steped_on_cell.emit(cell)
-	MoveSystem.change_character_cell(map_position, cell)
+	MoveSystem.ChangeCharacterCell(map_position, cell)
 	map_position = cell
 	pass
 

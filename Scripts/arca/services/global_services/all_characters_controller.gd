@@ -5,6 +5,7 @@ signal character_died(character : BaseCharacter)
 
 var spawner           : CharactersFactory
 var battle_params     : BattleSceneParameters
+var battle_service    : BattleService
 
 var characters_all    : Array[BaseCharacter]
 var characters_player : Array[BaseCharacter]
@@ -14,19 +15,22 @@ static func get_dependencies() -> Array:
 	return [
 			CharactersFactory,
 			BattleSceneParameters,
+			BattleService,
 		]
 
 func _init(
 		characters_spawner  : CharactersFactory,
 		battle_parameters   : BattleSceneParameters,
+		battle              : BattleService,
 	) -> void:
-	spawner       = characters_spawner
-	battle_params = battle_parameters
+	spawner        = characters_spawner
+	battle_params  = battle_parameters
+	battle_service = battle
 	pass
 
 func spawn_squads_by_params() -> void:
-	spawn_squads(battle_params.squad_player, true)
-	spawn_squads(battle_params.squad_enemy, false)
+	spawn_squads(battle_service.squad_player, true)
+	spawn_squads(battle_service.squad_enemy, false)
 	pass
 
 func spawn_squads(squad : SquadData, is_player : bool) -> void:

@@ -1,7 +1,6 @@
 extends ArcaInstaller
 
 # Global services
-const SERVICE_BATTLE                := preload("uid://ck1wa0af6cmcu")
 const SERVICE_BATTLE_INITIATIVE     := preload("uid://bb5ndvirp27sv")
 const SERVICE_MOVE                  := preload("uid://dmuqidyrvwv7q")
 const ALL_CHARACTERS_CONTROLLER     := preload("uid://cjhlw8ty5mp2b")
@@ -30,11 +29,11 @@ const BATTLE_INTERFACE              := preload("uid://cx262tev6qwf0")
 func install(container: ArcaContainer, ctx) -> void:
 	var battle : ContextBattle    = ctx as ContextBattle
 	var bridge : DataBridgeBattle = container.resolve(DataBridgeBattle)
-	container.bind(BattleScenePathes)            .from_instance(battle.scene_pathes)
+	container.bind(ScenePathesBattle)            .from_instance(battle.scene_pathes)
 	container.bind(MapDisplayer)                 .from_instance(battle.displayer)
 	container.bind(BattleSceneParameters)        .from_instance(battle.scene_parameters)
+	container.bind(SkillsVFXPlayer)              .from_instance(battle.vfx_player)
 	
-	container.bind(SERVICE_BATTLE)               .as_single()
 	container.bind(SERVICE_BATTLE_INITIATIVE)    .as_single()
 	container.bind(SERVICE_MOVE)                 .as_single()
 	container.bind(ALL_CHARACTERS_CONTROLLER)    .as_single()
@@ -59,6 +58,7 @@ func install(container: ArcaContainer, ctx) -> void:
 		return listener)
 	
 	container.inject(battle.displayer)
+	container.inject(battle.vfx_player)
 	container.inject(bridge)
 	
 	#container.bind(DataProvider)               .from_instance(DATA_PROVIDER_BATTLE.new(container))

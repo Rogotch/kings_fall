@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://xsl2cc5ba8ym"]
+
+[ext_resource type="Texture2D" uid="uid://lyy85ls5iqrl" path="res://Sprites/External/lightning-vfx/lightining1-Sheet.png" id="1_rhvjd"]
+[ext_resource type="Script" uid="uid://dfpb6n5snaaw7" path="res://Scripts/Entities/entities/effect.gd" id="1_tlphi"]
+[ext_resource type="Texture2D" uid="uid://iglywt862nmj" path="res://Sprites/External/lightning-vfx/lightining3-Sheet.png" id="2_tlphi"]
+
+[sub_resource type="Animation" id="Animation_pw88x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("light:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ground:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("light:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6aeoh"]
+resource_name = "run"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("light:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 0, 4, 1, 2, 3, 1, 2, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ground:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05, 0.15, 0.25, 0.35, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("light:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Hitted"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qs7fc"]
+_data = {
+&"RESET": SubResource("Animation_pw88x"),
+&"run": SubResource("Animation_6aeoh")
+}
+
+[node name="effect" type="Node2D" unique_id=1848547705 node_paths=PackedStringArray("player")]
+script = ExtResource("1_tlphi")
+player = NodePath("player")
+
+[node name="light" type="Sprite2D" parent="." unique_id=733654296]
+position = Vector2(0, -30)
+texture = ExtResource("1_rhvjd")
+hframes = 6
+
+[node name="ground" type="Sprite2D" parent="." unique_id=831980912]
+scale = Vector2(1, 0.5)
+texture = ExtResource("2_tlphi")
+hframes = 5
+
+[node name="player" type="AnimationPlayer" parent="." unique_id=1475942013]
+libraries/ = SubResource("AnimationLibrary_qs7fc")
+
+[connection signal="animation_finished" from="player" to="." method="_on_player_animation_finished"]

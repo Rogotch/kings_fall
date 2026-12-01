@@ -6,7 +6,7 @@ extends RefCounted
 
 var body          : BaseCharacter
 #var MoveSystem   : BattleMoveSystem
-var state_machine : CharacterStateMachine
+var state_machine : SMCharacter
 var move_service  : BattleCharacterMoveService:
 	get:
 		if body == null:

@@ -7,8 +7,8 @@ static func get_inject_dependencies() -> Array:
 	return [BattleMoveSystem]
 
 func get_time_to_move(from_cell : Vector2i, to_cell : Vector2i, speed_override : float = speed) -> float:
-	var start_point  : Vector2 = MoveSystem.get_position_by_map(from_cell)
-	var target_point : Vector2 = MoveSystem.get_position_by_map(to_cell)
+	var start_point  : Vector2 = MoveSystem.GetPositionByMap(from_cell)
+	var target_point : Vector2 = MoveSystem.GetPositionByMap(to_cell)
 	var distance     : float   = start_point.distance_to(target_point)
 	return distance / speed_override
 	pass
@@ -17,8 +17,8 @@ func get_time_to_move(from_cell : Vector2i, to_cell : Vector2i, speed_override :
 	#pass
 
 func move_to_neighbor_cell(from_cell : Vector2i, to_cell : Vector2i, speed_override : float = speed) -> void:
-	var start_point  : Vector2 = MoveSystem.get_position_by_map(from_cell)
-	var target_point : Vector2 = MoveSystem.get_position_by_map(to_cell)
+	var start_point  : Vector2 = MoveSystem.GetPositionByMap(from_cell)
+	var target_point : Vector2 = MoveSystem.GetPositionByMap(to_cell)
 	var time         : float   = get_time_to_move(from_cell, to_cell, speed_override)
 	
 	if tween != null:
@@ -52,8 +52,8 @@ func move_alongside_path(to_cell : Vector2i, cells_speed : int, speed_override :
 	pass
 
 func set_tween_move_to_cell(set_tween : Tween, from_cell : Vector2i, to_cell : Vector2i, speed_override : float = speed) -> void:
-	var start_point  : Vector2 = MoveSystem.get_position_by_map(from_cell)
-	var target_point : Vector2 = MoveSystem.get_position_by_map(to_cell)
+	var start_point  : Vector2 = MoveSystem.GetPositionByMap(from_cell)
+	var target_point : Vector2 = MoveSystem.GetPositionByMap(to_cell)
 	var time         : float   = get_time_to_move(from_cell, to_cell, speed_override)
 	
 	set_tween.tween_callback(set_move_direction.bind(start_point.direction_to(target_point)))

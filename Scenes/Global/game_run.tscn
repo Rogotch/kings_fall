@@ -4,10 +4,33 @@
 [ext_resource type="Script" uid="uid://dyhtxgt2dnwbk" path="res://Scripts/Scenes/Global/game_run.gd" id="1_umnxx"]
 [ext_resource type="Script" uid="uid://ckprp3md1fgpn" path="res://Scripts/Classes/configns/run_configs/run_configs_node.gd" id="2_khkeu"]
 [ext_resource type="Resource" uid="uid://p7o63jiip6ul" path="res://Resources/configs/run_configs/UIConfig.tres" id="3_22ux5"]
+[ext_resource type="Script" uid="uid://b08oh02spmr2w" path="res://Scripts/Resources/data/squad_data.gd" id="4_0xerq"]
+[ext_resource type="Script" uid="uid://doabrw0qfs24h" path="res://Scripts/Resources/data/character_data.gd" id="5_4hb4o"]
+[ext_resource type="Script" uid="uid://b3j0bgq8bm6ke" path="res://Scripts/Entities/instruments/next_battle_params.gd" id="5_gp5da"]
+[ext_resource type="Resource" uid="uid://bd3pmtayc82u5" path="res://Resources/characters/test_character.tres" id="6_qbip7"]
 
-[node name="game_run" type="Node" unique_id=1141958123 node_paths=PackedStringArray("run_context")]
+[sub_resource type="Resource" id="Resource_2smwj"]
+script = ExtResource("4_0xerq")
+squad_members = Array[ExtResource("5_4hb4o")]([ExtResource("6_qbip7")])
+metadata/_custom_type_script = "uid://b08oh02spmr2w"
+
+[sub_resource type="Resource" id="Resource_i30ph"]
+script = ExtResource("4_0xerq")
+squad_members = Array[ExtResource("5_4hb4o")]([ExtResource("6_qbip7")])
+metadata/_custom_type_script = "uid://b08oh02spmr2w"
+
+[sub_resource type="Resource" id="Resource_qvrhe"]
+script = ExtResource("5_gp5da")
+scene_path = "uid://bpq23qr58akpv"
+enemy = SubResource("Resource_2smwj")
+player = SubResource("Resource_i30ph")
+metadata/_custom_type_script = "uid://b3j0bgq8bm6ke"
+
+[node name="game_run" type="Node" unique_id=1141958123 node_paths=PackedStringArray("run_context", "run_configs")]
 script = ExtResource("1_umnxx")
 run_context = NodePath("ContextGameRun")
+run_configs = NodePath("run_configs")
+battle_parameters = SubResource("Resource_qvrhe")
 
 [node name="run_configs" type="Node" parent="." unique_id=1661928377]
 script = ExtResource("2_khkeu")

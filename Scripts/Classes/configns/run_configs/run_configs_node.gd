@@ -2,4 +2,4 @@
 class_name RunConfigsNode
 extends Node
 
-@export var UIConfig: RunConfigsUI
+@export var UIConfig          : RunConfigsUI

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cws2rlxhi1uun"
+
+[deps]
+
+files=["res://GDD/Game design template/Level summaries/Levels.Mechanics needed.translation", "res://GDD/Game design template/Level summaries/Levels.Obstacles.translation", "res://GDD/Game design template/Level summaries/Levels.Setting.translation", "res://GDD/Game design template/Level summaries/Levels.Description.translation"]
+
+source_file="res://GDD/Game design template/Level summaries/Levels.csv"
+dest_files=["res://GDD/Game design template/Level summaries/Levels.Mechanics needed.translation", "res://GDD/Game design template/Level summaries/Levels.Obstacles.translation", "res://GDD/Game design template/Level summaries/Levels.Setting.translation", "res://GDD/Game design template/Level summaries/Levels.Description.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

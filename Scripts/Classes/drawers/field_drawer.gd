@@ -21,7 +21,7 @@ func set_battlefield_parameters(params : BattleFieldParameters) -> void:
 	pass
 
 func inject_dependencies(
-		pathes_node        : BattleScenePathes,
+		pathes_node        : ScenePathesBattle,
 		displayer          : MapDisplayer,
 		battlefield_params : BattleFieldParameters,
 		params             : FieldDrawerParameters,

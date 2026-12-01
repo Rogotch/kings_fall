@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://cx262tev6qwf0"]
 
 [ext_resource type="Script" uid="uid://dtvfsssgxr7w" path="res://Scripts/UI/scenes/battle_interface.gd" id="1_sgj3g"]
-[ext_resource type="Texture2D" uid="uid://dnky18ng2o5yr" path="res://Sprites/External/Top-Down Asset Pack/idle/organized_idle.png" id="3_i6e6p"]
+[ext_resource type="Script" uid="uid://bo5etra10i3is" path="res://Scripts/Entities/instruments/battle_interface_pathes.gd" id="2_xcbuv"]
 [ext_resource type="Resource" uid="uid://drrxmcgw8d1hm" path="res://Resources/UI/round_num_showing_params/big_scale.tres" id="3_oop0j"]
-[ext_resource type="PackedScene" uid="uid://bef7wcmrtxjw" path="res://UI/entities/character_panel/skills_panel.tscn" id="3_xcbuv"]
 [ext_resource type="Script" uid="uid://4140xwvtrqqc" path="res://Scripts/UI/entities/round_change_box.gd" id="4_oop0j"]
+[ext_resource type="PackedScene" uid="uid://bef7wcmrtxjw" path="res://UI/entities/character_panel/character_skills_panel.tscn" id="4_xcbuv"]
 [ext_resource type="Texture2D" uid="uid://gvnw8xs5b22v" path="res://Sprites/External/FreeLightTextures/160x160 textures (88).png" id="5_sgj3g"]
 [ext_resource type="Script" uid="uid://dn2uii4vtdure" path="res://Scripts/arca/contextes/context_battle_ui.gd" id="6_i6e6p"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lxrbl"]
-atlas = ExtResource("3_i6e6p")
-region = Rect2(512, 128, 64, 64)
 
 [sub_resource type="Curve" id="Curve_tsctd"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -52,14 +48,20 @@ alpha_curve = SubResource("CurveTexture_tsctd")
 [node name="battle_interface" type="CanvasLayer" unique_id=1625149563]
 script = ExtResource("1_sgj3g")
 
-[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("round_label", "character_panels")]
+[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("round_labels")]
+script = ExtResource("2_xcbuv")
+round_labels = NodePath("../interface_mc/round_labels")
+metadata/_custom_type_script = "uid://bo5etra10i3is"
+
+[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("round_label", "character_panels", "scene_pathes_battle_interface")]
 script = ExtResource("6_i6e6p")
-round_label = NodePath("../MarginContainer/round_labels")
-character_panels = [NodePath("../MarginContainer/battle_ui_box/control_panel/character_panel")]
+round_label = NodePath("../interface_mc/round_labels")
+character_panels = [null]
+scene_pathes_battle_interface = NodePath("../ScenePathesBattleInterface")
 installers_path = Array[String](["uid://bptumv67ob8gj"])
 metadata/_custom_type_script = "uid://dn2uii4vtdure"
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1365415069]
+[node name="interface_mc" type="MarginContainer" parent="." unique_id=1365415069]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -71,178 +73,23 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="battle_ui_box" type="VBoxContainer" parent="MarginContainer" unique_id=2141854405]
+[node name="battle_ui_box" type="VBoxContainer" parent="interface_mc" unique_id=2141854405]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="control_panel" type="HBoxContainer" parent="MarginContainer/battle_ui_box" unique_id=1063987934]
+[node name="control_panels" type="HBoxContainer" parent="interface_mc/battle_ui_box" unique_id=1063987934]
 layout_mode = 2
 size_flags_vertical = 10
 mouse_filter = 2
 
-[node name="character_panel" parent="MarginContainer/battle_ui_box/control_panel" unique_id=616910904 instance=ExtResource("3_xcbuv")]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="player_panel" type="HBoxContainer" parent="MarginContainer/battle_ui_box/control_panel" unique_id=1720483507]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="skills" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel" unique_id=186537888]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 38
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="skills_box" type="HBoxContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills" unique_id=147497515]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 2
-
-[node name="skill" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=413196804]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill" unique_id=441188823]
+[node name="character_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=121994075 instance=ExtResource("4_xcbuv")]
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill/skill_border" unique_id=1958737608]
+[node name="player_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=390781823 instance=ExtResource("4_xcbuv")]
 layout_mode = 2
+left = false
 
-[node name="skill2" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=1480027218]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill2" unique_id=880981267]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill2/skill_border" unique_id=1744949807]
-layout_mode = 2
-
-[node name="skill3" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=403470211]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill3" unique_id=637027634]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill3/skill_border" unique_id=42918043]
-layout_mode = 2
-
-[node name="skill4" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=1419592568]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill4" unique_id=1328019637]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill4/skill_border" unique_id=2010503339]
-layout_mode = 2
-
-[node name="skill5" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=459185916]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill5" unique_id=836403140]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill5/skill_border" unique_id=1301411765]
-layout_mode = 2
-
-[node name="skill6" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=1379490923]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill6" unique_id=1504387056]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill6/skill_border" unique_id=1860205314]
-layout_mode = 2
-
-[node name="skill7" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=624781005]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill7" unique_id=1965436933]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill7/skill_border" unique_id=569473673]
-layout_mode = 2
-
-[node name="skill8" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box" unique_id=332432042]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="skill_border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill8" unique_id=1276883739]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/skills/skills_box/skill8/skill_border" unique_id=2138885493]
-layout_mode = 2
-
-[node name="avatar" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel" unique_id=1078649899]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="border" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/avatar" unique_id=502724123]
-layout_mode = 2
-
-[node name="border_texture" type="TextureRect" parent="MarginContainer/battle_ui_box/control_panel/player_panel/avatar/border" unique_id=1955868893]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer/battle_ui_box/control_panel/player_panel/avatar/border" unique_id=1124637581]
-layout_mode = 2
-
-[node name="avatar_img" type="MarginContainer" parent="MarginContainer/battle_ui_box/control_panel/player_panel/avatar" unique_id=2000480139]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="avatar_texture" type="TextureRect" parent="MarginContainer/battle_ui_box/control_panel/player_panel/avatar/avatar_img" unique_id=643856368]
-layout_mode = 2
-texture = SubResource("AtlasTexture_lxrbl")
-stretch_mode = 5
-
-[node name="round_labels" type="MarginContainer" parent="MarginContainer" unique_id=1183556572 node_paths=PackedStringArray("label", "label_num")]
+[node name="round_labels" type="MarginContainer" parent="interface_mc" unique_id=1183556572 node_paths=PackedStringArray("label", "label_num")]
 texture_filter = 2
 propagate_maximum_size = false
 layout_mode = 2
@@ -256,10 +103,10 @@ special_color = Color(0.98565537, 0.33642283, 0.33230275, 1)
 label = NodePath("labels/round_label")
 label_num = NodePath("labels/nums")
 
-[node name="labels" type="HBoxContainer" parent="MarginContainer/round_labels" unique_id=406742213]
+[node name="labels" type="HBoxContainer" parent="interface_mc/round_labels" unique_id=406742213]
 layout_mode = 2
 
-[node name="round_label" type="RichTextLabel" parent="MarginContainer/round_labels/labels" unique_id=1452805443]
+[node name="round_label" type="RichTextLabel" parent="interface_mc/round_labels/labels" unique_id=1452805443]
 texture_filter = 2
 clip_contents = false
 layout_mode = 2
@@ -274,7 +121,7 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[node name="nums" type="RichTextLabel" parent="MarginContainer/round_labels/labels" unique_id=1272646867]
+[node name="nums" type="RichTextLabel" parent="interface_mc/round_labels/labels" unique_id=1272646867]
 texture_filter = 2
 clip_contents = false
 layout_mode = 2
@@ -289,10 +136,10 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[node name="particles" type="Node2D" parent="MarginContainer/round_labels" unique_id=1518279126]
+[node name="particles" type="Node2D" parent="interface_mc/round_labels" unique_id=1518279126]
 position = Vector2(76.5, 22.5)
 
-[node name="sparks" type="GPUParticles2D" parent="MarginContainer/round_labels/particles" unique_id=2090588987]
+[node name="sparks" type="GPUParticles2D" parent="interface_mc/round_labels/particles" unique_id=2090588987]
 position = Vector2(-0.5, 22.5)
 emitting = false
 texture = ExtResource("5_sgj3g")
@@ -301,7 +148,7 @@ explosiveness = 1.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_lxrbl")
 
-[node name="background_light" type="GPUParticles2D" parent="MarginContainer/round_labels/particles" unique_id=510342783]
+[node name="background_light" type="GPUParticles2D" parent="interface_mc/round_labels/particles" unique_id=510342783]
 z_index = -1
 position = Vector2(-0.5, 22.5)
 emitting = false

@@ -1,8 +1,8 @@
 class_name TargetingCellsArea
 extends TargetingCells
 
-#@export var area : 
+@export var area :  SkillArea
 
 func get_focused_cells(context : SkillContext) -> Array[Vector2i]:
-	return []
+	return area.GetCells(context)
 	pass

@@ -20,7 +20,6 @@ const CHARACTER_CONTROLLER_PLAYER   := preload("uid://dy3j3w1apaj2o")
 
 # State Machines
 const STATE_MACHINE_CHARACTER       := preload("uid://t8fayspk5rf1")
-const STATE_MACHINE_PLAYER          := preload("uid://bd5w7h11jnwje")
 
 # Factories
 const CHARACTERS_SPAWNER            := preload("uid://bckc2k4qgnnrm")
@@ -32,7 +31,6 @@ const FACTORY_SKILLS_STATUS         := preload("uid://hbb664vlmbjs")
 
 func install(container: ArcaContainer, ctx) -> void:
 	container.bind(STATE_MACHINE_CHARACTER)      .as_transient()
-	container.bind(STATE_MACHINE_PLAYER)         .as_transient()
 	
 	container.bind(CHARACTER_PARAMETERS)         .as_transient()
 	container.bind(CHARACTER_CONTROLLER_BASE)    .as_transient()

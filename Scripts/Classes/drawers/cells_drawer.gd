@@ -31,12 +31,12 @@ var drawing_cells     : Dictionary[CELL_TYPE, Array]
 
 static func get_inject_dependencies() -> Array:
 	return 	[
-				BattleScenePathes,
+				ScenePathesBattle,
 				MapDisplayer,
 			]
 
 func inject_dependencies(
-		pathes_node        : BattleScenePathes,
+		pathes_node        : ScenePathesBattle,
 		displayer          : MapDisplayer,
 		battlefield_params : BattleFieldParameters,
 		params             : CellsDrawerParameters,

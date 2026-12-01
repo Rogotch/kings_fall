@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="BaseSkill" format=3 uid="uid://dvmj3qb5htryb"]
+
+[ext_resource type="Texture2D" uid="uid://dlnwxm4ha3dw2" path="res://Sprites/External/at_icons/comet.svg" id="1_c82ha"]
+[ext_resource type="Script" uid="uid://byfq1peo832la" path="res://Scripts/Resources/skills/mechanics/_base_mechanic.gd" id="1_j7kc3"]
+[ext_resource type="Script" uid="uid://of26tspsi3f3" path="res://Scripts/Resources/skills/_base_skill.gd" id="2_6kmfd"]
+[ext_resource type="Script" uid="uid://c2sj3noml4raw" path="res://Scripts/Resources/skills/mechanics/mechanics_damage.gd" id="3_lh6gm"]
+[ext_resource type="Script" uid="uid://dsmep11l0d54p" path="res://Scripts/Resources/skills/skill_vfx_settings.gd" id="4_epdkf"]
+[ext_resource type="Script" uid="uid://dl3r6xhlctlm" path="res://Scripts/Resources/skills/range/distance.gd" id="5_epdkf"]
+[ext_resource type="Script" uid="uid://dbfx76tsglpk6" path="res://Scripts/Resources/skills/target_type/any_cell.gd" id="6_roeed"]
+[ext_resource type="Script" uid="uid://wru86q2s7hr7" path="res://Scripts/Resources/skills/targeting/targeting_area.gd" id="7_a5pdr"]
+[ext_resource type="Script" uid="uid://dt6181cbykjpl" path="res://Scripts/Resources/skills/targeting/area_shapes/skill_area_radius.gd" id="7_lh6gm"]
+[ext_resource type="Script" uid="uid://b6jw2lxuuyly8" path="res://Scripts/Resources/skills/target_type/character.gd" id="8_jy0sq"]
+
+[sub_resource type="Resource" id="Resource_lq6ai"]
+script = ExtResource("4_epdkf")
+vfx_scene = "uid://xsl2cc5ba8ym"
+metadata/_custom_type_script = "uid://dsmep11l0d54p"
+
+[sub_resource type="Resource" id="Resource_w2j7e"]
+script = ExtResource("3_lh6gm")
+damage = 1
+vfx_settings = SubResource("Resource_lq6ai")
+metadata/_custom_type_script = "uid://c2sj3noml4raw"
+
+[sub_resource type="Resource" id="Resource_m8seu"]
+script = ExtResource("6_roeed")
+metadata/_custom_type_script = "uid://dbfx76tsglpk6"
+
+[sub_resource type="Resource" id="Resource_ls6hx"]
+script = ExtResource("5_epdkf")
+max_distance = 2
+target_type = SubResource("Resource_m8seu")
+metadata/_custom_type_script = "uid://dl3r6xhlctlm"
+
+[sub_resource type="Resource" id="Resource_xcbuv"]
+script = ExtResource("7_lh6gm")
+radius = 1
+metadata/_custom_type_script = "uid://dt6181cbykjpl"
+
+[sub_resource type="Resource" id="Resource_xjuky"]
+script = ExtResource("8_jy0sq")
+metadata/_custom_type_script = "uid://b6jw2lxuuyly8"
+
+[sub_resource type="Resource" id="Resource_ojuw0"]
+script = ExtResource("7_a5pdr")
+area = SubResource("Resource_xcbuv")
+target_type = SubResource("Resource_xjuky")
+metadata/_custom_type_script = "uid://wru86q2s7hr7"
+
+[resource]
+script = ExtResource("2_6kmfd")
+tag = "test_area_skill"
+icon = ExtResource("1_c82ha")
+cooldown = 2
+char_animation_key = 1
+skill_range = SubResource("Resource_ls6hx")
+targeting = SubResource("Resource_ojuw0")
+mechanics = Array[ExtResource("1_j7kc3")]([SubResource("Resource_w2j7e")])
+metadata/_custom_type_script = "uid://of26tspsi3f3"

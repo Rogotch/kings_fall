@@ -13,6 +13,7 @@ const COLOR_TOGGLED_ON  := "08080899"
 const COLOR_TOGGLED_OFF := "1a1a1a99"
 
 @export var skill_border  : MarginContainer
+@export var input_box     : MarginContainer
 @export var skill_input   : Button
 @export var icon          : TextureRect
 @export var button_num    : Label
@@ -62,10 +63,15 @@ func SetPressedStatus(status : bool) -> void:
 func set_pressed_visual_status() -> void:
 	if  background_material != null:
 		background_material.bg_color = Color.html(COLOR_TOGGLED_ON if pressed else COLOR_TOGGLED_OFF)
-	skill_border.add_theme_constant_override("margin_right",  MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
-	skill_border.add_theme_constant_override("margin_left",   MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
-	skill_border.add_theme_constant_override("margin_top",    MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
-	skill_border.add_theme_constant_override("margin_bottom", MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
+	change_border_margin(skill_border, MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
+	change_border_margin(input_box,    MARGIN_TOGGLED_ON if pressed else MARGIN_TOGGLED_OFF)
+	pass
+
+func change_border_margin(border : MarginContainer, value : int) -> void:
+	border.add_theme_constant_override("margin_right",  value)
+	border.add_theme_constant_override("margin_left",   value)
+	border.add_theme_constant_override("margin_top",    value)
+	border.add_theme_constant_override("margin_bottom", value)
 	pass
 
 func ShowButtonNum(flag : bool) -> void:
@@ -114,6 +120,12 @@ func get_progress_shader_value() -> float:
 #endregion
 
 #region Input
+func Cancel() -> void:
+	pressed = false
+	skill_input.button_pressed = false
+	set_pressed_visual_status()
+	pass
+
 func _on_skill_input_toggled(toggled_on: bool) -> void:
 	pressed = toggled_on
 	set_pressed_visual_status()

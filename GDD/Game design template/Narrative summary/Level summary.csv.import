@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://84wqpdswumba"
+
+[deps]
+
+files=["res://GDD/Game design template/Narrative summary/Level summary.Main plot points.translation", "res://GDD/Game design template/Narrative summary/Level summary.Setting.translation"]
+
+source_file="res://GDD/Game design template/Narrative summary/Level summary.csv"
+dest_files=["res://GDD/Game design template/Narrative summary/Level summary.Main plot points.translation", "res://GDD/Game design template/Narrative summary/Level summary.Setting.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

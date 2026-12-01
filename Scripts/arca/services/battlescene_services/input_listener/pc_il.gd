@@ -3,7 +3,7 @@ extends InputListener
 
 static func get_dependencies() -> Array:
 	return 	[
-				BattleScenePathes,
+				ScenePathesBattle,
 				BattleSceneParameters,
 				MapDisplayer,
 			]

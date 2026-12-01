@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://r05phnqxfy0g"
+
+[deps]
+
+files=["res://GDD/Game design template/Characters/Characters.Relationships.translation", "res://GDD/Game design template/Characters/Characters.Description.translation", "res://GDD/Game design template/Characters/Characters.Wants.translation", "res://GDD/Game design template/Characters/Characters.Needs.translation", "res://GDD/Game design template/Characters/Characters.Story arch.translation"]
+
+source_file="res://GDD/Game design template/Characters/Characters.csv"
+dest_files=["res://GDD/Game design template/Characters/Characters.Relationships.translation", "res://GDD/Game design template/Characters/Characters.Description.translation", "res://GDD/Game design template/Characters/Characters.Wants.translation", "res://GDD/Game design template/Characters/Characters.Needs.translation", "res://GDD/Game design template/Characters/Characters.Story arch.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

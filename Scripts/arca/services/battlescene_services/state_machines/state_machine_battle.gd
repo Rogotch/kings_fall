@@ -1,0 +1,53 @@
+class_name SMBattle
+extends RefCounted
+
+var battle_turns          : SMBattleTurns
+var initiative            : InitiativeService
+var characters_controller : AllCharactersController
+var events                : BattleEvents
+
+var current_state         : StatesBattle
+
+static func get_dependencies() -> Array:
+	return [
+				SMBattleTurns,
+				InitiativeService,
+				AllCharactersController,
+				BattleEvents,
+		]
+
+func _init(
+			turns_sm                  : SMBattleTurns,
+			initiative_service        : InitiativeService,
+			all_characters_controller : AllCharactersController,
+			events_system      : BattleEvents,
+	) -> void:
+	battle_turns          = turns_sm 
+	initiative            = initiative_service
+	characters_controller = all_characters_controller
+	events                = events_system
+	pass
+
+
+func change_state(new_state : StatesBattle) -> void:
+	if  current_state != null:
+		current_state.Exit()
+	current_state = new_state
+	current_state.Enter()
+	pass
+
+func StartBattle() -> void:
+	change_state(StatesBattle.StartBattle.new(self))
+	pass
+
+func Battle()      -> void:
+	change_state(StatesBattle.Battle.new(self))
+	pass
+
+func Victory()     -> void:
+	change_state(StatesBattle.Victory.new(self))
+	pass
+
+func Lose()        -> void:
+	change_state(StatesBattle.Lose.new(self))
+	pass

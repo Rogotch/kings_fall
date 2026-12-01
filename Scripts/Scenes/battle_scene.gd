@@ -3,7 +3,7 @@ extends Node2D
 @export var battle_context: ContextBattle 
 
 func _ready() -> void:
-	var battle_controller : BattleSM = battle_context.container.resolve(BattleSM)
+	var battle_controller : SMBattle = battle_context.container.resolve(SMBattle)
 	battle_controller.StartBattle()
 	#spawner.spawn(test_character, Vector2i(1, 2), false)
 	#var character : BaseCharacter = spawner.spawn(test_character, Vector2i(2, 2), true)

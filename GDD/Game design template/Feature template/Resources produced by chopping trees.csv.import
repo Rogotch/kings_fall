@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cxpqsioe7ikoa"
+
+[deps]
+
+files=["res://GDD/Game design template/Feature template/Resources produced by chopping trees.Produced item.translation", "res://GDD/Game design template/Feature template/Resources produced by chopping trees.Value.translation"]
+
+source_file="res://GDD/Game design template/Feature template/Resources produced by chopping trees.csv"
+dest_files=["res://GDD/Game design template/Feature template/Resources produced by chopping trees.Produced item.translation", "res://GDD/Game design template/Feature template/Resources produced by chopping trees.Value.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

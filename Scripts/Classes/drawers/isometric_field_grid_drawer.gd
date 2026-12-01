@@ -3,7 +3,7 @@ extends FieldGridDrawer
 
 static func get_inject_dependencies() -> Array:
 	return 	[
-				BattleScenePathes,
+				ScenePathesBattle,
 				MapDisplayer,
 			]
 

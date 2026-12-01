@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dwwwh62snb443"
+
+[deps]
+
+files=["res://GDD/Game design template/Feature template/Testing plan.Type of testing.translation"]
+
+source_file="res://GDD/Game design template/Feature template/Testing plan.csv"
+dest_files=["res://GDD/Game design template/Feature template/Testing plan.Type of testing.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

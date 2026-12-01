@@ -11,7 +11,7 @@ var field_cells_params : FieldCellsDrawerParameters :
 
 static func get_inject_dependencies() -> Array:
 	return 	[
-				BattleScenePathes,
+				ScenePathesBattle,
 				MapDisplayer,
 			]
 

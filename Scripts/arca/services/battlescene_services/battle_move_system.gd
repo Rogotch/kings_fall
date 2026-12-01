@@ -10,11 +10,11 @@ var corpses : Dictionary[Vector2i, Array]
 
 static func get_dependencies() -> Array:
 	return [
-		BattleScenePathes,
+		ScenePathesBattle,
 		BattleSceneParameters
 		]
 
-func _init(pathes: BattleScenePathes, new_params : BattleSceneParameters) -> void:
+func _init(pathes: ScenePathesBattle, new_params : BattleSceneParameters) -> void:
 	map           = pathes.main_map
 	parameters    = new_params
 	set_up_pathfinding()
@@ -36,8 +36,8 @@ func GetAreaCells(start_cell : Vector2i, cost : int, min_cost : int, ignore_soli
 	pass
 
 func GetDirection(from_cell : Vector2i, to_cell : Vector2i) -> Vector2:
-	var start_point  : Vector2 = get_position_by_map(from_cell)
-	var target_point : Vector2 = get_position_by_map(to_cell)
+	var start_point  : Vector2 = GetPositionByMap(from_cell)
+	var target_point : Vector2 = GetPositionByMap(to_cell)
 	return start_point.direction_to(target_point)
 	pass
 
@@ -85,25 +85,25 @@ class CellStep:
 		return "cell %s, cost %s" % [cell, step]
 		pass
 
-func get_map_by_position(position : Vector2i) -> Vector2i:
+func GetMapByPosition(position : Vector2i) -> Vector2i:
 	return map.local_to_map(position)
 	pass
 
-func get_position_by_map(map_cell : Vector2i) -> Vector2:
+func GetPositionByMap(map_cell : Vector2i) -> Vector2:
 	return map.map_to_local(map_cell)
 	pass
 
-func get_character_by_map(map_cell : Vector2i) -> BaseCharacter:
+func GetCharacterByMap(map_cell : Vector2i) -> BaseCharacter:
 	if cells.has(map_cell) && cells[map_cell] != null:
 		return cells[map_cell]
 	return null
 	pass
 
-func is_cell_free(cell : Vector2i) -> bool:
+func IsCellFree(cell : Vector2i) -> bool:
 	return !cells.has(cell) || cells[cell] == null
 	pass
 
-func set_character_on_cell(character : BaseCharacter, cell : Vector2i) -> void:
+func SetCharacterOnCell(character : BaseCharacter, cell : Vector2i) -> void:
 	cells[cell] = character
 	pathfinding.set_point_solid(cell, true)
 	pass
@@ -113,13 +113,13 @@ func erase_character_from_cell(cell : Vector2i) -> void:
 	pathfinding.set_point_solid(cell, false)
 	pass
 
-func change_character_cell(from_cell : Vector2i, to_cell : Vector2i) -> void:
+func ChangeCharacterCell(from_cell : Vector2i, to_cell : Vector2i) -> void:
 	var character : BaseCharacter = cells[from_cell]
 	erase_character_from_cell(from_cell)
-	set_character_on_cell(character, to_cell)
+	SetCharacterOnCell(character, to_cell)
 	pass
 
-func can_move_to_point(from_cell : Vector2i, to_cell : Vector2i) -> bool:
+func CanMoveToPoint(from_cell : Vector2i, to_cell : Vector2i) -> bool:
 	if !pathfinding.is_in_boundsv(from_cell) || !pathfinding.is_in_boundsv(to_cell):
 		return false
 	return get_path(from_cell, to_cell).size() > 0
@@ -132,7 +132,7 @@ func get_path(from_cell : Vector2i, to_cell : Vector2i) -> Array[Vector2i]:
 	return path
 	pass
 
-func get_path_by_speed(from_cell : Vector2i, to_cell : Vector2i, speed : int) -> Array[Vector2i]:
+func GetPathBySpeed(from_cell : Vector2i, to_cell : Vector2i, speed : int) -> Array[Vector2i]:
 	var path : Array[Vector2i] = get_path(from_cell, to_cell)
 	if path.size() <= speed + 1:
 		return path

@@ -2,6 +2,7 @@ class_name SkillContext
 extends Resource
 
 var move_system         : BattleMoveSystem
+var vfx_player          : SkillsVFXPlayer
 
 var owner               : BaseCharacter
 var owner_position      : Vector2i
@@ -16,12 +17,15 @@ var affected_characters : Array[BaseCharacter]
 static func get_dependencies() -> Array:
 	return 	[
 				BattleMoveSystem,
+				SkillsVFXPlayer,
 			]
 
 func _init(
 		battle_move_system : BattleMoveSystem,
+		skills_vfx_player  : SkillsVFXPlayer,
 		) -> void:
 	move_system = battle_move_system
+	vfx_player  = skills_vfx_player
 	pass
 
 static func get_inject_dependencies() -> Array:
@@ -44,11 +48,11 @@ func SetAffectedCharacters() -> void:
 	pass
 
 func has_character(on_cell : Vector2i) -> bool:
-	return !move_system.is_cell_free(on_cell)
+	return !move_system.IsCellFree(on_cell)
 	pass
 
 func get_character(on_cell : Vector2i) -> BaseCharacter:
-	return move_system.get_character_by_map(on_cell)
+	return move_system.GetCharacterByMap(on_cell)
 	pass
 
 func get_cells_distance_to_activation() -> float:

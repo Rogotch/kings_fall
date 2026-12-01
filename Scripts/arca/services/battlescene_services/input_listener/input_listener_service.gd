@@ -13,13 +13,13 @@ var current_input           : InputAction
 
 static func get_dependencies() -> Array:
 	return 	[
-				BattleScenePathes,
+				ScenePathesBattle,
 				BattleSceneParameters,
 				MapDisplayer,
 			]
 
 func _init(
-		pathes         : BattleScenePathes,
+		pathes         : ScenePathesBattle,
 		parameters     : BattleSceneParameters,
 		map_displayer  : MapDisplayer,
 		) -> void:

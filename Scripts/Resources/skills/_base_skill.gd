@@ -11,14 +11,21 @@ extends Resource
 
 #@export var tag                : String
 
-@export var name_key           : String
-@export var description_key    : String
+@export var tag                : String
 @export var icon               : Texture2D
 @export var cooldown           : int
 @export var char_animation_key : BaseCharacterVisual.ANIMATION_STATE
 @export var skill_range        : SkillRangeBase
 @export var targeting          : TargetingBaseSkill
 @export var mechanics          : Array[BaseSkillMechanic]
+
+func GetNameKey() -> String:
+	return "ABILITY_NAME_KEY_" + tag.to_upper()
+	pass
+
+func GetDescriptionKey() -> String:
+	return "ABILITY_DESC_KEY_" + tag.to_upper()
+	pass
 
 func Activate(context : SkillContext) -> void:
 	for mechanic in mechanics:
@@ -53,6 +60,12 @@ func SetFocusedCells(context : SkillContext) -> void:
 	targeting.ModifyContext(context)
 	pass
 
+func GetLoadingPathes() -> Array[String]:
+	var pathes : Array[String]
+	for mechanic in mechanics:
+		pathes.append_array(mechanic.GetLoadingPathes())
+	return pathes
+	pass
 
 #func create_context() -> SkillContext:
 	#var context : SkillContext = SkillContext.new()

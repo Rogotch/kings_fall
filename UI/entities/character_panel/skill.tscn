@@ -9,7 +9,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -37,15 +37,18 @@ corner_radius_bottom_right = 3
 [sub_resource type="LabelSettings" id="LabelSettings_owlir"]
 font_size = 12
 
-[node name="skill_button" type="MarginContainer" unique_id=1257103498 node_paths=PackedStringArray("skill_border", "skill_input", "icon", "button_num", "top_ui", "background")]
-custom_minimum_size = Vector2(44, 44)
-theme_override_constants/margin_left = 4
+[node name="skill_button" type="MarginContainer" unique_id=1257103498 node_paths=PackedStringArray("skill_border", "input_box", "skill_input", "icon", "button_num", "top_ui", "background")]
+custom_minimum_size = Vector2(44, 48)
+offset_right = 44.0
+offset_bottom = 44.0
+theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
+theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 4
 script = ExtResource("1_tv4s7")
 skill_border = NodePath("skill_border")
-skill_input = NodePath("skill_input")
+input_box = NodePath("input_box")
+skill_input = NodePath("input_box/skill_input")
 icon = NodePath("skill_icon/icon")
 button_num = NodePath("top_ui/box/left/label_container/button_num")
 top_ui = NodePath("top_ui")
@@ -102,12 +105,19 @@ label_settings = SubResource("LabelSettings_owlir")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="skill_input" type="Button" parent="." unique_id=1732056770]
+[node name="input_box" type="MarginContainer" parent="." unique_id=2057569051]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="skill_input" type="Button" parent="input_box" unique_id=1732056770]
 layout_mode = 2
 disabled = true
 toggle_mode = true
 flat = true
 
-[connection signal="mouse_entered" from="skill_input" to="." method="_on_skill_input_mouse_entered"]
-[connection signal="mouse_exited" from="skill_input" to="." method="_on_skill_input_mouse_exited"]
-[connection signal="toggled" from="skill_input" to="." method="_on_skill_input_toggled"]
+[connection signal="mouse_entered" from="input_box/skill_input" to="." method="_on_skill_input_mouse_entered"]
+[connection signal="mouse_exited" from="input_box/skill_input" to="." method="_on_skill_input_mouse_exited"]
+[connection signal="toggled" from="input_box/skill_input" to="." method="_on_skill_input_toggled"]

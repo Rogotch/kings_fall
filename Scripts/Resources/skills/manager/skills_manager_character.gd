@@ -3,7 +3,7 @@ extends    SkillsManager
 
 var character  : BaseCharacter
 
-var base_skill : WarpedCharacterSkill
+var base_skill : WarpedSkillCharacter
 
 static func get_dependencies() -> Array:
 	return 	[
@@ -19,7 +19,7 @@ func inject_dependencies(owner_character : BaseCharacter) -> void:
 
 func SetUpByCharacterData(data : CharacterData) -> void:
 	SetBaseSkill(data.base_skill)
-	for skill in data.aviable_skills:
+	for skill in data.skills:
 		AddSkill(skill)
 	pass
 

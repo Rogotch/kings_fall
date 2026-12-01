@@ -1,10 +1,12 @@
 @tool
 class_name BattleCharacterPanel
-extends HBoxContainer
+extends MarginContainer
 
 @export var avatar           : CharacterAvatar
 @export var skills_container : SkillsPanel
+@export var box              : HBoxContainer
 @export var left             : bool = true     : set = set_left_orientation
+
 var bridge          : DataBridgeBattle
 var events          : BattleEvents
 var ui_configs      : RunConfigsUI
@@ -24,15 +26,16 @@ func inject_dependencies(
 	bridge     = s_bridge
 	events     = b_events
 	ui_configs = configs
-	
 	events.player_turn_started.connect(player_turn_started)
 	events.player_turn_ended.connect(player_turn_ended)
 	pass
 
 func set_left_orientation(value : bool) -> void:
 	left = value
-	if avatar != null:
-		move_child(avatar, 0 if left else 1)
+	if  box != null:
+		box.alignment = BoxContainer.ALIGNMENT_BEGIN if left else BoxContainer.ALIGNMENT_END
+		if avatar != null:
+			box.move_child(avatar, 0 if left else 1)
 	pass
 
 func player_turn_started() -> void:
@@ -48,7 +51,8 @@ func player_turn_ended() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	skills_container.set_left_orientation(left)
+	if !Engine.is_editor_hint():
+		skills_container.set_left_orientation(left)
 	pass # Replace with function body.
 
 
@@ -56,12 +60,18 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func Cancel() -> void:
+	skills_container.Cancel()
+	pass
 
 func _on_skills_container_skill_input_toggled(toggled: bool, index: int) -> void:
 	if !bridge.HasSkillByIndex(index):
 		return
-	var skill : WarpedSkill = bridge.GetSkillByIndex(index)
-	print("pressed skill %s, %s" % [skill.skill.name_key, toggled])
+	#var skill : WarpedSkill = bridge.GetSkillByIndex(index)
+	if toggled:
+		bridge.SelectSkill(index)
+	else:
+		bridge.CancelSelectingSkill()
 	pass # Replace with function body.
 
 
@@ -69,7 +79,6 @@ func _on_skills_container_skill_mouse_entered(index: int) -> void:
 	if !bridge.HasSkillByIndex(index):
 		return
 	var skill : WarpedSkill = bridge.GetSkillByIndex(index)
-	print("focused skill %s" % skill.skill.name_key)
 	pass # Replace with function body.
 
 
@@ -77,5 +86,4 @@ func _on_skills_container_skill_mouse_exited(index: int) -> void:
 	if !bridge.HasSkillByIndex(index):
 		return
 	var skill : WarpedSkill = bridge.GetSkillByIndex(index)
-	print("unfocused skill %s" % skill.skill.name_key)
 	pass # Replace with function body.

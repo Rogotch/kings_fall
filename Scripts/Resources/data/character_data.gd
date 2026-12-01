@@ -14,4 +14,16 @@ extends Resource
 var avatar_entity : String
 
 @export var base_skill     : BaseSkill
-@export var aviable_skills : Array[BaseSkill]
+@export var skills         : Array[BaseSkill]
+
+func GetLoadingPathes() -> Array[String]:
+	var pathes : Array[String]
+	#pathes.append(character_scene)
+	pathes.append(character_visual)
+	if avatar_entity != null:
+		pathes.append(avatar_entity)
+	pathes.append_array(base_skill.GetLoadingPathes())
+	for skill in skills:
+		pathes.append_array(skill.GetLoadingPathes())
+	return pathes
+	pass

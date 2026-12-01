@@ -62,6 +62,11 @@ func add_skill_button(index : int) -> SkillButtonBattle:
 	return skill_button
 	pass
 
+func Cancel() -> void:
+	for button in skill_buttons:
+		button.Cancel()
+	pass
+
 func select_skill(toggled : bool, index : int) -> void:
 	skill_input_toggled.emit(toggled, get_skill_index(index))
 	pass

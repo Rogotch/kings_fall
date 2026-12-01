@@ -1,3 +1,4 @@
+@icon("uid://csf0ctjb25lcr")
 @tool # tool нужен для того, чтобы сетку было видно в редакторе. При запуске игры, зависимости и отображение идут не напрямую, а через DI
 extends Node2D
 class_name MapDisplayer
@@ -19,14 +20,14 @@ var typed_layers           : Array[TileMapLayer]
 static func get_inject_dependencies() -> Array:
 	return [
 		FactoryDrawers, 
-		BattleScenePathes,
+		ScenePathesBattle,
 		BattleSceneParameters,
 		]
 	pass
 
 func inject_dependencies(
 		d_factory  : FactoryDrawers,
-		pathes     : BattleScenePathes,
+		pathes     : ScenePathesBattle,
 		parameters : BattleSceneParameters,
 		) -> void:
 	cells_displayer  = d_factory.create_cells_drawer(
