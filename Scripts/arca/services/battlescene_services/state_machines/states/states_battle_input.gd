@@ -209,6 +209,7 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 	
 	func Exit()   -> void:
 		super.Exit()
+		skills_manager.base_skill.EndFocus()
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.MOVE_ZONE)
 		pass
 	
@@ -279,6 +280,7 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS)
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED)
 		events.cancel.emit()
+		skill.EndFocus()
 		input_sm.SelectCellSingleBase(character)
 		pass
 	
@@ -292,6 +294,7 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 	func select_cell(cell : Vector2i) -> void:
 		if can_use_skill(skill, cell):
 			events.skill_used.emit(skill.skill.tag)
+			events.skill_used_index.emit(skills_manager.skills.find(skill))
 			state_machine.Attack(skill, cell)
 		unfocus_cell(cell)
 		pass

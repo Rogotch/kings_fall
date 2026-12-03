@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bef7wcmrtxjw"]
 
-[ext_resource type="Script" uid="uid://br354i4kuowi6" path="res://Scripts/UI/entities/character_panel/skills_character_panel.gd" id="1_eska2"]
+[ext_resource type="Script" uid="uid://dwv7y48f516b" path="res://Scripts/UI/entities/character_panel/skills_panel.gd" id="1_eska2"]
 [ext_resource type="PackedScene" uid="uid://cu6kg88ctk8oq" path="res://UI/entities/character_panel/avatar.tscn" id="2_g8yn6"]
 [ext_resource type="PackedScene" uid="uid://b1i4po7kngi7y" path="res://UI/entities/character_panel/skills_container.tscn" id="3_spuj7"]
 

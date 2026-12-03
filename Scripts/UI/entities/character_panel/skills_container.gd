@@ -6,40 +6,18 @@ signal skill_mouse_entered(index : int)
 signal skill_mouse_exited(index : int)
 
 @export var skills_box : HBoxContainer
-var skill_ui_factory   : FactorySkillUI
-var ui_configs         : RunConfigsUI
 var skill_buttons      : Array[SkillButtonBattle]
 var left               : bool 
-
-static func get_inject_dependencies() -> Array:
-	return [
-			FactorySkillUI,
-			RunConfigsUI,
-		]
-
-func inject_dependencies(
-		factory : FactorySkillUI,
-		configs : RunConfigsUI,
-	) -> void:
-	skill_ui_factory = factory
-	ui_configs       = configs
-	load_skill_buttons()
-	pass
 
 func set_left_orientation(flag : bool) -> void:
 	left = true
 	pass
 
-func load_skill_buttons() -> void:
-	for i in ui_configs.battle_skills_buttons_in_panel:
-		add_skill_button(i)
-	pass
-
-func set_skills(skills_manager : SkillsManager) -> void:
-	for i in ui_configs.battle_skills_buttons_in_panel:
+func SetSkills(skills_manager : SkillsManager) -> void:
+	for i in skill_buttons.size():
 		var button : SkillButtonBattle = skill_buttons[i]
 		var skill_index : int = get_skill_index(i)
-		if !skills_manager.skills.size() > skill_index:
+		if  skills_manager.skills.size() <= skill_index:
 			button.Clear()
 			button.Disable(true)
 			button.ShowButtonNum(false)
@@ -51,8 +29,8 @@ func set_skills(skills_manager : SkillsManager) -> void:
 		button.SetUpByWarpedSkill(skill)
 	pass
 
-func add_skill_button(index : int) -> SkillButtonBattle:
-	var skill_button : SkillButtonBattle = skill_ui_factory.CreateButton()
+func AddSkillButton(skill_button : SkillButtonBattle, index : int) -> SkillButtonBattle:
+	#var skill_button : SkillButtonBattle = skill_ui_factory.CreateButton()
 	skill_button.skill_input_toggled.connect(select_skill.bind(index))
 	skill_button.skill_mouse_entered.connect(focus_skill.bind(index))
 	skill_button.skill_mouse_exited.connect(unfocus_skill.bind(index))
@@ -62,9 +40,17 @@ func add_skill_button(index : int) -> SkillButtonBattle:
 	return skill_button
 	pass
 
-func Cancel() -> void:
-	for button in skill_buttons:
+func Cancel(exeption : int = -1) -> void:
+	for i in skill_buttons.size():
+		if i == get_skill_index(exeption):
+			continue
+		var button : SkillButtonBattle = skill_buttons[i]
 		button.Cancel()
+	pass
+
+func CancelButton(index : int) -> void:
+	var button : SkillButtonBattle = skill_buttons[get_skill_index(index)]
+	button.Cancel()
 	pass
 
 func select_skill(toggled : bool, index : int) -> void:
@@ -80,5 +66,5 @@ func unfocus_skill(index : int) -> void:
 	pass
 
 func get_skill_index(index : int) -> int:
-	return index if left else ui_configs.battle_skills_buttons_in_panel - 1 - index
+	return index if left else skill_buttons.size() - 1 - index
 	pass 

@@ -44,14 +44,15 @@
 		{
 			"uuid": "61497d9d-b14c-4775-bba3-b2003b9609ff",
 			"title": "INPROG",
-			"tasks": [
-				"7540f5ae-88d7-45b2-9b89-4ec4270f48ea"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "abd17601-fec9-4a5f-adb4-7211f91a2ef6",
 			"title": "DONE",
 			"tasks": [
+				"7540f5ae-88d7-45b2-9b89-4ec4270f48ea",
+				"2d186b17-a717-4e47-8638-10b5f47b2b70",
+				"33bd94b1-643b-45d3-9f08-01308d552e68",
 				"a31589bc-fe9a-476b-9650-3f0b1bca559b",
 				"9e618f52-9622-4ba4-8f1b-b8d5cac8cd57",
 				"cb7deb08-24b3-4c83-a399-7d36728a1654",
@@ -273,6 +274,20 @@
 			"title": "Сделать State Machine интерфейса",
 			"description": "Перенести логику с Character panels на states",
 			"category": "faaeab66-a59c-484c-8245-9069e5b516b6",
+			"steps": []
+		},
+		{
+			"uuid": "33bd94b1-643b-45d3-9f08-01308d552e68",
+			"title": "Не обновляется Range зона у абилки",
+			"description": "Если активировать абилку и отойти, её range зона появляется вокруг старой позиции",
+			"category": "8d41ec93-ec85-4227-8781-c487d1127451",
+			"steps": []
+		},
+		{
+			"uuid": "2d186b17-a717-4e47-8638-10b5f47b2b70",
+			"title": "При отмене абилки фокусится нулевая клетка",
+			"description": "",
+			"category": "8d41ec93-ec85-4227-8781-c487d1127451",
 			"steps": []
 		}
 	],

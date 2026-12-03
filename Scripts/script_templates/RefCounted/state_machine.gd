@@ -1,4 +1,4 @@
-#class_name SMBattleTurns
+#class_name SM
 extends RefCounted
 
 var current_state : StatesClass

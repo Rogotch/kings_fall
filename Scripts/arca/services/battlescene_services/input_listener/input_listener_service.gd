@@ -37,6 +37,10 @@ func RefocusCell() -> void:
 	focus_cell(focused_cell)
 	pass
 
+#func get_raw_focused_cell() -> Vector2i:
+	#return Vector2i.ZERO
+	#pass
+
 func focus_cell(cell : Vector2i) -> void:
 	if  current_input != null && current_input is InputAction.IAFocusCell:
 		(current_input as InputAction.IAFocusCell).FocusCell(cell)
@@ -75,6 +79,7 @@ func change_action(new_action : InputAction) -> InputAction:
 	if current_input != null && current_input != new_action:
 		cancel()
 	current_input = new_action
+	RefocusCell()
 	return current_input
 	pass
 

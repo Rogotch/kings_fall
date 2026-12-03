@@ -76,6 +76,7 @@ class Attack                 extends StatesBaseCharacter:
 	
 	func Exit()   -> void:
 		super.Exit()
+		skill.EndFocus()
 		visual.attack_hitted.disconnect(attack_hitted)
 		pass
 	

@@ -83,6 +83,7 @@ class PlayerTurn extends Turn:
 		input_state_machine.SelectCellSingleBase(character)
 		player_state_machine.state_changed.connect(character_state_changed)
 		events.player_turn_started.emit()
+		events.character_turn.emit(character)
 		pass
 		
 	func Exit() -> void:

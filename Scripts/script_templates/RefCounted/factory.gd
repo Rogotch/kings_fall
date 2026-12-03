@@ -8,7 +8,7 @@ func _init(arca_container: ArcaContainer) -> void:
 	pass
 
 func Create() -> Object:
-	var controller : Object
-	#controller = container.resolve(Object)
-	return null
+	var obj : Object = container.resolve(Object)
+	container.inject(obj, [])
+	return obj
 	pass

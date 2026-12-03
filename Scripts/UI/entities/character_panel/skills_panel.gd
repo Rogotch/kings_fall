@@ -2,42 +2,26 @@
 class_name SkillsPanel
 extends MarginContainer
 
+signal skill_selected(press_flag : bool, index : int)
+signal skill_focus_on (index : int)
+signal skill_focus_off(index : int)
+
 @export var avatar           : CharacterAvatar
 @export var skills_container : SkillsBox
 @export var box              : HBoxContainer
 @export var left             : bool = true     : set = set_left_orientation
 
-var bridge          : DataBridgeBattle
-var events          : BattleEvents
-var ui_configs      : RunConfigsUI
+var state_machine : SMSkillsPanel
 
 static func get_inject_dependencies() -> Array:
 	return [
-			DataBridgeBattle,
-			BattleEvents,
-			RunConfigsUI,
+			FactorySMSkillsPanel,
 		]
 
 func inject_dependencies(
-		s_bridge : DataBridgeBattle,
-		b_events : BattleEvents,
-		configs  : RunConfigsUI,
+		factory : FactorySMSkillsPanel,
 	) -> void:
-	bridge     = s_bridge
-	events     = b_events
-	ui_configs = configs
-	events.player_turn_started.connect(player_turn_started)
-	events.player_turn_ended.connect(player_turn_ended)
-	events.skill_used.connect(skill_used)
-	events.cancel.connect(cancel)
-	pass
-
-func skill_used(skill_tag : String) -> void:
-	cancel()
-	pass
-
-func cancel() -> void:
-	skills_container.Cancel()
+	state_machine = factory.Create(self)
 	pass
 
 func set_left_orientation(value : bool) -> void:
@@ -48,24 +32,19 @@ func set_left_orientation(value : bool) -> void:
 			box.move_child(avatar, 0 if left else 1)
 	pass
 
-func player_turn_started() -> void:
-	pass
-
-func player_turn_ended() -> void:
-	pass
-
 func _ready() -> void:
 	if !Engine.is_editor_hint():
 		skills_container.set_left_orientation(left)
 	pass # Replace with function body.
 
 func _on_skills_container_skill_input_toggled(toggled: bool, index: int) -> void:
+	skill_selected.emit(toggled, index)
 	pass # Replace with function body.
-
 
 func _on_skills_container_skill_mouse_entered(index: int) -> void:
+	skill_focus_on.emit(index)
 	pass # Replace with function body.
 
-
 func _on_skills_container_skill_mouse_exited(index: int) -> void:
+	skill_focus_off.emit(index)
 	pass # Replace with function body.

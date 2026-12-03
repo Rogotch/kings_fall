@@ -4,13 +4,13 @@ extends RefCounted
 
 var interface_sm    : SMBattleInterface
 
-var player_panel    : BattleCharacterPanel :
+var player_panel    : SkillsPanel :
 	set(value):
 		return
 	get:
 		return interface_sm.scene_pathes.player_panel
 
-var character_panel : BattleCharacterPanel :
+var character_panel : SkillsPanel :
 	set(value):
 		return
 	get:
@@ -28,28 +28,76 @@ func Enter() -> void:
 func Exit() -> void:
 	pass
 
+class CharacterTurn extends StatesBattleInterface:
+	var character : BaseCharacter
+	func _init(
+			_interface_sm       : SMBattleInterface,
+			selectred_character : BaseCharacter,
+		) -> void:
+		super._init(_interface_sm)
+		character = selectred_character
+		pass
+	
+	func Enter() -> void:
+		super.Enter()
+		connect_panel_character()
+		connect_panel_hero()
+		pass
+	
+	func Exit() -> void:
+		super.Exit()
+		disconnect_panel_character()
+		disconnect_panel_hero()
+		pass
+	
+	func connect_panel_character() -> void:
+		pass
+	func disconnect_panel_character() -> void:
+		pass
+	
+	func connect_panel_hero() -> void:
+		pass
+	func disconnect_panel_hero() -> void:
+		pass
+	
+	func character_skill_selected(toggle_on : bool, index : int) -> void:
+		pass
+	func character_skill_focused(index : int) -> void:
+		pass
+	func character_skill_unfocused(index : int) -> void:
+		pass
+	
+	func hero_skill_selected(toggle_on : bool, index : int) -> void:
+		pass
+	func hero_skill_focused(index : int) -> void:
+		pass
+	func hero_skill_unfocused(index : int) -> void:
+		pass
+	pass
+
+class SetUp      extends StatesBattleInterface:
+	func Enter() -> void:
+		super.Enter()
+		player_panel.state_machine.SetUpPanelHero()
+		character_panel.state_machine.SetUpPanelCharacter()
+		pass
+	pass
+
 class Hidden      extends StatesBattleInterface:
 	func Enter() -> void:
-		player_panel.visible = false
-		character_panel.visible = false
+		super.Enter()
+		player_panel.state_machine.Hidden()
+		character_panel.state_machine.Hidden()
 		pass
 	pass
 
-class PlayerState extends StatesBattleInterface:
+class PlayerState extends CharacterTurn:
 	func Enter() -> void:
-		player_panel.visible = false
-		character_panel.visible = false
+		super.Enter()
+		player_panel.state_machine.StateHeroPanel()
+		character_panel.state_machine.StateCharacterPanel(character)
 		pass
 	pass
-
-class Canceled    extends StatesBattleInterface:
-	func Enter() -> void:
-		player_panel.Cancel()
-		character_panel.Cancel()
-		interface_sm.PlayerTurn()
-		pass
-	pass
-
 
 #class Hidden extends StatesBattleInterface:
 	#pass

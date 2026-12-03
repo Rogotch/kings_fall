@@ -26,23 +26,11 @@ func GetCurrentCharacter() -> BaseCharacter:
 		push_error("Не смогли получить персонажа")
 	return character
 	pass
- 
-func HasSkillByIndex(index : int) -> bool:
-	var character : BaseCharacter = GetCurrentCharacter()
-	return character.skills_manager.skills.size() > index
-	pass
 
-func GetSkillByIndex(index : int) -> WarpedSkill:
-	var character : BaseCharacter = GetCurrentCharacter()
-	return character.skills_manager.skills[index]
-	pass
-
-func CancelSelectingSkill() -> void:
-	var character : BaseCharacter = GetCurrentCharacter()
+func CancelSelectingCharacterSkill(character : BaseCharacter) -> void:
 	input_sm.SelectCellSingleBase(character)
 	pass
 
-func SelectSkill(index : int) -> void:
-	var character : BaseCharacter = GetCurrentCharacter()
+func SelectCharacterSkill(character : BaseCharacter, index : int) -> void:
 	input_sm.SelectCellSingleSkill(character, character.skills_manager.skills[index])
 	pass

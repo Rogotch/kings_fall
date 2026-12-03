@@ -18,8 +18,12 @@ func unhandled_input(event: InputEvent) -> void:
 		cancel()
 	pass
 
+func get_raw_focused_cell() -> Vector2i:
+	return battle_map.local_to_map(battle_map.get_local_mouse_position())
+	pass
+
 func physics_tick(delta: float) -> void:
-	var  cell : Vector2i = battle_map.local_to_map(battle_map.get_local_mouse_position())
+	var  cell : Vector2i = get_raw_focused_cell()
 	if   cell != focused_cell && cells_displayer != null:
 		focused_cell = cell
 		if battle_field_parameters.field_has_point(cell):

@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://drrxmcgw8d1hm" path="res://Resources/UI/round_num_showing_params/big_scale.tres" id="3_oop0j"]
 [ext_resource type="Script" uid="uid://4140xwvtrqqc" path="res://Scripts/UI/entities/round_change_box.gd" id="4_oop0j"]
 [ext_resource type="PackedScene" uid="uid://bef7wcmrtxjw" path="res://UI/entities/character_panel/character_skills_panel.tscn" id="4_xcbuv"]
-[ext_resource type="PackedScene" uid="uid://b86e7pjidbp3r" path="res://UI/entities/character_panel/hero_skills_panel.tscn" id="5_mrqtn"]
 [ext_resource type="Texture2D" uid="uid://gvnw8xs5b22v" path="res://Sprites/External/FreeLightTextures/160x160 textures (88).png" id="5_sgj3g"]
 [ext_resource type="Script" uid="uid://dn2uii4vtdure" path="res://Scripts/arca/contextes/context_battle_ui.gd" id="6_i6e6p"]
 
@@ -46,18 +45,21 @@ gravity = Vector3(0, 0, 0)
 color = Color(1, 0.9008989, 0.70857936, 1)
 alpha_curve = SubResource("CurveTexture_tsctd")
 
-[node name="battle_interface" type="CanvasLayer" unique_id=1625149563]
+[node name="battle_interface" type="CanvasLayer" unique_id=1625149563 node_paths=PackedStringArray("battle_ui_context")]
 script = ExtResource("1_sgj3g")
+battle_ui_context = NodePath("BattleUIContext")
 
-[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("round_labels")]
+[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("character_panel", "player_panel", "round_labels")]
 script = ExtResource("2_xcbuv")
+character_panel = NodePath("../interface_mc/battle_ui_box/control_panels/character_panel")
+player_panel = NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")
 round_labels = NodePath("../interface_mc/round_labels")
 metadata/_custom_type_script = "uid://bo5etra10i3is"
 
-[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("round_label", "character_panels", "scene_pathes_battle_interface")]
+[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("round_label", "skills_panels", "scene_pathes_battle_interface")]
 script = ExtResource("6_i6e6p")
 round_label = NodePath("../interface_mc/round_labels")
-character_panels = [NodePath("../interface_mc/battle_ui_box/control_panels/character_panel"), NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")]
+skills_panels = [NodePath("../interface_mc/battle_ui_box/control_panels/character_panel"), NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")]
 scene_pathes_battle_interface = NodePath("../ScenePathesBattleInterface")
 installers_path = Array[String](["uid://bptumv67ob8gj"])
 metadata/_custom_type_script = "uid://dn2uii4vtdure"
@@ -86,7 +88,7 @@ mouse_filter = 2
 [node name="character_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=121994075 instance=ExtResource("4_xcbuv")]
 layout_mode = 2
 
-[node name="hero_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=1729604416 instance=ExtResource("5_mrqtn")]
+[node name="hero_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=64321110 instance=ExtResource("4_xcbuv")]
 layout_mode = 2
 left = false
 
