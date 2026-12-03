@@ -18,20 +18,6 @@ const ROUND_NUM_TEXT_SPECIAL_KEY : String = "[color=%s]%-2s[/color]"
 @export_tool_button("Run")   var button_change_num : Callable = run_change_round_num
 @export_tool_button("Reset") var reset_button      : Callable = reset
 
-var events : BattleEvents
-
-static func get_inject_dependencies() -> Array:
-	return [
-		BattleEvents,
-		]
-
-func inject_dependencies(
-		events_system      : BattleEvents,
-	) -> void:
-	events = events_system
-	events.round_changed.connect(RunChangeRound)
-	pass
-
 func _ready() -> void:
 	if  change_num_res != null:
 		change_num_res.set_owner_node(self, change_text)

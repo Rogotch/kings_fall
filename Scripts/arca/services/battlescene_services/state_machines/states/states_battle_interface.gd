@@ -2,15 +2,21 @@
 class_name StatesBattleInterface
 extends RefCounted
 
-var interface_sm    : SMBattleInterface
+var interface_sm     : SMBattleInterface
 
-var player_panel    : SkillsPanel :
+var rounds_num_label : BattleRoundLabel :
+	set(value):
+		return
+	get:
+		return interface_sm.scene_pathes.round_labels
+
+var player_panel     : SkillsPanel :
 	set(value):
 		return
 	get:
 		return interface_sm.scene_pathes.player_panel
 
-var character_panel : SkillsPanel :
+var character_panel  : SkillsPanel :
 	set(value):
 		return
 	get:
@@ -91,7 +97,23 @@ class Hidden      extends StatesBattleInterface:
 		pass
 	pass
 
-class PlayerState extends CharacterTurn:
+class NewRound   extends StatesBattleInterface:
+	var round_number : int
+	func _init(
+			_interface_sm       : SMBattleInterface,
+			num : int,
+		) -> void:
+		super._init(_interface_sm)
+		round_number = num
+		pass
+	
+	func Enter() -> void:
+		super.Enter()
+		rounds_num_label.RunChangeRound(round_number)
+		pass
+	pass
+
+class PlayerTurn extends CharacterTurn:
 	func Enter() -> void:
 		super.Enter()
 		player_panel.state_machine.StateHeroPanel()

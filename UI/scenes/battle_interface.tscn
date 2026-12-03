@@ -56,9 +56,8 @@ player_panel = NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel
 round_labels = NodePath("../interface_mc/round_labels")
 metadata/_custom_type_script = "uid://bo5etra10i3is"
 
-[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("round_label", "skills_panels", "scene_pathes_battle_interface")]
+[node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("skills_panels", "scene_pathes_battle_interface")]
 script = ExtResource("6_i6e6p")
-round_label = NodePath("../interface_mc/round_labels")
 skills_panels = [NodePath("../interface_mc/battle_ui_box/control_panels/character_panel"), NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")]
 scene_pathes_battle_interface = NodePath("../ScenePathesBattleInterface")
 installers_path = Array[String](["uid://bptumv67ob8gj"])

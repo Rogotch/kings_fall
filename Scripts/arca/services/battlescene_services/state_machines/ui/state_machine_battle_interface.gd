@@ -27,8 +27,10 @@ func _init(
 	events     = b_events
 	ui_configs = configs
 	scene_pathes = _scene_pathes
+	
 	events.character_turn.connect(PlayerTurn)
 	events.player_turn_ended.connect(Hide)
+	events.round_changed.connect(NewRound)
 	pass
 
 func change_state(new_state : StatesBattleInterface) -> void:
@@ -43,8 +45,13 @@ func SetUp() -> void:
 	change_state(new_state)
 	pass
 
+func NewRound(num : int) -> void:
+	var new_state : StatesBattleInterface.NewRound = StatesBattleInterface.NewRound.new(self, num)
+	change_state(new_state)
+	pass
+
 func PlayerTurn(character : BaseCharacter) -> void:
-	var new_state : StatesBattleInterface.PlayerState = StatesBattleInterface.PlayerState.new(self, character)
+	var new_state : StatesBattleInterface.PlayerTurn = StatesBattleInterface.PlayerTurn.new(self, character)
 	change_state(new_state)
 	pass
 
