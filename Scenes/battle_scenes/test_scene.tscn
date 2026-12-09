@@ -14,18 +14,22 @@
 [ext_resource type="Resource" uid="uid://db8r8wquhcktu" path="res://Resources/battle_grid_parameters/cells/move_zone.tres" id="15_625yh"]
 [ext_resource type="Resource" uid="uid://crd83v5d2gs4p" path="res://Resources/battle_grid_parameters/cells/attack_zone_focus.tres" id="16_fqit6"]
 [ext_resource type="Script" uid="uid://dia8p81ilu3sl" path="res://Scripts/Entities/instruments/timers_provider.gd" id="17_i30ph"]
+[ext_resource type="Script" uid="uid://donhigb155mw8" path="res://Scripts/Classes/drawers/single_cell_drawers/cells_shape/isometric_cell.gd" id="17_kps5m"]
 [ext_resource type="Resource" uid="uid://7bsgxi8ef0hn" path="res://Resources/battle_grid_parameters/cells/attack_zone_range.tres" id="17_vllr3"]
 [ext_resource type="Resource" uid="uid://c7tu1pxe6phi5" path="res://Resources/battle_grid_parameters/cells/attack_targets_potential.tres" id="18_3toe2"]
+[ext_resource type="Script" uid="uid://bavhq7vw1yinw" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_draw_method/cell_border_draw.gd" id="18_5oqcu"]
+[ext_resource type="Script" uid="uid://cqxwgmie8rqv3" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_drawer_procedural.gd" id="19_6dlgi"]
 [ext_resource type="Resource" uid="uid://75cknnbpmgej" path="res://Resources/battle_grid_parameters/cells/attack_targets_selected.tres" id="19_38up8"]
 [ext_resource type="Texture2D" uid="uid://cr7p6ia0acwlr" path="res://Sprites/mine/64_32_isometric_cells.png" id="20_5vliq"]
 [ext_resource type="Texture2D" uid="uid://fjb4uqkomr0r" path="res://Sprites/mine/64_32_isometric_cells_animation.png" id="21_vloxr"]
 [ext_resource type="Script" uid="uid://biy6ke73a0nav" path="res://Scripts/Entities/instruments/grid_displayer.gd" id="22_2g88e"]
 [ext_resource type="Script" uid="uid://b00l4i3svk610" path="res://Scripts/Entities/entities/skill_vfx_player.gd" id="23_vkh57"]
+[ext_resource type="Script" uid="uid://dwiq1rg2qdwk1" path="res://Scripts/Entities/entities/battle_camera.gd" id="25_5oqcu"]
 
 [sub_resource type="Resource" id="Resource_tnimv"]
 script = ExtResource("8_6vyds")
 field_size = Vector2i(3, 5)
-draw_order = Array[int]([2, 4, 5, 3, 6, 1, 0])
+draw_order = Array[int]([2, 7, 4, 5, 3, 6, 1, 0])
 metadata/_custom_type_script = "uid://br2p213qnwtxc"
 
 [sub_resource type="Resource" id="Resource_733rx"]
@@ -39,6 +43,22 @@ script = ExtResource("12_c0v2y")
 cells_parameters = SubResource("Resource_733rx")
 metadata/_custom_type_script = "uid://d13rsh4ghlbif"
 
+[sub_resource type="Resource" id="Resource_wx15d"]
+script = ExtResource("17_kps5m")
+metadata/_custom_type_script = "uid://donhigb155mw8"
+
+[sub_resource type="Resource" id="Resource_my6kg"]
+script = ExtResource("18_5oqcu")
+metadata/_custom_type_script = "uid://bavhq7vw1yinw"
+
+[sub_resource type="Resource" id="Resource_w4hmb"]
+script = ExtResource("19_6dlgi")
+cell_size = Vector2i(40, 20)
+cell_shape = SubResource("Resource_wx15d")
+draw_method = SubResource("Resource_my6kg")
+cell_color = Color(0.98550504, 0.6247915, 0.28591114, 1)
+metadata/_custom_type_script = "uid://cqxwgmie8rqv3"
+
 [sub_resource type="Resource" id="Resource_ex51q"]
 resource_name = "Cells"
 script = ExtResource("11_lceau")
@@ -49,7 +69,8 @@ cells_variants = Dictionary[int, ExtResource("10_l0irb")]({
 3: ExtResource("16_fqit6"),
 4: ExtResource("17_vllr3"),
 5: ExtResource("18_3toe2"),
-6: ExtResource("19_38up8")
+6: ExtResource("19_38up8"),
+7: SubResource("Resource_w4hmb")
 })
 metadata/_custom_type_script = "uid://u32mo4h08uhp"
 
@@ -494,13 +515,14 @@ sources/0 = SubResource("TileSetAtlasSource_6bfml")
 script = ExtResource("1_ejxvy")
 battle_context = NodePath("Context")
 
-[node name="Context" type="Node" parent="." unique_id=1886788445 node_paths=PackedStringArray("scene_pathes", "displayer", "scene_parameters", "vfx_player", "timers_provider")]
+[node name="Context" type="Node" parent="." unique_id=1886788445 node_paths=PackedStringArray("scene_pathes", "displayer", "scene_parameters", "vfx_player", "timers_provider", "battle_camera")]
 script = ExtResource("2_kps5m")
 scene_pathes = NodePath("../Pathes")
 displayer = NodePath("../main_map/grid_displayer")
 scene_parameters = NodePath("../Parameters")
 vfx_player = NodePath("../VFXPlayer")
 timers_provider = NodePath("../TimersProvider")
+battle_camera = NodePath("../Camera2D")
 installers_path = Array[String](["uid://l8b0aaa0ml1i", "uid://dnip0wxkyg38n", "uid://bn2ykdswolt7f"])
 metadata/_custom_type_script = "uid://l4sx0duq733s"
 
@@ -540,3 +562,4 @@ script = ExtResource("23_vkh57")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1409351287]
 position = Vector2(-18, 72)
 zoom = Vector2(3.47, 3.47)
+script = ExtResource("25_5oqcu")

@@ -14,6 +14,7 @@ const INPUT_LISTENER_PC             := preload("uid://d3tp5j8bif48f")
 const STATE_MACHINE_BATLLE_TURN     := preload("uid://c228xvjtjevc")
 const STATE_MACHINE_BATTLE_INPUT    := preload("uid://uet6oj2w0ibm")
 const STATE_MACHINE_BATLLE          := preload("uid://6t1om25c2bj7")
+const STATE_MACHINE_BATLLE_CAMERA   := preload("uid://csgsr3cawjnlc")
 
 # Drawers
 const DRAWER_CELLS                  := preload("uid://cnktn0e0plssk")
@@ -34,6 +35,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	container.bind(BattleSceneParameters)        .from_instance(battle.scene_parameters)
 	container.bind(SkillsVFXPlayer)              .from_instance(battle.vfx_player)
 	container.bind(TimersProvider)               .from_instance(battle.timers_provider)
+	container.bind(BattleCamera)                 .from_instance(battle.battle_camera)
 	
 	container.bind(SERVICE_BATTLE_INITIATIVE)    .as_single()
 	container.bind(SERVICE_MOVE)                 .as_single()
@@ -42,6 +44,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	container.bind(STATE_MACHINE_BATTLE_INPUT)   .as_single()
 	container.bind(STATE_MACHINE_BATLLE_TURN)    .as_single()
 	container.bind(STATE_MACHINE_BATLLE)         .as_single()
+	container.bind(STATE_MACHINE_BATLLE_CAMERA)  .as_single()
 	
 	container.bind(DRAWER_CELLS)                 .as_transient()
 	container.bind(DRAWER_FIELD_GRID)            .as_transient()
@@ -60,6 +63,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	
 	container.inject(battle.displayer)
 	container.inject(battle.vfx_player)
+	container.inject(battle.battle_camera)
 	container.inject(bridge)
 	
 	#container.bind(DataProvider)               .from_instance(DATA_PROVIDER_BATTLE.new(container))

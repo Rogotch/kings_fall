@@ -44,7 +44,7 @@ func Exit() -> void:
 class StartBattle   extends StatesBattle:
 	func Enter() -> void:
 		battle_turns.input_sm.LockInput()
-		characters_controller.spawn_squads_by_params()
+		characters_controller.SpawnSquadsByParams()
 		initiative.BaseSetUpCharactrers(characters_controller.characters_all)
 		initiative.UpdateInitiative()
 		battle_controller.Battle()

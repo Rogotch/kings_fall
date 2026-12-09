@@ -15,6 +15,7 @@ var visual         : BaseCharacterVisual
 var parameters     : CharacterParameters
 var skills_manager : SkillsManagerCharacter
 var input_listener : InputListener
+var face_direction : Vector2i
 
 static func get_inject_dependencies() -> Array:
 	return [
@@ -35,9 +36,11 @@ func inject_dependencies(
 		factory_skills_managers : FactorySkillsManagers,
 		input_listener_service  : InputListener,
 		player                  : bool,
+		_face_direction         : Vector2i,
 		) -> void:
 	factory_visual = factory_new_visual
 	input_listener = input_listener_service
+	face_direction = _face_direction
 	factory_movement       .Create(self)
 	factory_controllers    .Create(self, player)
 	factory_params         .Create(self)
@@ -62,6 +65,7 @@ func configure_character(on_position : Vector2i) -> void:
 	move_service.place_on_position(on_position)
 	factory_visual.load_visual_node(self)
 	controller.state_machine.Idle()
+	visual.SetDirection(move_service.GetDirection(move_service.map_position + face_direction))
 	pass
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

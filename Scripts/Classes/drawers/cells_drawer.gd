@@ -17,6 +17,8 @@ enum CELL_TYPE {
 		ATTACK_POTENTIAL,
 		## Выбранные клетки для атаки
 		ATTACK_SELECTED,
+		## Клетка активного персонажа
+		CHARACTER_SELECTION,
 	}
 
 var battlefield_parameters : BattleFieldParameters

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RunConfigsBattle" format=3 uid="uid://eje4ldqnta2e"]
+
+[ext_resource type="Script" uid="uid://dr6woaijs3488" path="res://Scripts/Classes/configs/run_configs/run_configs_battle.gd" id="1_ls4xa"]
+
+[resource]
+script = ExtResource("1_ls4xa")
+camera_lerp_weight = 0.04
+metadata/_custom_type_script = "uid://dr6woaijs3488"

@@ -11,12 +11,14 @@
             "id": "35b765f7025ae37b",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Game design template/Game loops/Drawing 2026-11-28 21.18.47.excalidraw.md"
+                "file": "Game design template/Design pillars.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-28 21.18.47.excalidraw"
+              "icon": "lucide-file",
+              "title": "Design pillars"
             }
           }
         ]
@@ -189,6 +191,10 @@
   },
   "active": "35b765f7025ae37b",
   "lastOpenFiles": [
+    "Game design template/Feature template.md",
+    "Game design template/Design pillars.md",
+    "Game design template/Game loops/Drawing 2026-11-28 21.18.47.excalidraw.md",
+    "Game design template/Game loops/Untitled_drawing_(1).png",
     "Historical Problem Space Framework.md"
   ]
 }

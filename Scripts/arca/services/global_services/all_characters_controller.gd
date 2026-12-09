@@ -28,23 +28,23 @@ func _init(
 	battle_service = battle
 	pass
 
-func spawn_squads_by_params() -> void:
+func SpawnSquadsByParams() -> void:
 	spawn_squads(battle_service.squad_player, true)
 	spawn_squads(battle_service.squad_enemy, false)
 	pass
 
 func spawn_squads(squad : SquadData, is_player : bool) -> void:
 	for character_data in squad.squad_members:
-		var spawn_position : Vector2i
+		var spawn_position      : Vector2i
 		
+		var field_size          : Vector2i = battle_params.battle_field_parameters.field_size
+		var field_direction     : Vector2i = Vector2i(0, 1)
+		var face_direction      : Vector2i = field_direction if !is_player else -field_direction
 		if is_player:
-			var field_size      : Vector2i = battle_params.battle_field_parameters.field_size
-			var field_direction : Vector2i = Vector2i(0, 1)
 			spawn_position = (field_size * field_direction - field_direction) - character_data.start_position
 		else:
 			spawn_position = character_data.start_position
-		
-		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, true)
+		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, face_direction, true)
 		characters_all.append(character)
 		(characters_player
 		 if is_player else 

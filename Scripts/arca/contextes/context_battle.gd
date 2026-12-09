@@ -7,3 +7,4 @@ extends ArcaNodeContext
 @export var scene_parameters : BattleSceneParameters
 @export var vfx_player       : SkillsVFXPlayer
 @export var timers_provider  : TimersProvider
+@export var battle_camera    : BattleCamera

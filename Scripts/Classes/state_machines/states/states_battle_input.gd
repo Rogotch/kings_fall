@@ -46,6 +46,7 @@ func Enter()  -> void:
 
 func Exit()   -> void:
 	disconnect_action()
+	displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.CHARACTER_SELECTION)
 	pass
 
 func set_action        ()                              -> void:
@@ -141,6 +142,11 @@ class InputCharacterFocus        extends InputFocus:
 		SetCharacter(selected_character)
 		pass
 	
+	func Enter()  -> void:
+		super.Enter()
+		cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.CHARACTER_SELECTION, [character.GetPosition()])
+		pass
+	
 	func SetCharacter      (new_character : BaseCharacter) -> void:
 		character = new_character
 		pass
@@ -220,10 +226,13 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 			#cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS,    base_skill_context.focused_cells)
 			cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED, base_skill_context.affected_cells)
 		
-		if can_move_to_cell(cell):
+		elif can_move_to_cell(cell):
 			if  skills_manager.base_skill != null:
 				skills_manager.base_skill.EndFocus()
 			cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.MOVE, Array([cell], TYPE_VECTOR2I, "", null))
+		
+		else:
+			super.focus_cell(cell)
 		pass
 	
 	func show_move_area() -> void:
@@ -232,6 +241,7 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 		pass
 	
 	func unfocus_cell(cell : Vector2i) -> void:
+		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.NONE)
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.MOVE)
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS)
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED)
