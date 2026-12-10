@@ -1,20 +1,29 @@
 class_name SMBattleCamera
 extends    RefCounted
 
-var current_state : StatesBattleCamera
-var camera        : BattleCamera
-var configs       : RunConfigsBattle
+var current_state  : StatesBattleCamera
+var camera         : BattleCamera
+var move_system    : BattleMoveSystem
+var input_listener : InputListener
+var configs        : RunConfigsBattle
 
 static func get_dependencies() -> Array:
 	return [
+			BattleMoveSystem,
+			InputListener,
 			RunConfigsBattle,
 		]
 
 func _init(
+		m_system       : BattleMoveSystem,
+		_input         : InputListener,
 		battle_configs : RunConfigsBattle,
 	) -> void:
-	configs = battle_configs
+	move_system    = m_system
+	input_listener = _input
+	configs        = battle_configs
 	pass
+
 
 func change_state(new_state : StatesBattleCamera) -> void:
 	if  current_state != null:
@@ -43,7 +52,7 @@ func Manual() -> void:
 	change_state(new_state)
 	pass
 
-func SkillAim() -> void:
-	var new_state : StatesBattleCamera.SkillAim    = StatesBattleCamera.SkillAim.new(self)
+func SkillAim(from_character : BaseCharacter) -> void:
+	var new_state : StatesBattleCamera.SkillAim    = StatesBattleCamera.SkillAim.new(self, from_character)
 	change_state(new_state)
 	pass

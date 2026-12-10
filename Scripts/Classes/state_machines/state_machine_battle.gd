@@ -5,6 +5,7 @@ var battle_turns          : SMBattleTurns
 var initiative            : InitiativeService
 var characters_controller : AllCharactersController
 var events                : BattleEvents
+var camera_state_machine  : SMBattleCamera
 
 var current_state         : StatesBattle
 
@@ -14,18 +15,21 @@ static func get_dependencies() -> Array:
 				InitiativeService,
 				AllCharactersController,
 				BattleEvents,
+				SMBattleCamera,
 		]
 
 func _init(
 			turns_sm                  : SMBattleTurns,
 			initiative_service        : InitiativeService,
 			all_characters_controller : AllCharactersController,
-			events_system      : BattleEvents,
+			events_system             : BattleEvents,
+			camera_sm                 : SMBattleCamera,
 	) -> void:
 	battle_turns          = turns_sm 
 	initiative            = initiative_service
 	characters_controller = all_characters_controller
 	events                = events_system
+	camera_state_machine  = camera_sm
 	pass
 
 

@@ -1,19 +1,24 @@
 class_name SMBattleTurns
 extends RefCounted
 
-var input_sm      : SMBattleInput
-var initiative    : InitiativeService
-var events        : BattleEvents
-var map_displayer : MapDisplayer
+var input_sm             : SMBattleInput
+var initiative           : InitiativeService
+var events               : BattleEvents
+var map_displayer        : MapDisplayer
+var camera_state_machine : SMBattleCamera
+var timers_provider      : TimersProvider
+
 
 var current_state : StatesBattleTurn
 
 static func get_dependencies() -> Array:
 	return [
-		SMBattleInput,
-		InitiativeService,
-		BattleEvents,
-		MapDisplayer,
+			SMBattleInput,
+			InitiativeService,
+			BattleEvents,
+			MapDisplayer,
+			SMBattleCamera,
+			TimersProvider,
 		]
 
 func _init(
@@ -21,11 +26,15 @@ func _init(
 		initiative_service : InitiativeService,
 		events_system      : BattleEvents,
 		_map_displayer     : MapDisplayer,
+		camera_controller  : SMBattleCamera,
+		timers             : TimersProvider,
 	) -> void:
-	input_sm      = input_listener
-	initiative    = initiative_service
-	events        = events_system
-	map_displayer = _map_displayer
+	input_sm             = input_listener
+	initiative           = initiative_service
+	events               = events_system
+	map_displayer        = _map_displayer
+	camera_state_machine = camera_controller
+	timers_provider      = timers
 	pass
 
 func change_state(new_state : StatesBattleTurn) -> void:

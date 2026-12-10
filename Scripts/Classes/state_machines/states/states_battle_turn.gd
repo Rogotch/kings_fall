@@ -5,28 +5,24 @@ extends RefCounted
 var battle_state_machine : SMBattleTurns
 
 var  input_state_machine : SMBattleInput:
-	set(value):
-		return
-	get():
-		return battle_state_machine.input_sm
+	set(value): return
+	get():      return battle_state_machine.input_sm
 
 var  initiative          : InitiativeService:
-	set(value):
-		return
-	get():
-		return battle_state_machine.initiative
+	set(value): return
+	get():      return battle_state_machine.initiative
 
 var  events              : BattleEvents:
-	set(value):
-		return
-	get():
-		return battle_state_machine.events
+	set(value): return
+	get():      return battle_state_machine.events
 
 var  map_displayer       : MapDisplayer:
-	set(value):
-		return
-	get():
-		return battle_state_machine.map_displayer
+	set(value): return
+	get():      return battle_state_machine.map_displayer
+
+var  camera_state_machine : SMBattleCamera:
+	set(value): return
+	get():      return battle_state_machine.camera_state_machine
 
 func _init(
 		battle_turns     : SMBattleTurns
@@ -60,6 +56,7 @@ class CharacterTurn extends StatesBattleTurn:
 # TODO StartTurn
 class StartTurn  extends CharacterTurn:
 	func Enter() -> void:
+		camera_state_machine.OnCharacter(character)
 		character.controller.StartTurn()
 		battle_state_machine.Turn(character)
 		pass

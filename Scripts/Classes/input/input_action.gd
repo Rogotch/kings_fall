@@ -6,6 +6,12 @@ signal activated
 signal performed
 signal canceled
 
+func Enter() -> void:
+	pass
+
+func Exit() -> void:
+	pass
+
 func Activate() -> void:
 	activated.emit()
 	pass
@@ -20,6 +26,9 @@ func Cancel()  -> void:
 
 func FullCancel()  -> void:
 	canceled.emit()
+	pass
+
+func ReciveRelative(relative : Vector2)  -> void:
 	pass
 
 class IAFocusCell  extends  InputAction:
@@ -48,5 +57,32 @@ class IASelectCell extends  IAFocusCell:
 	func Activate() -> void:
 		super.Activate()
 		cell_selected.emit(focused_cell)
+		pass
+	pass
+
+class IADrag extends  InputAction:
+	signal drag_started
+	signal drag_stopped
+	signal relative_drag(value : Vector2)
+	var draging : bool
+	
+	func Enter() -> void:
+		super.Enter()
+		StartDrag()
+		pass
+	
+	func StartDrag() -> void:
+		draging = true
+		drag_started.emit()
+		pass
+	
+	func StopDrag() -> void:
+		draging = false
+		drag_stopped.emit()
+		pass
+	
+	func ReciveRelative(relative : Vector2)  -> void:
+		if draging:
+			relative_drag.emit(relative)
 		pass
 	pass

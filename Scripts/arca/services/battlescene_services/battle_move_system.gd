@@ -93,6 +93,12 @@ func GetPositionByMap(map_cell : Vector2i) -> Vector2:
 	return map.map_to_local(map_cell)
 	pass
 
+func GetCenterPosition() -> Vector2:
+	var rect : Rect2i = parameters.battle_field_parameters.get_filled_rect()
+	#var rect : Rect2 = Rect2(parameters.battle_field_parameters.get_filled_rect())
+	return GetPositionByMap(rect.get_center())
+	pass
+
 func GetCharacterByMap(map_cell : Vector2i) -> BaseCharacter:
 	if cells.has(map_cell) && cells[map_cell] != null:
 		return cells[map_cell]

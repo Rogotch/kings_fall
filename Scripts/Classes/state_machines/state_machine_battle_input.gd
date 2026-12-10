@@ -1,13 +1,14 @@
 class_name SMBattleInput
 extends    RefCounted
 
-var last_input_state : StatesBattleInput
-var current_state    : StatesBattleInput
+var last_input_state      : StatesBattleInput
+var current_state         : StatesBattleInput
 
-var input_service    : InputListener
-var move_system      : BattleMoveSystem
-var displayer        : MapDisplayer
-var events           : BattleEvents
+var input_service         : InputListener
+var move_system           : BattleMoveSystem
+var displayer             : MapDisplayer
+var events                : BattleEvents
+var camera_sm             : SMBattleCamera
 
 static func get_dependencies() -> Array:
 	return [
@@ -15,6 +16,7 @@ static func get_dependencies() -> Array:
 			BattleMoveSystem,
 			MapDisplayer,
 			BattleEvents,
+			SMBattleCamera,
 		]
 
 func _init(
@@ -22,11 +24,13 @@ func _init(
 		_move_system   : BattleMoveSystem,
 		_displayer     : MapDisplayer,
 		_events        : BattleEvents,
+		camera_state_m : SMBattleCamera,
 	) -> void:
 	input_service = _input_service
 	move_system   = _move_system
 	displayer     = _displayer
 	events        = _events
+	camera_sm     = camera_state_m
 	pass
 
 func change_current_input(new_input_state : StatesBattleInput) -> void:
@@ -47,15 +51,15 @@ func SetLatestState() -> void:
 	pass
 
 func LockInput() -> void:
-	change_current_input(StatesBattleInput.NoInput                  .new(self, input_service, move_system, displayer))
+	change_current_input(StatesBattleInput.NoInput                  .new(self))
 	pass
 
 func Focus() -> void:
-	change_current_input(StatesBattleInput.InputFocus               .new(self, input_service, move_system, displayer))
+	change_current_input(StatesBattleInput.InputFocus               .new(self))
 	pass
 
 func CharacterFocus(character : BaseCharacter) -> void:
-	change_current_input(StatesBattleInput.InputCharacterFocus      .new(self, input_service, move_system, displayer, character))
+	change_current_input(StatesBattleInput.InputCharacterFocus      .new(self, character))
 	pass
 
 #func SelectCellSingle() -> void:
@@ -63,11 +67,11 @@ func CharacterFocus(character : BaseCharacter) -> void:
 	#pass
 
 func SelectCellSingleBase(character : BaseCharacter) -> void:
-	change_current_input(StatesBattleInput.InputSelectCellSingleBase.new(self, input_service, move_system, displayer, character))
+	change_current_input(StatesBattleInput.InputSelectCellSingleBase.new(self, character))
 	pass
 
 func SelectCellSingleSkill(character : BaseCharacter, skill : WarpedSkill) -> void:
-	change_current_input(StatesBattleInput.InputSelectCellSingleSkill.new(self, input_service, move_system, displayer, character, skill))
+	change_current_input(StatesBattleInput.InputSelectCellSingleSkill.new(self, character, skill))
 	pass
 
 #func SelectCellMulti() -> void:

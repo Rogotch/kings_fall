@@ -5,28 +5,28 @@ extends RefCounted
 var battle_controller     : SMBattle
 
 var battle_turns          : SMBattleTurns:
-	set(value):
-		return null
-	get():
-		return battle_controller.battle_turns
+	set(value): return null
+	get():      return battle_controller.battle_turns
 
 var initiative            : InitiativeService:
-	set(value):
-		return null
-	get():
-		return battle_controller.initiative
+	set(value): return null
+	get():      return battle_controller.initiative
 
 var characters_controller : AllCharactersController:
-	set(value):
-		return null
-	get():
-		return battle_controller.characters_controller
+	set(value): return null
+	get():      return battle_controller.characters_controller
 
 var  events               : BattleEvents:
-	set(value):
-		return
-	get():
-		return battle_controller.events
+	set(value): return
+	get():      return battle_controller.events
+
+var  camera_state_machine : SMBattleCamera:
+	set(value): return
+	get():      return battle_controller.camera_state_machine
+
+var  timers_provider     : TimersProvider:
+	set(value): return
+	get():      return battle_controller.timers_provider
 
 func _init(
 		battle_sm : SMBattle
@@ -43,6 +43,7 @@ func Exit() -> void:
 # TODO Start Battle
 class StartBattle   extends StatesBattle:
 	func Enter() -> void:
+		camera_state_machine.BattleStart()
 		battle_turns.input_sm.LockInput()
 		characters_controller.SpawnSquadsByParams()
 		initiative.BaseSetUpCharactrers(characters_controller.characters_all)

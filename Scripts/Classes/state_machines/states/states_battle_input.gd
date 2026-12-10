@@ -2,66 +2,88 @@
 class_name StatesBattleInput
 extends RefCounted
 
-var input_service    : InputListener
-var move_system      : BattleMoveSystem
-var displayer        : MapDisplayer
 var input_sm         : SMBattleInput
 
-var input_action     : InputAction
+var move_system      : BattleMoveSystem:
+	set(value):return
+	get:       return input_sm.move_system
+
+var displayer        : MapDisplayer:
+	set(value):return
+	get:       return input_sm.displayer
+
+var input_service    : InputListener:
+	set(value):return
+	get:       return input_sm.input_service
 
 var cells_displayer  : CellsDrawer:
-	set(value):
-		return
-	get:
-		return displayer.cells_displayer
+	set(value):return
+	get:       return displayer.cells_displayer
 
 var field_displayer : FieldDrawer:
-	set(value):
-		return
-	get:
-		return displayer.field_displayer
+	set(value):return
+	get:       return displayer.field_displayer
 
 var events          : BattleEvents:
-	set(value):
-		return
-	get:
-		return input_sm.events
+	set(value):return
+	get:       return input_sm.events
+
+var camera_sm       : SMBattleCamera:
+	set(value):return
+	get:       return input_sm.camera_sm
+
+var input_action    : InputAction
 
 func _init(
 		_input_sm      : SMBattleInput,
-		_input_service : InputListener,
-		_move_system   : BattleMoveSystem,
-		_displayer     : MapDisplayer
 	) -> void:
 	input_sm      = _input_sm
-	input_service = _input_service
-	move_system   = _move_system
-	displayer     = _displayer
 	pass
 
 func Enter()  -> void:
-	set_action()
-	connect_action()
+	input_service_connect()
+	set_base_action()
 	pass
 
 func Exit()   -> void:
-	disconnect_action()
+	input_service_disconnect()
+	disconnect_action(input_action)
 	displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.CHARACTER_SELECTION)
 	pass
 
-func set_action        ()                              -> void:
+func input_service_connect() -> void:
+	input_service.action_changed.connect(action_changed)
+	input_service.start_draging_request.connect(drag_request)
 	pass
 
-func connect_action    ()                              -> void:
+func input_service_disconnect() -> void:
+	input_service.action_changed.disconnect(action_changed)
+	input_service.start_draging_request.disconnect(drag_request)
 	pass
 
-func disconnect_action ()                              -> void:
+func drag_request() -> void:
+	pass
+
+func set_base_action   ()                              -> void:
+	pass
+
+func connect_action    (action : InputAction)          -> void:
+	pass
+
+func disconnect_action (action : InputAction)          -> void:
 	pass
 
 func action_activated  ()                              -> void:
 	pass
 
 func action_canceled   ()                              -> void:
+	pass
+
+func action_changed    (new_action : InputAction)      -> void:
+	if input_action != null:
+		disconnect_action(input_action)
+	input_action = new_action
+	connect_action(new_action)
 	pass
 
 func focus_cell        (cell : Vector2i)               -> void:
@@ -95,25 +117,27 @@ class NoInput                    extends StatesBattleInput:
 # Focus
 class InputFocus                 extends StatesBattleInput:
 	var focus_cell_action : InputAction.IAFocusCell:
-		set(value):
-			return
-		get:
-			return input_action as InputAction.IAFocusCell
+		set(value): return
+		get:        return	null\
+							if  (input_action is not InputAction.IAFocusCell)\
+							else input_action as     InputAction.IAFocusCell
 	
-	func set_action() -> void:
+	func set_base_action() -> void:
 		input_action = input_service.FocusCell()
 		pass
 	
-	func connect_action()    -> void:
-		super.connect_action()
-		focus_cell_action.cell_focused  .connect(focus_cell)
-		focus_cell_action.cell_unfocused.connect(unfocus_cell)
+	func connect_action(action : InputAction)    -> void:
+		super.connect_action(action)
+		if  action is InputAction.IAFocusCell:
+			action.cell_focused  .connect(focus_cell)
+			action.cell_unfocused.connect(unfocus_cell)
 		pass
 	
-	func disconnect_action() -> void:
-		super.disconnect_action()
-		focus_cell_action.cell_focused  .disconnect(focus_cell)
-		focus_cell_action.cell_unfocused.disconnect(unfocus_cell)
+	func disconnect_action(action : InputAction) -> void:
+		super.disconnect_action(action)
+		if  action is InputAction.IAFocusCell:
+			action.cell_focused  .disconnect(focus_cell)
+			action.cell_unfocused.disconnect(unfocus_cell)
 		pass
 	
 	func focus_cell(cell : Vector2i)  -> void:
@@ -133,12 +157,9 @@ class InputCharacterFocus        extends InputFocus:
 	
 	func _init(
 			_input_sm          : SMBattleInput,
-			_input_service     : InputListener,
-			_move_system       : BattleMoveSystem,
-			_displayer         : MapDisplayer,
 			selected_character : BaseCharacter
 		) -> void:
-		super._init(_input_sm, _input_service, _move_system, _displayer)
+		super._init(_input_sm)
 		SetCharacter(selected_character)
 		pass
 	
@@ -155,33 +176,37 @@ class InputCharacterFocus        extends InputFocus:
 # Select Cell Single
 class InputSelectCellSingle      extends InputCharacterFocus:
 	var skills_manager  : SkillsManager:
-		set(value):
-			return
-		get:
-			return character.skills_manager
+		set(value): return
+		get:        return character.skills_manager
 			
 	var select_cell_action : InputAction.IASelectCell:
-		set(value):
-			return
-		get:
-			return input_action as InputAction.IASelectCell
+		set(value): return
+		get:        return input_action as InputAction.IASelectCell
 	
-	func set_action() -> void:
-		input_action = input_service.SelectCell()
+	func set_base_action() -> void:
+		input_service.SelectCell()
 		pass
 	
-	func connect_action()    -> void:
-		super.connect_action()
-		input_action.activated    .connect(action_activated)
-		input_action.canceled     .connect(action_canceled)
-		input_action.cell_selected.connect(select_cell)
+	func connect_action(action : InputAction)    -> void:
+		super.connect_action(action)
+		if  action is InputAction.IASelectCell:
+			action.activated    .connect(action_activated)
+			action.canceled     .connect(action_canceled)
+			action.cell_selected.connect(select_cell)
+		if  action is InputAction.IADrag:
+			action.drag_stopped .connect(set_base_action)
+			pass
 		pass
 	
-	func disconnect_action() -> void:
-		super.disconnect_action()
-		input_action.activated    .disconnect(action_activated)
-		input_action.canceled     .disconnect(action_canceled)
-		input_action.cell_selected.disconnect(select_cell)
+	func disconnect_action(action : InputAction) -> void:
+		super.disconnect_action(action)
+		if  action is InputAction.IASelectCell:
+			action.activated    .disconnect(action_activated)
+			action.canceled     .disconnect(action_canceled)
+			action.cell_selected.disconnect(select_cell)
+		if  action is InputAction.IADrag:
+			action.drag_stopped .disconnect(set_base_action)
+			pass
 		pass
 	
 	func can_use_skill(skill : WarpedSkillCharacter, on_cell : Vector2i) -> bool:
@@ -210,7 +235,8 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 		super.Enter()
 		show_potential_targets(skills_manager.base_skill)
 		show_move_area()
-		focus_cell(input_service.focused_cell)
+		input_service.RefocusCell()
+		#focus_cell(input_service.focused_cell)
 		pass
 	
 	func Exit()   -> void:
@@ -222,8 +248,6 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 	func focus_cell(cell : Vector2i)  -> void:
 		if   can_use_skill(skills_manager.base_skill, cell):
 			base_skill_context = skills_manager.base_skill.FocusCell(cell)
-			#var context : SkillContext = skills_manager.base_skill.FocusCell(cell)
-			#cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS,    base_skill_context.focused_cells)
 			cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED, base_skill_context.affected_cells)
 		
 		elif can_move_to_cell(cell):
@@ -251,8 +275,13 @@ class InputSelectCellSingleBase  extends InputSelectCellSingle:
 		if can_use_skill(skills_manager.base_skill, cell):
 			state_machine.Attack(skills_manager.base_skill, cell)
 		if can_move_to_cell(cell):
+			camera_sm.OnCharacter(character)
 			state_machine.Move(cell)
 		unfocus_cell(cell)
+		pass
+	
+	func drag_request() -> void:
+		camera_sm.Manual()
 		pass
 	pass
 
@@ -263,18 +292,16 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 	
 	func _init(
 			_input_sm          : SMBattleInput,
-			_input_service     : InputListener,
-			_move_system       : BattleMoveSystem,
-			_displayer         : MapDisplayer,
 			selected_character : BaseCharacter,
 			selected_skill     : WarpedSkill,
 		) -> void:
-		super._init(_input_sm, _input_service, _move_system, _displayer, selected_character)
+		super._init(_input_sm, selected_character)
 		skill = selected_skill
 		pass
 	
 	func Enter()  -> void:
 		super.Enter()
+		camera_sm.SkillAim(character)
 		skill_context = skill.FocusCell(character.move_service.map_position)
 		#show_potential_targets(skill)
 		cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_RANGE, skill.GetRangeCells(skill_context))
@@ -292,6 +319,7 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 		events.cancel.emit()
 		skill.EndFocus()
 		input_sm.SelectCellSingleBase(character)
+		camera_sm.OnCharacter(character)
 		pass
 	
 	func focus_cell(cell : Vector2i)  -> void:

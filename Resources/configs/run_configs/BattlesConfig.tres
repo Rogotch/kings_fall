@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_ls4xa")
-camera_lerp_weight = 0.04
+camera_lerp_weight = 0.03
+camera_drag_hold_timer = 0.2
 metadata/_custom_type_script = "uid://dr6woaijs3488"

@@ -1,24 +1,32 @@
 class_name InputListener
 extends RefCounted
 
+signal action_changed(new_action : InputAction)
+signal start_draging_request
+
 var battle_map              : TileMapLayer
 #var displayer              : MapDisplayer
 var cells_displayer         : CellsDrawer
 var battle_field_parameters : BattleFieldParameters
+var configs                 : RunConfigsBattle
+
 var focused_cell            : Vector2i
 var focused_character       : BaseCharacter
 var input_enabled           : bool = true
 
 var current_input           : InputAction
+var hold_checker            : HoldChecker 
 
 static func get_dependencies() -> Array:
 	return 	[
+				RunConfigsBattle,
 				ScenePathesBattle,
 				BattleSceneParameters,
 				MapDisplayer,
 			]
 
 func _init(
+		battle_configs : RunConfigsBattle,
 		pathes         : ScenePathesBattle,
 		parameters     : BattleSceneParameters,
 		map_displayer  : MapDisplayer,
@@ -27,6 +35,16 @@ func _init(
 	battle_field_parameters = parameters.battle_field_parameters
 	#displayer       = map_displayer
 	cells_displayer         = map_displayer.cells_displayer
+	configs                 = battle_configs
+	
+	hold_checker = HoldChecker.new()
+	hold_checker.hold_time  = configs.camera_drag_hold_timer
+	hold_checker.timeout.connect(holded_activate)
+	pass
+
+func physics_tick(delta: float) -> void:
+	if  hold_checker.active:
+		hold_checker.Tick(delta)
 	pass
 
 func recive_input(event : InputEvent) -> void:
@@ -34,9 +52,13 @@ func recive_input(event : InputEvent) -> void:
 
 #region Cells focus
 func RefocusCell() -> void:
-	focus_cell(focused_cell)
+	if is_can_refocus_cell():
+		focus_cell(focused_cell)
 	pass
 
+func is_can_refocus_cell() -> bool:
+	return true
+	pass
 #func get_raw_focused_cell() -> Vector2i:
 	#return Vector2i.ZERO
 	#pass
@@ -58,6 +80,10 @@ func FocusCell() -> InputAction.IAFocusCell:
 func SelectCell() -> InputAction.IASelectCell:
 	return change_action(InputAction.IASelectCell.new())
 	pass
+
+func Drag() -> InputAction.IADrag:
+	return change_action(InputAction.IADrag.new())
+	pass
 #endregion
 
 #region CHracter focus
@@ -78,7 +104,10 @@ func UnfocusCharacter(character : BaseCharacter) -> void:
 func change_action(new_action : InputAction) -> InputAction:
 	if current_input != null && current_input != new_action:
 		cancel()
+		current_input.Exit()
 	current_input = new_action
+	action_changed.emit(current_input)
+	current_input.Enter()
 	RefocusCell()
 	return current_input
 	pass
@@ -95,3 +124,48 @@ func cancel() -> void:
 		return
 	current_input.Cancel()
 	pass
+
+#region Drag hold
+func start_hold() -> void:
+	hold_checker.Start()
+	pass
+
+func stop_hold() -> void:
+	hold_checker.Stop()
+	if  current_input is InputAction.IADrag:
+		current_input.StopDrag()
+	pass
+
+func holded_activate() -> void:
+	start_draging_request.emit()
+	pass
+
+class HoldChecker:
+	signal timeout
+	var hold_time      : float
+	var remaining_time : float
+	var active         : bool
+	
+	func SetUp(time : float) -> void:
+		hold_time      = time
+		remaining_time = time
+		pass
+	
+	func Start() -> void:
+		remaining_time = hold_time
+		active = true
+		pass
+	
+	func Stop() -> void:
+		remaining_time = hold_time
+		active = false
+		pass
+	
+	func Tick(delta : float) -> void:
+		remaining_time -= delta
+		if remaining_time <= 0:
+			timeout.emit()
+			Stop()
+		pass
+	pass
+#endregion

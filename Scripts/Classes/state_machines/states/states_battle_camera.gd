@@ -4,10 +4,16 @@ extends RefCounted
 
 var camera_state_machine : SMBattleCamera
 
-var camera  : BattleCamera:
+var camera         : BattleCamera:
 	set(value): return null
 	get:        return null if camera_state_machine == null else camera_state_machine.camera
-var configs : RunConfigsBattle:
+var move_system    : BattleMoveSystem:
+	set(value): return null
+	get:        return null if camera_state_machine == null else camera_state_machine.move_system
+var input_listener : InputListener:
+	set(value): return null
+	get:        return null if camera_state_machine == null else camera_state_machine.input_listener
+var configs        : RunConfigsBattle:
 	set(value): return null
 	get:        return null if camera_state_machine == null else camera_state_machine.configs
 
@@ -16,12 +22,20 @@ func _init(state_machine : SMBattleCamera) -> void:
 	pass
 
 func Enter():
+	connect_action()
 	pass
 
 func Exit():
+	disconnect_action()
 	pass
 
 func StateTick():
+	pass
+
+func connect_action() -> void:
+	pass
+
+func disconnect_action() -> void:
 	pass
 
 class BattleStart extends StatesBattleCamera:
@@ -31,6 +45,7 @@ class BattleStart extends StatesBattleCamera:
 	
 	func Enter():
 		super.Enter()
+		camera.position = move_system.GetCenterPosition()
 		pass
 	
 	func Exit():
@@ -65,34 +80,71 @@ class OnCharacter extends CharacterFocused:
 		pass
 	
 	func StateTick():
-		camera.position = lerp(camera.position, character.position, configs.camera_lerp_weight)
+		camera.target = character.position
 		pass
 	pass
 
 class Manual extends StatesBattleCamera:
-	func _init(state_machine : SMBattleCamera) -> void:
-		super._init(state_machine)
-		pass
+	var action : InputAction.IADrag
 	
 	func Enter():
+		action = input_listener.Drag()
 		super.Enter()
+		camera.manual = true
 		pass
 	
 	func Exit():
 		super.Exit()
+		camera.manual = false
+		pass
+	
+	func connect_action() -> void:
+		action.relative_drag.connect(relative_drag)
+		pass
+	
+	func disconnect_action() -> void:
+		action.relative_drag.disconnect(relative_drag)
+		pass
+	
+	func relative_drag(relative : Vector2) -> void:
+		camera.position = camera.position - relative / camera.zoom
 		pass
 	pass
 
-class SkillAim extends StatesBattleCamera:
-	func _init(state_machine : SMBattleCamera) -> void:
-		super._init(state_machine)
-		pass
-	
+class SkillAim extends CharacterFocused:
+	var action : InputAction.IASelectCell
 	func Enter():
+		if input_listener.current_input is InputAction.IASelectCell:
+			print("action IASelectCell")
+			action = input_listener.current_input
+		else:
+			push_error("Wrong action type")
 		super.Enter()
 		pass
 	
 	func Exit():
 		super.Exit()
 		pass
+	
+	func connect_action() -> void:
+		super.connect_action()
+		if  action is not InputAction.IASelectCell:
+			return
+		action.cell_focused.connect(cell_focused)
+		pass
+	
+	func disconnect_action() -> void:
+		super.disconnect_action()
+		if  action is not InputAction.IASelectCell:
+			return
+		action.cell_focused.disconnect(cell_focused)
+		pass
+	
+	func cell_focused(cell : Vector2i) -> void:
+		var cell_position : Vector2 = move_system.GetPositionByMap(cell)
+		var target : Vector2 = (cell_position - character.position) * configs.camera_focus_position + character.position
+		camera.target = target
+		pass
 	pass
+
+#class FocusOnDamagedCharacter extends CharacterFocused:
