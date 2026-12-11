@@ -757,6 +757,7 @@ blend_point_6/name = &"W"
 blend_point_7/node = SubResource("AnimationNodeAnimation_gvmt6")
 blend_point_7/pos = Vector2(-0.90000004, -0.90000004)
 blend_point_7/name = &"NW"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 4, 2, 3, 4, 0, 4, 6, 4, 5, 6, 0, 6, 7)
 
 [node name="eight_sided" type="Node2D" unique_id=713498879]
 script = ExtResource("1_ync8l")
@@ -778,7 +779,6 @@ position = Vector2(0, -12)
 texture = ExtResource("2_ync8l")
 hframes = 12
 vframes = 8
-frame = 7
 
 [node name="animation" type="AnimationPlayer" parent="." unique_id=706592020]
 libraries/ = SubResource("AnimationLibrary_yjd36")
@@ -796,5 +796,6 @@ root_node = NodePath("../main_sprite")
 tree_root = SubResource("AnimationNodeBlendSpace2D_egjww")
 anim_player = NodePath("../direction")
 parameters/blend_position = Vector2(-0.8766789, 0.74458873)
+parameters/observer = null
 
 [connection signal="animation_finished" from="animation_tree" to="." method="_on_animation_tree_animation_finished"]

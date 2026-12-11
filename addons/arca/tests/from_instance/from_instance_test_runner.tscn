@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://arca_from_instance_test_runner"]
+[gd_scene format=3 uid="uid://cfny1gudyhcs5"]
 
-[ext_resource type="Script" path="res://addons/arca/tests/from_instance/from_instance_test_runner.gd" id="1"]
+[ext_resource type="Script" uid="uid://uc3ya3da46v" path="res://addons/arca/tests/from_instance/from_instance_test_runner.gd" id="1"]
 
-[node name="ArcaFromInstanceTestRunner" type="Control"]
+[node name="ArcaFromInstanceTestRunner" type="Control" unique_id=65377548]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
