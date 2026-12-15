@@ -44,7 +44,7 @@ func spawn_squads(squad : SquadData, is_player : bool) -> void:
 			spawn_position = (field_size * field_direction - field_direction) - character_data.start_position
 		else:
 			spawn_position = character_data.start_position
-		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, face_direction, true)
+		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, face_direction, is_player)
 		characters_all.append(character)
 		(characters_player
 		 if is_player else 

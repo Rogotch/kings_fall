@@ -6,22 +6,27 @@ signal state_changed(new_state : StatesBaseCharacter)
 var MoveSystem          : BattleMoveSystem
 var displayer           : MapDisplayer
 var character_owner     : BaseCharacter
+var events              : BattleEvents
+
 var current_state       : StatesBaseCharacter
 
 static func get_inject_dependencies() -> Array:
 	return [
 		BattleMoveSystem,
 		MapDisplayer,
+		BattleEvents,
 		]
 
 func inject_dependencies(
 		move_system     : BattleMoveSystem,
 		map_displayer   : MapDisplayer,
+		battle_events   : BattleEvents,
 		characters_body : BaseCharacter,
 	) -> void:
-	MoveSystem          = move_system
-	displayer           = map_displayer
-	character_owner     = characters_body
+	MoveSystem      = move_system
+	displayer       = map_displayer
+	events          = battle_events
+	character_owner = characters_body
 	character_owner.controller.state_machine = self
 	pass
 

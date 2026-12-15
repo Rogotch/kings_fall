@@ -6,6 +6,8 @@ var initiative            : InitiativeService
 var characters_controller : AllCharactersController
 var events                : BattleEvents
 var camera_state_machine  : SMBattleCamera
+var timers_provider       : TimersProvider
+var battle_configs        : RunConfigsBattle
 
 var current_state         : StatesBattle
 
@@ -16,6 +18,8 @@ static func get_dependencies() -> Array:
 				AllCharactersController,
 				BattleEvents,
 				SMBattleCamera,
+				TimersProvider,
+				RunConfigsBattle,
 		]
 
 func _init(
@@ -24,12 +28,16 @@ func _init(
 			all_characters_controller : AllCharactersController,
 			events_system             : BattleEvents,
 			camera_sm                 : SMBattleCamera,
+			timers                    : TimersProvider,
+			configs                   : RunConfigsBattle,
 	) -> void:
 	battle_turns          = turns_sm 
 	initiative            = initiative_service
 	characters_controller = all_characters_controller
 	events                = events_system
 	camera_state_machine  = camera_sm
+	timers_provider       = timers
+	battle_configs        = configs
 	pass
 
 

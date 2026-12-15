@@ -331,8 +331,6 @@ class InputSelectCellSingleSkill extends InputSelectCellSingle:
 	
 	func select_cell(cell : Vector2i) -> void:
 		if can_use_skill(skill, cell):
-			events.skill_used.emit(skill.skill.tag)
-			events.skill_used_index.emit(skills_manager.skills.find(skill))
 			state_machine.Attack(skill, cell)
 		unfocus_cell(cell)
 		pass

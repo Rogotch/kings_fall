@@ -11,6 +11,8 @@ static func get_dependencies() -> Array:
 
 #func recive_input(event: InputEvent) -> void:
 func unhandled_input(event: InputEvent) -> void:
+	if current_input == null:
+		return
 	if event is InputEventMouseMotion:
 		current_input.ReciveRelative(event.relative)
 	if event.is_action("battle_camera_drag"):

@@ -27,6 +27,7 @@ func inject_dependencies(warping_skill : BaseSkill, character : BaseCharacter) -
 func Activate(on_cell : Vector2i) -> void:
 	var context : SkillContext = FocusCell(on_cell)
 	skill.Activate(context)
+	skill_status.RunCooldown()
 	pass
 
 func FocusCell(cell : Vector2i) -> SkillContext:
@@ -71,7 +72,7 @@ func GetAffectedCells(context : SkillContext) -> Array[Vector2i]:
 	pass
 
 func get_skill_context(selected_cell : Vector2i) -> SkillContext:
-	var context : SkillContext = context_factory.Create(character_owner)
+	var context : SkillContext = context_factory.CreateContextCharacter(character_owner)
 	context.selected_cell = selected_cell
 	return context
 	pass

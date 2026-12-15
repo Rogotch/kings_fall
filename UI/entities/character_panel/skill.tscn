@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b7ie5l85v1128" path="res://Scripts/UI/entities/character_panel/skill_button.gd" id="1_tv4s7"]
 [ext_resource type="Shader" uid="uid://cp654hpkm67dy" path="res://Shaders/vertical_progress.gdshader" id="2_t6co4"]
+[ext_resource type="LabelSettings" uid="uid://dqkl4ukoubs8u" path="res://Resources/UI/labels_settings/skill_button_shortcut.tres" id="3_t6co4"]
+[ext_resource type="LabelSettings" uid="uid://dy32khjrn4drp" path="res://Resources/UI/labels_settings/skill_button_cooldown.tres" id="4_xfcg0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbo86"]
 resource_local_to_scene = true
@@ -17,13 +19,14 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xfcg0"]
+resource_local_to_scene = true
 shader = ExtResource("2_t6co4")
 shader_parameter/enabled = false
 shader_parameter/progress = 0.0
 shader_parameter/saturation = 0.0
 shader_parameter/lightness = 0.400000019
 shader_parameter/terminator_color = Color(1, 1, 1, 1)
-shader_parameter/terminator_size_px = 64.0
+shader_parameter/terminator_size_px = 32.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tv4s7"]
 content_margin_left = 0.0
@@ -34,10 +37,7 @@ bg_color = Color(0.1, 0.1, 0.1, 0.6)
 corner_radius_top_left = 3
 corner_radius_bottom_right = 3
 
-[sub_resource type="LabelSettings" id="LabelSettings_owlir"]
-font_size = 12
-
-[node name="skill_button" type="MarginContainer" unique_id=1257103498 node_paths=PackedStringArray("skill_border", "input_box", "skill_input", "icon", "button_num", "top_ui", "background")]
+[node name="skill_button" type="MarginContainer" unique_id=1257103498 node_paths=PackedStringArray("skill_border", "input_box", "skill_input", "icon", "button_num", "cooldown_num", "top_ui", "background")]
 custom_minimum_size = Vector2(44, 48)
 offset_right = 44.0
 offset_bottom = 44.0
@@ -51,6 +51,7 @@ input_box = NodePath("input_box")
 skill_input = NodePath("input_box/skill_input")
 icon = NodePath("skill_icon/icon")
 button_num = NodePath("top_ui/box/left/label_container/button_num")
+cooldown_num = NodePath("cooldown_label")
 top_ui = NodePath("top_ui")
 background = NodePath("skill_border/Panel")
 
@@ -101,7 +102,7 @@ theme_override_constants/margin_bottom = -4
 layout_mode = 2
 size_flags_vertical = 1
 text = "1"
-label_settings = SubResource("LabelSettings_owlir")
+label_settings = ExtResource("3_t6co4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -117,6 +118,14 @@ layout_mode = 2
 disabled = true
 toggle_mode = true
 flat = true
+
+[node name="cooldown_label" type="Label" parent="." unique_id=1951475802]
+visible = false
+layout_mode = 2
+text = "4"
+label_settings = ExtResource("4_xfcg0")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="mouse_entered" from="input_box/skill_input" to="." method="_on_skill_input_mouse_entered"]
 [connection signal="mouse_exited" from="input_box/skill_input" to="." method="_on_skill_input_mouse_exited"]

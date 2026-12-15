@@ -45,7 +45,10 @@ class BattleStart extends StatesBattleCamera:
 	
 	func Enter():
 		super.Enter()
-		camera.position = move_system.GetCenterPosition()
+		var center : Vector2 = move_system.GetCenterPosition()
+		camera.weight   = configs.camera_lerp_weight_start_battle
+		camera.position = center + configs.camera_start_battle_offset
+		camera.SetTarget(center)
 		pass
 	
 	func Exit():
@@ -73,6 +76,7 @@ class CharacterFocused extends StatesBattleCamera:
 class OnCharacter extends CharacterFocused:
 	func Enter():
 		super.Enter()
+		camera.weight = configs.camera_lerp_weight_on_character
 		pass
 	
 	func Exit():
@@ -114,8 +118,8 @@ class Manual extends StatesBattleCamera:
 class SkillAim extends CharacterFocused:
 	var action : InputAction.IASelectCell
 	func Enter():
+		camera.weight = configs.camera_lerp_weight_aim_ability
 		if input_listener.current_input is InputAction.IASelectCell:
-			print("action IASelectCell")
 			action = input_listener.current_input
 		else:
 			push_error("Wrong action type")
@@ -143,7 +147,7 @@ class SkillAim extends CharacterFocused:
 	func cell_focused(cell : Vector2i) -> void:
 		var cell_position : Vector2 = move_system.GetPositionByMap(cell)
 		var target : Vector2 = (cell_position - character.position) * configs.camera_focus_position + character.position
-		camera.target = target
+		camera.SetTarget(target)
 		pass
 	pass
 

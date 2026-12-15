@@ -7,9 +7,14 @@ func _init(arca_container: ArcaContainer) -> void:
 	container = arca_container
 	pass
 
-func Create(character : BaseCharacter) -> SkillContext:
-	var context : SkillContext = container.resolve(SkillContext)
+func CreateContextCharacter(character : BaseCharacter) -> SkillContextCharacter:
+	var context : SkillContextCharacter = container.resolve(SkillContextCharacter)
 	container.inject(context, [character])
+	return context
+	pass
+	
+func CreateContextHero(character : BaseCharacter) -> SkillContextHero:
+	var context : SkillContextHero = container.resolve(SkillContextHero)
 	return context
 	pass
 	

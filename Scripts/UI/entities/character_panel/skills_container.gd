@@ -22,11 +22,18 @@ func SetSkills(skills_manager : SkillsManager) -> void:
 			button.Disable(true)
 			button.ShowButtonNum(false)
 			continue
-		button.Disable(false)
 		var skill : WarpedSkill = skills_manager.skills[skill_index]
 		button.ShowButtonNum(true)
+		# TODO Показывать актуальную кнопку, если она перебинжена
+		# TODO Не показывать у героя, показывать уникальные
+		# TODO Не зеркалить кнопки
 		button.SetButtonNum(skill_index + 1)
-		button.SetUpByWarpedSkill(skill)
+		UpdateButton(skill_index, skill)
+	pass
+
+func UpdateButton(index : int, skill : WarpedSkill) -> void:
+	var button : SkillButtonBattle = GetButton(index)
+	button.SetUpByWarpedSkill(skill)
 	pass
 
 func AddSkillButton(skill_button : SkillButtonBattle, index : int) -> SkillButtonBattle:
@@ -48,8 +55,12 @@ func Cancel(exeption : int = -1) -> void:
 		button.Cancel()
 	pass
 
+func GetButton(index : int) -> SkillButtonBattle:
+	return skill_buttons[index]
+	pass
+	
 func CancelButton(index : int) -> void:
-	var button : SkillButtonBattle = skill_buttons[get_skill_index(index)]
+	var button : SkillButtonBattle = GetButton(get_skill_index(index))
 	button.Cancel()
 	pass
 

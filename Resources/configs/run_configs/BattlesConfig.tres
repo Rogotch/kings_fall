@@ -4,6 +4,9 @@
 
 [resource]
 script = ExtResource("1_ls4xa")
-camera_lerp_weight = 0.03
+camera_lerp_weight_start_battle = 0.03
+camera_lerp_weight_on_character = 0.04
+camera_lerp_weight_aim_ability = 0.06
 camera_drag_hold_timer = 0.2
+camera_start_battle_offset = Vector2(0, 20)
 metadata/_custom_type_script = "uid://dr6woaijs3488"

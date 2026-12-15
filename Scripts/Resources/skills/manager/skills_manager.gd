@@ -15,3 +15,8 @@ func _init(
 	) -> void:
 	factory = skills_factory
 	pass
+
+func Cooldown() -> void:
+	for skill in skills:
+		skill.skill_status.Cooldown()
+	pass

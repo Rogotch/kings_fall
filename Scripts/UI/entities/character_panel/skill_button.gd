@@ -17,6 +17,7 @@ const COLOR_TOGGLED_OFF := "1a1a1a99"
 @export var skill_input   : Button
 @export var icon          : TextureRect
 @export var button_num    : Label
+@export var cooldown_num  : Label
 @export var top_ui        : MarginContainer
 @export var background    : Panel
 
@@ -41,9 +42,14 @@ func _ready() -> void:
 
 func SetUpByWarpedSkill(skill : WarpedSkill) -> void:
 	set_button_icon(skill.skill.icon)
-	var progress : float = skill.skill_status.GetCooldownProgressValue()
-	progress_shader_enabled = progress < 1
+	var active_flag : bool  = skill.skill_status.IsActive()
+	var progress    : float = skill.skill_status.GetCooldownProgressValue()
+	prints(active_flag, progress)
+	cooldown_num.visible    = !active_flag
+	cooldown_num.text       = str(skill.skill_status.cooldown_progress)
+	progress_shader_enabled = !active_flag
 	progress_shader_value   = progress
+	Disable(!active_flag)
 	pass
 
 func Clear() -> void:

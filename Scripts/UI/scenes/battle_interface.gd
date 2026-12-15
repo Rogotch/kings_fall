@@ -8,4 +8,5 @@ var interface_sm : SMBattleInterface
 func _ready() -> void:
 	interface_sm = battle_ui_context.container.resolve(SMBattleInterface)
 	interface_sm.SetUp()
+	interface_sm.Hide()
 	pass

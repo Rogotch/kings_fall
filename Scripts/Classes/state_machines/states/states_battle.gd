@@ -24,9 +24,13 @@ var  camera_state_machine : SMBattleCamera:
 	set(value): return
 	get():      return battle_controller.camera_state_machine
 
-var  timers_provider     : TimersProvider:
+var  timers_provider      : TimersProvider:
 	set(value): return
 	get():      return battle_controller.timers_provider
+
+var  configs              : RunConfigsBattle:
+	set(value): return
+	get():      return battle_controller.battle_configs
 
 func _init(
 		battle_sm : SMBattle
@@ -48,6 +52,10 @@ class StartBattle   extends StatesBattle:
 		characters_controller.SpawnSquadsByParams()
 		initiative.BaseSetUpCharactrers(characters_controller.characters_all)
 		initiative.UpdateInitiative()
+		timers_provider.GetTimer(configs.battle_timer_start_battle).timeout.connect(start)
+		pass
+	
+	func start() -> void:
 		battle_controller.Battle()
 		pass
 	

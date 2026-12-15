@@ -166,7 +166,9 @@ class StateCharacterPanel extends SetOwnerData:
 		pass
 		
 	func skill_used(index : int) -> void:
-		panel.skills_container.CancelButton(index)
+		var skill : WarpedSkill = character.skills_manager.skills[index]
+		panel.CancelButton(index)
+		panel.UpdateButton(index, skill)
 		bridge.CancelSelectingCharacterSkill(character)
 		pass
 		

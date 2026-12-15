@@ -49,11 +49,12 @@ alpha_curve = SubResource("CurveTexture_tsctd")
 script = ExtResource("1_sgj3g")
 battle_ui_context = NodePath("BattleUIContext")
 
-[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("character_panel", "player_panel", "round_labels")]
+[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("character_panel", "player_panel", "round_labels", "end_turn_button")]
 script = ExtResource("2_xcbuv")
 character_panel = NodePath("../interface_mc/battle_ui_box/control_panels/character_panel")
 player_panel = NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")
 round_labels = NodePath("../interface_mc/round_labels")
+end_turn_button = NodePath("../interface_mc/battle_ui_box/end_turn_button/Button")
 metadata/_custom_type_script = "uid://bo5etra10i3is"
 
 [node name="BattleUIContext" type="Node" parent="." unique_id=2082990206 node_paths=PackedStringArray("skills_panels", "scene_pathes_battle_interface")]
@@ -78,10 +79,20 @@ theme_override_constants/margin_bottom = 24
 [node name="battle_ui_box" type="VBoxContainer" parent="interface_mc" unique_id=2141854405]
 layout_mode = 2
 mouse_filter = 2
+alignment = 2
+
+[node name="end_turn_button" type="MarginContainer" parent="interface_mc/battle_ui_box" unique_id=1889320485]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="Button" type="Button" parent="interface_mc/battle_ui_box/end_turn_button" unique_id=1580825357]
+layout_mode = 2
+text = "End Turn"
 
 [node name="control_panels" type="HBoxContainer" parent="interface_mc/battle_ui_box" unique_id=1063987934]
 layout_mode = 2
-size_flags_vertical = 10
+size_flags_vertical = 8
 mouse_filter = 2
 
 [node name="character_panel" parent="interface_mc/battle_ui_box/control_panels" unique_id=121994075 instance=ExtResource("4_xcbuv")]

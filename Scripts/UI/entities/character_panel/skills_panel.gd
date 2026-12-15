@@ -37,6 +37,14 @@ func _ready() -> void:
 		skills_container.set_left_orientation(left)
 	pass # Replace with function body.
 
+func UpdateButton(index : int, skill : WarpedSkill) -> void:
+	skills_container.UpdateButton(index, skill)
+	pass
+
+func CancelButton(index : int) -> void:
+	skills_container.CancelButton(index)
+	pass
+
 func _on_skills_container_skill_input_toggled(toggled: bool, index: int) -> void:
 	skill_selected.emit(toggled, index)
 	pass # Replace with function body.

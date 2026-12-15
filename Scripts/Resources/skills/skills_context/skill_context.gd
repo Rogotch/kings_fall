@@ -5,9 +5,6 @@ var move_system         : BattleMoveSystem
 var vfx_player          : SkillsVFXPlayer
 var timers_provider     : TimersProvider
 
-var owner               : BaseCharacter
-var owner_position      : Vector2i
-
 var selected_cell       : Vector2i
 var range_cells         : Array[Vector2i]
 var potential_targets   : Array[Vector2i]
@@ -30,14 +27,6 @@ func _init(
 	move_system     = battle_move_system
 	vfx_player      = skills_vfx_player
 	timers_provider = t_provider
-	pass
-
-static func get_inject_dependencies() -> Array:
-	return []
-
-func inject_dependencies(character : BaseCharacter) -> void:
-	owner          = character
-	owner_position = character.move_service.map_position
 	pass
 
 func FilterAffectedCells(filter_method : Callable) -> void:
@@ -64,5 +53,10 @@ func get_character(on_cell : Vector2i) -> BaseCharacter:
 	pass
 
 func get_cells_distance_to_activation() -> float:
-	return owner_position.distance_to(selected_cell)
+	return 0
+	pass
+
+func create_damage_context() -> DamageContext:
+	var new_damage_context : DamageContext = DamageContext.new()
+	return new_damage_context
 	pass

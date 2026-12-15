@@ -5,14 +5,20 @@ extends RefCounted
 var state_machine  : SMCharacter
 var character      : BaseCharacter
 var visual         : BaseCharacterVisual          : 
-	get: 
-		return null if character == null else character.visual
+	set(value): return
+	get       : return null if character     == null else character.visual
 var parameters     : CharacterParameters          : 
-	get: 
-		return null if character == null else character.parameters
+	set(value): return
+	get       : return null if character     == null else character.parameters
 var move_service   : BattleCharacterMoveService   : 
-	get: 
-		return null if character == null else character.move_service
+	set(value): return
+	get       : return null if character     == null else character.move_service
+var events         : BattleEvents   : 
+	set(value): return
+	get       : return null if state_machine == null else state_machine.events
+var skills_manager : SkillsManager   : 
+	set(value): return
+	get       : return null if character     == null else character.skills_manager
 
 func _init(_state_machine : SMCharacter, owner_character : BaseCharacter) -> void:
 	state_machine = _state_machine
@@ -84,6 +90,8 @@ class Attack                 extends StatesBaseCharacter:
 	
 	func attack_hitted() -> void:
 		skill.Activate(target)
+		events.skill_used.emit(skill.skill.tag)
+		events.skill_used_index.emit(character.skills_manager.skills.find(skill))
 		pass
 	
 	func anim_ended(state : BaseCharacterVisual.ANIMATION_STATE) -> void:

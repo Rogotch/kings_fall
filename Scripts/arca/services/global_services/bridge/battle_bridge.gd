@@ -34,3 +34,8 @@ func CancelSelectingCharacterSkill(character : BaseCharacter) -> void:
 func SelectCharacterSkill(character : BaseCharacter, index : int) -> void:
 	input_sm.SelectCellSingleSkill(character, character.skills_manager.skills[index])
 	pass
+
+func EndTurn() -> void:
+	var character : BaseCharacter = turns_sm.GetCurrentCharacter()
+	turns_sm.EndTurn()
+	pass

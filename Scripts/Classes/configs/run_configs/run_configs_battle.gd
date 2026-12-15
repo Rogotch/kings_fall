@@ -2,7 +2,17 @@
 class_name RunConfigsBattle
 extends Resource
 
-@export var camera_lerp_weight : float
-@export var camera_drag_hold_timer : float = 0.1
-# При фокусе клетки абилкой, как далеко камера должна уезжать от персонажа. 1 - прямо на клетке, 0 - на персонаже
-@export var camera_focus_position : float = 0.5
+@export_group("Camera settings", "camera_")
+@export_subgroup("Camera lerp weight", "camera_lerp_weight_")
+@export var camera_lerp_weight_start_battle      : float
+@export var camera_lerp_weight_on_character      : float
+@export var camera_lerp_weight_aim_ability       : float
+## Как долго в секундах нужно держать кнопку, чтобы начать перетаскивать камеру
+@export var camera_drag_hold_timer        : float = 0.1
+## При фокусе клетки абилкой, как далеко камера должна уезжать от персонажа. 1 - прямо на клетке, 0 - на персонаже
+@export var camera_focus_position         : float = 0.5
+@export var camera_start_battle_offset    : Vector2
+@export_group("Battle timers", "battle_timer_")
+@export var battle_timer_start_battle     : float = 1
+@export var battle_timer_new_round        : float = 1
+@export var battle_timer_enemy_turn_delay : float = 1

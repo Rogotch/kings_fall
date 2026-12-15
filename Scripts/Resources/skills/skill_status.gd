@@ -28,7 +28,9 @@ func RunCooldown() -> void:
 	cooldown_progress = cooldown
 	pass
 
-func CooldownUp() -> void:
+func Cooldown() -> void:
+	if cooldown_progress == 0:
+		return
 	change_cooldown(-1)
 	pass
 
@@ -37,5 +39,5 @@ func change_cooldown(value : int) -> void:
 	pass
 
 func GetCooldownProgressValue() -> float:
-	return float(cooldown_progress) / float(cooldown)
+	return 1 - float(cooldown_progress) / float(cooldown)
 	pass

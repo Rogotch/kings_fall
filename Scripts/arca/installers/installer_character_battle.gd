@@ -11,7 +11,6 @@ const BATTLE_MOVE_SERVICE           := preload("uid://cs6uxoguct7df")
 const SKILLS_MANAGER                := preload("uid://3c7hublju527")
 const SKILLS_MANAGER_CHARACTER      := preload("uid://dr81un4i6y72a")
 const SKILL_STATUS                  := preload("uid://86deo768x4ww")
-const SKILL_CONTEXT                 := preload("uid://c7sbqne2loa34")
 const WARPED_CHARACTER_SKILL        := preload("uid://cyq4ft82kqnkf")
 
 # Controllers
@@ -40,7 +39,6 @@ func install(container: ArcaContainer, ctx) -> void:
 	
 	container.bind(SKILL_STATUS)                 .as_transient()
 	container.bind(WARPED_CHARACTER_SKILL)       .as_transient()
-	container.bind(SKILL_CONTEXT)                .as_transient()
 	
 	container.bind(BaseCharacter)                .as_transient(func():
 		var character = CHARACTER_PREFAB.instantiate()

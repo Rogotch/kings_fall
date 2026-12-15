@@ -18,11 +18,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="avatar" parent="box" unique_id=1048137294 instance=ExtResource("2_g8yn6")]
-custom_minimum_size = Vector2(88, 88)
+custom_minimum_size = Vector2(72, 88)
 layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
 
 [node name="skills_container" parent="box" unique_id=1962982995 instance=ExtResource("3_spuj7")]
 layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
 
 [connection signal="skill_input_toggled" from="box/skills_container" to="." method="_on_skills_container_skill_input_toggled"]
 [connection signal="skill_mouse_entered" from="box/skills_container" to="." method="_on_skills_container_skill_mouse_entered"]

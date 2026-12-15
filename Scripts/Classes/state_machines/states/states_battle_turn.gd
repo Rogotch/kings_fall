@@ -24,6 +24,15 @@ var  camera_state_machine : SMBattleCamera:
 	set(value): return
 	get():      return battle_state_machine.camera_state_machine
 
+var  timers_provider      : TimersProvider:
+	set(value): return
+	get():      return battle_state_machine.timers_provider
+
+var  configs              : RunConfigsBattle:
+	set(value): return
+	get():      return battle_state_machine.battle_configs
+
+
 func _init(
 		battle_turns     : SMBattleTurns
 	) -> void:
@@ -56,8 +65,10 @@ class CharacterTurn extends StatesBattleTurn:
 # TODO StartTurn
 class StartTurn  extends CharacterTurn:
 	func Enter() -> void:
+		super.Enter()
 		camera_state_machine.OnCharacter(character)
 		character.controller.StartTurn()
+		character.skills_manager.Cooldown()
 		battle_state_machine.Turn(character)
 		pass
 	pass
@@ -65,6 +76,7 @@ class StartTurn  extends CharacterTurn:
 # TODO Turn
 class Turn       extends CharacterTurn:
 	func Enter() -> void:
+		super.Enter()
 		pass
 	pass
 
@@ -109,7 +121,7 @@ class PlayerTurn extends Turn:
 class EnemyTurn  extends Turn:
 	func Enter() -> void:
 		super.Enter()
-		battle_state_machine.EndTurn(character)
+		timers_provider.GetTimer(configs.battle_timer_enemy_turn_delay).timeout.connect(battle_state_machine.EndTurn)
 		pass
 	pass
 
@@ -131,6 +143,6 @@ class NewRound  extends StatesBattleTurn:
 		super.Enter()
 		initiative.NewRound()
 		events.round_changed.emit(initiative.current_num_round)
-		run_next_turn()
+		timers_provider.GetTimer(configs.battle_timer_new_round).timeout.connect(run_next_turn)
 		pass
 	pass

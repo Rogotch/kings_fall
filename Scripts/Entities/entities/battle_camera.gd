@@ -5,6 +5,9 @@ var camera_state_machine : SMBattleCamera
 var configs              : RunConfigsBattle
 var target               : Vector2
 var manual               : bool = false
+var weight               : float
+var start_position       : Vector2
+var current_curve        : Curve
 
 static func get_inject_dependencies() -> Array:
 	return [
@@ -23,5 +26,17 @@ func inject_dependencies(
 
 func _physics_process(delta: float) -> void:
 	if !manual:
-		position = lerp(position, target, configs.camera_lerp_weight)
+		#var distance : Vector2 = target - start_position
+		var lerped_value : Vector2 = position.lerp(target, weight)
+		position = lerped_value
+		#position = Vector2(
+		#	ease(lerped_value.x, current_curve.sample(lerped_value.x / distance.x)),
+		#	ease(lerped_value.y, current_curve.sample(lerped_value.y / distance.y)),
+		#)
+		#position = lerp(position, target, weight)
+	pass
+
+func SetTarget(new_target : Vector2) -> void:
+	start_position = position
+	target = new_target
 	pass

@@ -5,22 +5,20 @@ extends RefCounted
 var interface_sm     : SMBattleInterface
 
 var rounds_num_label : BattleRoundLabel :
-	set(value):
-		return
-	get:
-		return interface_sm.scene_pathes.round_labels
+	set(value): return
+	get:        return interface_sm.scene_pathes.round_labels
 
 var player_panel     : SkillsPanel :
-	set(value):
-		return
-	get:
-		return interface_sm.scene_pathes.player_panel
+	set(value): return
+	get:        return interface_sm.scene_pathes.player_panel
 
 var character_panel  : SkillsPanel :
-	set(value):
-		return
-	get:
-		return interface_sm.scene_pathes.character_panel
+	set(value): return
+	get:        return interface_sm.scene_pathes.character_panel
+
+var end_turn_button  : Button :
+	set(value): return
+	get:        return interface_sm.scene_pathes.end_turn_button
 
 func _init(
 		_interface_sm : SMBattleInterface,
@@ -94,6 +92,7 @@ class Hidden      extends StatesBattleInterface:
 		super.Enter()
 		player_panel.state_machine.Hidden()
 		character_panel.state_machine.Hidden()
+		end_turn_button.visible = false
 		pass
 	pass
 
@@ -118,8 +117,16 @@ class PlayerTurn extends CharacterTurn:
 		super.Enter()
 		player_panel.state_machine.StateHeroPanel()
 		character_panel.state_machine.StateCharacterPanel(character)
+		end_turn_button.visible = true
 		pass
 	pass
+
+#class EnemyTurn extends CharacterTurn:
+#	func Enter() -> void:
+#		super.Enter()
+#		interface_sm.Hide()
+#		pass
+#	pass
 
 #class Hidden extends StatesBattleInterface:
 	#pass
