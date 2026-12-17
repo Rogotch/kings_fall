@@ -38,14 +38,16 @@
 				"ed3ddfe9-5d54-43c6-8db8-d9445bff5b92",
 				"374a536b-e814-4677-b123-d9d72ce3ab5c",
 				"098ec989-bb7e-4445-8173-128246a5bc0d",
-				"1a303ce2-eeee-4f45-a939-1408c8c4ea75"
+				"1a303ce2-eeee-4f45-a939-1408c8c4ea75",
+				"105f0211-9b86-496b-ad2c-8255d22c7e29"
 			]
 		},
 		{
 			"uuid": "61497d9d-b14c-4775-bba3-b2003b9609ff",
 			"title": "INPROG",
 			"tasks": [
-				"b165a20a-69fe-4417-8ead-10978679828e"
+				"b165a20a-69fe-4417-8ead-10978679828e",
+				"f36eea43-e2bf-40ef-b1a3-e936da148ed7"
 			]
 		},
 		{
@@ -347,6 +349,20 @@
 					"done": false
 				}
 			]
+		},
+		{
+			"uuid": "105f0211-9b86-496b-ad2c-8255d22c7e29",
+			"title": "Вынести  Start position из героя в squad_data",
+			"description": "",
+			"category": "7fcb9d03-7aa5-4b32-984a-980b128ce2d6",
+			"steps": []
+		},
+		{
+			"uuid": "f36eea43-e2bf-40ef-b1a3-e936da148ed7",
+			"title": "Добавить input state для селекта абилки героя",
+			"description": "Скореее всего многое будет пересекаться с персонажем. Потенциально - убрать общего родителя, который по наследию передаёт character в init и сделать общим родителем SkillSelect",
+			"category": "7fcb9d03-7aa5-4b32-984a-980b128ce2d6",
+			"steps": []
 		}
 	],
 	"layout": {

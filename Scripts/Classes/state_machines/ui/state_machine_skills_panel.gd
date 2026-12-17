@@ -56,8 +56,8 @@ func SetUpPanelCharacter() -> void:
 	change_panel_state(new_state)
 	pass
 
-func StateHeroPanel() -> void:
-	var new_state : StatesSkillsPanel.StateHeroPanel = StatesSkillsPanel.StateHeroPanel.new(self)
+func StateHeroPanel(hero : BattleControllerHero) -> void:
+	var new_state : StatesSkillsPanel.StateHeroPanel = StatesSkillsPanel.StateHeroPanel.new(self, hero)
 	change_panel_state(new_state)
 	pass
 

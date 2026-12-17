@@ -1,3 +1,4 @@
+@icon("uid://bksy4h32g6pgj")
 class_name SquadData
 extends Resource
 

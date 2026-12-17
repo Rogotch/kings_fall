@@ -80,6 +80,61 @@ func skill_selected(select_flag : bool, index : int) -> void:
 
 @abstract
 class SetOwnerData     extends StatesSkillsPanel:
+	func _init(
+			state_m    : SMSkillsPanel,
+		) -> void:
+		super._init(state_m)
+		pass
+	
+	func Enter() -> void:
+		super.Enter()
+		panel.visible = true
+		pass
+	
+	func skill_focus_on(index : int) -> void:
+		if !has_skill_by_index(index):
+			return
+		var skill : WarpedSkill = get_skill_by_index(index)
+		pass
+	
+	func skill_focus_off(index : int) -> void:
+		if !has_skill_by_index(index):
+			return
+		var skill : WarpedSkill = get_skill_by_index(index)
+		pass
+	
+	func skill_selected(select_flag : bool, index : int) -> void:
+		panel.skills_container.Cancel(index)
+		pass
+	
+	func cancel() -> void:
+		panel.skills_container.Cancel()
+		pass
+	
+	func skill_used_index(index : int) -> void:
+		pass
+	
+	func skill_used(index : int, skill : WarpedSkill) -> void:
+		panel.CancelButton(index)
+		panel.UpdateButton(index, skill)
+		pass
+		
+	func has_skill_by_index(index : int) -> bool:
+		return false
+		pass
+	
+	func get_skill_by_index(index : int) -> WarpedSkill:
+		return null
+		pass
+	
+	func connect_events() -> void:
+		events.cancel          .connect(cancel)
+		pass
+	
+	func disconnect_events() -> void:
+		events.cancel          .disconnect(cancel)
+		pass
+	
 	func set_skills(skills : SkillsManager) -> void:
 		panel.skills_container.SetSkills(skills)
 		pass
@@ -99,6 +154,9 @@ class SetUpPanel          extends StatesSkillsPanel:
 		pass
 	
 	func set_buttons() -> void:
+		for i in configs.battle_skills_buttons_in_panel:
+			var button : SkillButtonBattle = get_skill_button()
+			panel.skills_container.AddSkillButton(button, i)
 		pass
 	
 	func get_skill_button() -> SkillButtonBattle:
@@ -110,14 +168,26 @@ class SetUpPanelHero      extends SetUpPanel:
 	pass
 
 class SetUpPanelCharacter extends SetUpPanel:
-	func set_buttons() -> void:
-		for i in configs.battle_skills_buttons_in_panel:
-			var button : SkillButtonBattle = get_skill_button()
-			panel.skills_container.AddSkillButton(button, i)
-		pass
 	pass
 
 class StateHeroPanel      extends SetOwnerData:
+	var hero : BattleControllerHero
+	func _init(
+			state_m : SMSkillsPanel,
+			_hero   : BattleControllerHero,
+		) -> void:
+		super._init(state_m)
+		hero = _hero
+		pass
+	
+	func Enter() -> void:
+		super.Enter()
+		set_skills(hero.skills)
+		if hero.hero_data.hero_avatar.is_empty():
+			set_avatar_img(hero.hero_data.avatar_texture)
+		else:
+			set_avatar_entity(hero.hero_data.hero_avatar)
+		pass
 	pass
 
 class StateCharacterPanel extends SetOwnerData:
@@ -132,7 +202,6 @@ class StateCharacterPanel extends SetOwnerData:
 	
 	func Enter() -> void:
 		super.Enter()
-		panel.visible = true
 		set_skills(character.skills_manager)
 		if character.data.avatar_entity.is_empty():
 			set_avatar_img(character.data.avatar_texture)
@@ -140,20 +209,8 @@ class StateCharacterPanel extends SetOwnerData:
 			set_avatar_entity(character.data.avatar_entity)
 		pass
 	
-	func skill_focus_on(index : int) -> void:
-		if !has_skill_by_index(index):
-			return
-		var skill : WarpedSkill = get_skill_by_index(index)
-		pass
-	
-	func skill_focus_off(index : int) -> void:
-		if !has_skill_by_index(index):
-			return
-		var skill : WarpedSkill = get_skill_by_index(index)
-		pass
-	
 	func skill_selected(select_flag : bool, index : int) -> void:
-		panel.skills_container.Cancel(index)
+		super.skill_selected(select_flag, index)
 		if select_flag:
 			bridge.SelectCharacterSkill(character, index)
 		else:
@@ -161,17 +218,20 @@ class StateCharacterPanel extends SetOwnerData:
 		pass
 	
 	func cancel() -> void:
-		panel.skills_container.Cancel()
+		super.cancel()
 		bridge.CancelSelectingCharacterSkill(character)
 		pass
 		
-	func skill_used(index : int) -> void:
+	func skill_used_index(index : int) -> void:
 		var skill : WarpedSkill = character.skills_manager.skills[index]
-		panel.CancelButton(index)
-		panel.UpdateButton(index, skill)
+		skill_used(index, skill)
+		pass
+	
+	func skill_used(index : int, skill : WarpedSkill) -> void:
+		super.skill_used(index, skill)
 		bridge.CancelSelectingCharacterSkill(character)
 		pass
-		
+	
 	func has_skill_by_index(index : int) -> bool:
 		return character.skills_manager.skills.size() > index
 		pass
@@ -181,12 +241,12 @@ class StateCharacterPanel extends SetOwnerData:
 		pass
 	
 	func connect_events() -> void:
-		events.cancel          .connect(cancel)
+		super.connect_events()
 		events.skill_used_index.connect(skill_used)
 		pass
 	
 	func disconnect_events() -> void:
-		events.cancel          .disconnect(cancel)
+		super.disconnect_events()
 		events.skill_used_index.disconnect(skill_used)
 		pass
 	pass

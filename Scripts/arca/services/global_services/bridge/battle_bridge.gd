@@ -3,26 +3,26 @@ extends RefCounted
 
 var turns_sm : SMBattleTurns 
 var input_sm : SMBattleInput 
-var hero     : BattleControllerHero 
+var heroes   : AllHeroesController 
 
 static func get_inject_dependencies() -> Array:
 	return [
 			SMBattleTurns,
 			SMBattleInput,
-			BattleControllerHero,
+			AllHeroesController,
 		]
 
 func inject_dependencies(
-		_turns_sm       : SMBattleTurns,
-		_input_sm       : SMBattleInput,
-		hero_controller : BattleControllerHero 
+		_turns_sm  : SMBattleTurns,
+		_input_sm  : SMBattleInput,
+		all_heroes : AllHeroesController,
 	) -> void:
-	if _turns_sm       != null:
+	if _turns_sm  != null:
 		turns_sm = _turns_sm
-	if _input_sm       != null:
+	if _input_sm  != null:
 		input_sm = _input_sm
-	if hero_controller != null:
-		hero     = hero_controller
+	if all_heroes != null:
+		heroes   = all_heroes
 	pass
  
 func GetCurrentCharacter() -> BaseCharacter:

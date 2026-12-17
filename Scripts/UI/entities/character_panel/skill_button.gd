@@ -44,7 +44,6 @@ func SetUpByWarpedSkill(skill : WarpedSkill) -> void:
 	set_button_icon(skill.skill.icon)
 	var active_flag : bool  = skill.skill_status.IsActive()
 	var progress    : float = skill.skill_status.GetCooldownProgressValue()
-	prints(active_flag, progress)
 	cooldown_num.visible    = !active_flag
 	cooldown_num.text       = str(skill.skill_status.cooldown_progress)
 	progress_shader_enabled = !active_flag

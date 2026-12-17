@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SquadData" format=3 uid="uid://ww4iu4attwku"]
+
+[ext_resource type="Resource" uid="uid://bkbfg684kaanw" path="res://Resources/heroes/test_hero.tres" id="1_krf5c"]
+[ext_resource type="Script" uid="uid://b08oh02spmr2w" path="res://Scripts/Resources/data/squad_data.gd" id="1_oulnx"]
+[ext_resource type="Script" uid="uid://doabrw0qfs24h" path="res://Scripts/Resources/data/character_data.gd" id="2_i6odm"]
+[ext_resource type="Resource" uid="uid://bd3pmtayc82u5" path="res://Resources/characters/test_character.tres" id="4_egfem"]
+
+[resource]
+script = ExtResource("1_oulnx")
+squad_members = Array[ExtResource("2_i6odm")]([ExtResource("4_egfem")])
+hero_data = ExtResource("1_krf5c")
+metadata/_custom_type_script = "uid://b08oh02spmr2w"

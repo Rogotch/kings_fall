@@ -21,13 +21,13 @@ func _init(
 
 static func get_inject_dependencies() -> Array:
 	return [
-			HeroData,
 		]
 
 func inject_dependencies(
 		data : HeroData,
 	) -> void:
 	hero_data = data
+	init_data()
 	pass
 
 func init_data() -> void:

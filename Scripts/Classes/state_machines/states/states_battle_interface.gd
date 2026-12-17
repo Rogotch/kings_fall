@@ -23,6 +23,10 @@ var end_turn_button  : Button :
 var bridge           : DataBridgeBattle :
 	set(value): return
 	get:        return interface_sm.bridge
+	
+var heroes           : AllHeroesController :
+	set(value): return
+	get:        return interface_sm.bridge.heroes
 
 func _init(
 		_interface_sm : SMBattleInterface,
@@ -119,7 +123,8 @@ class NewRound   extends StatesBattleInterface:
 class PlayerTurn extends CharacterTurn:
 	func Enter() -> void:
 		super.Enter()
-		player_panel.state_machine.StateHeroPanel()
+		if heroes.hero_player != null:
+			player_panel.state_machine.StateHeroPanel(heroes.hero_player)
 		character_panel.state_machine.StateCharacterPanel(character)
 		end_turn_button.visible = true
 		pass
