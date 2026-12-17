@@ -20,3 +20,6 @@ func Cooldown() -> void:
 	for skill in skills:
 		skill.skill_status.Cooldown()
 	pass
+
+func AddSkill(skill : BaseSkill) -> void:
+	pass

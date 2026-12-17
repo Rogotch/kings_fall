@@ -12,4 +12,10 @@ func CreateCharacterSkill(original_skill : BaseSkill, character : BaseCharacter)
 	container.inject(skill, [original_skill, character])
 	return skill
 	pass
+
+func CreateHeroSkill(original_skill : BaseSkill) -> WarpedSkillHero:
+	var skill : WarpedSkillHero = container.resolve(WarpedSkillHero)
+	container.inject(skill, [original_skill])
+	return skill
+	pass
 	

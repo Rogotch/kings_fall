@@ -37,14 +37,14 @@
 				"9b2b77a5-7043-44bf-94ba-b6c610c877b2",
 				"ed3ddfe9-5d54-43c6-8db8-d9445bff5b92",
 				"374a536b-e814-4677-b123-d9d72ce3ab5c",
-				"098ec989-bb7e-4445-8173-128246a5bc0d"
+				"098ec989-bb7e-4445-8173-128246a5bc0d",
+				"1a303ce2-eeee-4f45-a939-1408c8c4ea75"
 			]
 		},
 		{
 			"uuid": "61497d9d-b14c-4775-bba3-b2003b9609ff",
 			"title": "INPROG",
 			"tasks": [
-				"61c717e7-c487-4d1b-9899-8e2e127b4231",
 				"b165a20a-69fe-4417-8ead-10978679828e"
 			]
 		},
@@ -52,6 +52,7 @@
 			"uuid": "abd17601-fec9-4a5f-adb4-7211f91a2ef6",
 			"title": "DONE",
 			"tasks": [
+				"61c717e7-c487-4d1b-9899-8e2e127b4231",
 				"74e9195f-7ba3-4baf-b9fa-109ee66b4ab2",
 				"5f4f7cb4-cc69-4918-ad2f-309eee9b7c27",
 				"5f58b36b-381c-4188-8115-0e47857f0bf8",
@@ -330,6 +331,22 @@
 			"description": "",
 			"category": "7fcb9d03-7aa5-4b32-984a-980b128ce2d6",
 			"steps": []
+		},
+		{
+			"uuid": "1a303ce2-eeee-4f45-a939-1408c8c4ea75",
+			"title": "Сделать установку аватара из ресурса",
+			"description": "",
+			"category": "ddcd0bfa-7939-40a3-be9f-6563835660a4",
+			"steps": [
+				{
+					"details": "Для героя",
+					"done": false
+				},
+				{
+					"details": "Для персонажа",
+					"done": false
+				}
+			]
 		}
 	],
 	"layout": {

@@ -14,3 +14,9 @@ func CreateForCharacter(character : BaseCharacter) -> SkillsManagerCharacter:
 	return manager
 	pass
 	
+func CreateForHero() -> SkillsManager:
+	var manager : SkillsManagerHero = container.resolve(SkillsManagerHero)
+	#container.inject(manager, [character])
+	return manager
+	pass
+	

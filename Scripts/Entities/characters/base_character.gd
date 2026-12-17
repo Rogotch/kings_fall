@@ -42,7 +42,7 @@ func inject_dependencies(
 	input_listener = input_listener_service
 	face_direction = _face_direction
 	factory_movement       .Create(self)
-	factory_controllers    .Create(self, player)
+	factory_controllers    .CreateControllerCharacter(self, player)
 	factory_params         .Create(self)
 	factory_skills_managers.CreateForCharacter(self)
 	pass

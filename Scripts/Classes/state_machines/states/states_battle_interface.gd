@@ -20,6 +20,10 @@ var end_turn_button  : Button :
 	set(value): return
 	get:        return interface_sm.scene_pathes.end_turn_button
 
+var bridge           : DataBridgeBattle :
+	set(value): return
+	get:        return interface_sm.bridge
+
 func _init(
 		_interface_sm : SMBattleInterface,
 	) -> void:

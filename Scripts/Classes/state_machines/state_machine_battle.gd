@@ -3,7 +3,8 @@ extends RefCounted
 
 var battle_turns          : SMBattleTurns
 var initiative            : InitiativeService
-var characters_controller : AllCharactersController
+var controller_characters : AllCharactersController
+var controller_heroes     : AllHeroesController
 var events                : BattleEvents
 var camera_state_machine  : SMBattleCamera
 var timers_provider       : TimersProvider
@@ -16,6 +17,7 @@ static func get_dependencies() -> Array:
 				SMBattleTurns,
 				InitiativeService,
 				AllCharactersController,
+				AllHeroesController,
 				BattleEvents,
 				SMBattleCamera,
 				TimersProvider,
@@ -26,6 +28,7 @@ func _init(
 			turns_sm                  : SMBattleTurns,
 			initiative_service        : InitiativeService,
 			all_characters_controller : AllCharactersController,
+			all_heroes_controller     : AllHeroesController,
 			events_system             : BattleEvents,
 			camera_sm                 : SMBattleCamera,
 			timers                    : TimersProvider,
@@ -33,7 +36,8 @@ func _init(
 	) -> void:
 	battle_turns          = turns_sm 
 	initiative            = initiative_service
-	characters_controller = all_characters_controller
+	controller_characters = all_characters_controller
+	controller_heroes     = all_heroes_controller
 	events                = events_system
 	camera_state_machine  = camera_sm
 	timers_provider       = timers

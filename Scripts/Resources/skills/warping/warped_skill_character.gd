@@ -1,5 +1,5 @@
 class_name  WarpedSkillCharacter
-extends     WarpedSkill
+extends     WarpedSkillBase
 
 var character_owner : BaseCharacter
 #var container       : SkillContextFactory

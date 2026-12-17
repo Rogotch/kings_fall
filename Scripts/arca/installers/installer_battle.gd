@@ -24,12 +24,12 @@ const DRAWER_FIELD_CELLS            := preload("uid://dhnlydoop31i4")
 # Factories
 const FACTORY_VISUAL                := preload("uid://dco8vt4w63en6")
 const FACTORY_DRAWERS               := preload("uid://bavpfv3y5jmf6")
+const FACTORY_BATTLE_CONTROLLERS    := preload("uid://yi5udytckulu")
 
 const BATTLE_INTERFACE              := preload("uid://cx262tev6qwf0")
 
 func install(container: ArcaContainer, ctx) -> void:
 	var battle : ContextBattle    = ctx as ContextBattle
-	var bridge : DataBridgeBattle = container.resolve(DataBridgeBattle)
 	container.bind(ScenePathesBattle)            .from_instance(battle.scene_pathes)
 	container.bind(MapDisplayer)                 .from_instance(battle.displayer)
 	container.bind(BattleSceneParameters)        .from_instance(battle.scene_parameters)
@@ -41,10 +41,12 @@ func install(container: ArcaContainer, ctx) -> void:
 	container.bind(SERVICE_MOVE)                 .as_single()
 	container.bind(ALL_CHARACTERS_CONTROLLER)    .as_single()
 	
+	
 	container.bind(STATE_MACHINE_BATTLE_INPUT)   .as_single()
 	container.bind(STATE_MACHINE_BATLLE_TURN)    .as_single()
 	container.bind(STATE_MACHINE_BATLLE)         .as_single()
 	container.bind(STATE_MACHINE_BATLLE_CAMERA)  .as_single()
+	
 	
 	container.bind(DRAWER_CELLS)                 .as_transient()
 	container.bind(DRAWER_FIELD_GRID)            .as_transient()
@@ -52,7 +54,10 @@ func install(container: ArcaContainer, ctx) -> void:
 	
 	# Factories
 	container.bind(FACTORY_VISUAL)               .as_single()
-	container.bind(FACTORY_DRAWERS)              .as_single(func(c: ArcaContainer): return FACTORY_DRAWERS               .new(c))
+	container.bind(FACTORY_DRAWERS)              .as_single(func(c: ArcaContainer):
+		return FACTORY_DRAWERS                   .new(c))
+	container.bind(FACTORY_BATTLE_CONTROLLERS)   .as_single(func(c: ArcaContainer):
+		return FACTORY_BATTLE_CONTROLLERS        .new(c))
 	
 	container.bind(INPUT_LISTENER_PC)            .as_single()
 	container.bind(INPUT_LISTENER)               .as_single(func(c: ArcaContainer):
@@ -64,7 +69,6 @@ func install(container: ArcaContainer, ctx) -> void:
 	container.inject(battle.displayer)
 	container.inject(battle.vfx_player)
 	container.inject(battle.battle_camera)
-	container.inject(bridge)
 	
 	#container.bind(DataProvider)               .from_instance(DATA_PROVIDER_BATTLE.new(container))
 	pass

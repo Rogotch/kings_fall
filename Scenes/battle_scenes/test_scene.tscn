@@ -523,7 +523,7 @@ scene_parameters = NodePath("../Parameters")
 vfx_player = NodePath("../VFXPlayer")
 timers_provider = NodePath("../TimersProvider")
 battle_camera = NodePath("../Camera2D")
-installers_path = Array[String](["uid://l8b0aaa0ml1i", "uid://dnip0wxkyg38n", "uid://bn2ykdswolt7f"])
+installers_path = Array[String](["uid://l8b0aaa0ml1i", "uid://f738fhuglusu", "uid://b7ogcat3aye7x", "uid://bn2ykdswolt7f", "uid://ihcb5kulf4bs"])
 metadata/_custom_type_script = "uid://l4sx0duq733s"
 
 [node name="Pathes" type="Node" parent="." unique_id=559637497 node_paths=PackedStringArray("main_map", "characters_node")]

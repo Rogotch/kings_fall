@@ -1,15 +1,36 @@
 class_name BattleControllerHero
 extends    RefCounted
 
-var skills : SkillsManager
+var skills        : SkillsManager
+var state_machine : SMHeroActions
+var hero_data     : HeroData
 
 static func get_dependencies() -> Array:
 	return 	[
-		#Dependency,
+				FactorySkillsManagers,
+				FactorySMHeroActions,
 			]
 
 func _init(
-		#_dependency : Dependency,
+		factory_skills_mangers             : FactorySkillsManagers,
+		factory_state_machine_hero_actions : FactorySMHeroActions,
 	) -> void:
-	#dependency = _dependency
+	skills        = factory_skills_mangers.CreateForHero()
+	state_machine = factory_state_machine_hero_actions.Create(self)
+	pass
+
+static func get_inject_dependencies() -> Array:
+	return [
+			HeroData,
+		]
+
+func inject_dependencies(
+		data : HeroData,
+	) -> void:
+	hero_data = data
+	pass
+
+func init_data() -> void:
+	for skill in hero_data.skills:
+		skills.AddSkill(skill)
 	pass

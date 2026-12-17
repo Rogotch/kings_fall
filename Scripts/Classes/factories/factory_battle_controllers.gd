@@ -7,7 +7,7 @@ func _init(arca_container: ArcaContainer) -> void:
 	container = arca_container
 	pass
 
-func Create(character : BaseCharacter, player : bool) -> BaseCharacterController:
+func CreateControllerCharacter(character : BaseCharacter, player : bool) -> BaseCharacterController:
 	var controller : BaseCharacterController
 	
 	#var listener   : InputListener = container.resolve(InputListener)
@@ -19,5 +19,11 @@ func Create(character : BaseCharacter, player : bool) -> BaseCharacterController
 	controller = container.resolve(BaseCharacterController)
 	controller.is_player = player
 	container.inject(controller, [character])
+	return controller
+	pass
+
+func CreateControllerHero(hero_data : HeroData) -> BattleControllerHero:
+	var controller : BattleControllerHero = container.resolve(BattleControllerHero)
+	container.inject(controller, [hero_data])
 	return controller
 	pass
