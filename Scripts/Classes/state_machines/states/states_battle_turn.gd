@@ -89,7 +89,7 @@ class PlayerTurn extends Turn:
 		
 	func Enter() -> void:
 		super.Enter()
-		input_state_machine.SelectCellSingleBase(character)
+		input_state_machine.TurnInput(character)
 		player_state_machine.state_changed.connect(character_state_changed)
 		events.player_turn_started.emit()
 		events.character_turn.emit(character)
@@ -106,7 +106,7 @@ class PlayerTurn extends Turn:
 		match new_state:
 			_ when new_state is StatesBaseCharacter.Idle:
 				map_displayer.ClearAllCellsTypes()
-				input_state_machine.SelectCellSingleBase(character)
+				input_state_machine.TurnInput(character)
 				input_state_machine.RefocusCell()
 			_ when new_state is StatesBaseCharacter.Attack:
 				input_state_machine.Focus()

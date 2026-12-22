@@ -3,7 +3,9 @@ class_name StatesBaseCharacter
 extends RefCounted
 
 var state_machine  : SMCharacter
-var character      : BaseCharacter
+var character      : BaseCharacter:
+	set(value): return
+	get:        return state_machine.character_owner
 var visual         : BaseCharacterVisual          : 
 	set(value): return
 	get       : return null if character     == null else character.visual
@@ -20,9 +22,8 @@ var skills_manager : SkillsManager   :
 	set(value): return
 	get       : return null if character     == null else character.skills_manager
 
-func _init(_state_machine : SMCharacter, owner_character : BaseCharacter) -> void:
+func _init(_state_machine : SMCharacter) -> void:
 	state_machine = _state_machine
-	character = owner_character
 	pass
 
 
@@ -40,8 +41,8 @@ func anim_ended(state : BaseCharacterVisual.ANIMATION_STATE) -> void:
 	pass
 
 class Idle   extends StatesBaseCharacter:
-	func _init(_state_machine : SMCharacter, owner_character : BaseCharacter) -> void:
-		super._init(_state_machine, owner_character)
+	func _init(_state_machine : SMCharacter) -> void:
+		super._init(_state_machine)
 		pass
 	
 	func Enter()  -> void:
@@ -59,15 +60,14 @@ class Idle   extends StatesBaseCharacter:
 
 class Attack                 extends StatesBaseCharacter:
 	var target : Vector2i
-	var skill  : WarpedSkill
+	var skill  : WarpedSkillCharacter
 	
 	func _init(
 			_state_machine  : SMCharacter,
-			owner_character : BaseCharacter,
 			new_target      : Vector2i,
-			selected_skill  : WarpedSkill,
+			selected_skill  : WarpedSkillCharacter,
 			) -> void:
-		super._init(_state_machine, owner_character)
+		super._init(_state_machine)
 		skill  = selected_skill
 		target = new_target
 		pass
@@ -105,10 +105,9 @@ class Move                   extends StatesBaseCharacter:
 	
 	func _init(
 			_state_machine  : SMCharacter,
-			owner_character : BaseCharacter,
 			new_target      : Vector2i,
 			run             : bool = false) -> void:
-		super._init(_state_machine, owner_character)
+		super._init(_state_machine)
 		target   = new_target
 		run_flag = run
 		pass
@@ -148,10 +147,9 @@ class Hurt    extends StatesBaseCharacter:
 	var damage : DamageContext
 	func _init(
 			_state_machine  : SMCharacter, 
-			owner_character : BaseCharacter, 
 			incoming_damage : DamageContext
 		) -> void:
-		super._init(_state_machine, owner_character)
+		super._init(_state_machine)
 		damage = incoming_damage
 		pass
 	
@@ -184,8 +182,8 @@ class Death  extends StatesBaseCharacter:
 		
 	func _init(
 			_state_machine  : SMCharacter,
-			owner_character : BaseCharacter) -> void:
-		super._init(_state_machine, owner_character)
+			) -> void:
+		super._init(_state_machine)
 		pass
 	
 	func Enter()  -> void:

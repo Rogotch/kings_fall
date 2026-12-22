@@ -49,10 +49,10 @@ alpha_curve = SubResource("CurveTexture_tsctd")
 script = ExtResource("1_sgj3g")
 battle_ui_context = NodePath("BattleUIContext")
 
-[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("character_panel", "player_panel", "round_labels", "end_turn_button")]
+[node name="ScenePathesBattleInterface" type="Node" parent="." unique_id=1978561663 node_paths=PackedStringArray("panel_character", "panel_hero", "round_labels", "end_turn_button")]
 script = ExtResource("2_xcbuv")
-character_panel = NodePath("../interface_mc/battle_ui_box/control_panels/character_panel")
-player_panel = NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")
+panel_character = NodePath("../interface_mc/battle_ui_box/control_panels/character_panel")
+panel_hero = NodePath("../interface_mc/battle_ui_box/control_panels/hero_panel")
 round_labels = NodePath("../interface_mc/round_labels")
 end_turn_button = NodePath("../interface_mc/battle_ui_box/end_turn_button/Button")
 metadata/_custom_type_script = "uid://bo5etra10i3is"

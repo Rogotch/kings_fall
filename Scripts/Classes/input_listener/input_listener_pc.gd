@@ -20,11 +20,11 @@ func unhandled_input(event: InputEvent) -> void:
 			start_hold()
 		else:
 			stop_hold()
-	if event.is_action("battle_cancel_action"):
+	if event.is_action("battle_cancel_action") && !event.is_pressed():
 		cancel()
 	if !battle_field_parameters.field_has_point(focused_cell):
 		return
-	if event.is_action("battle_select_cell"):
+	if event.is_action("battle_select_cell")   && !event.is_pressed():
 		select_cell()
 	pass
 

@@ -10,8 +10,7 @@ func activation_on_character(character : BaseCharacter, context : SkillContext) 
 	pass
 
 func create_damage_context(context : SkillContext) -> DamageContext:
-	var new_damage_context : DamageContext = DamageContext.new()
+	var new_damage_context : DamageContext = context.create_damage_context()
 	new_damage_context.value               = damage
-	new_damage_context.source_character    = context.owner
 	return new_damage_context
 	pass

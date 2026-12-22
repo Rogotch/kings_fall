@@ -44,26 +44,26 @@ func select_cell(cell : Vector2i) -> void:
 	pass
 
 func Idle() -> void:
-	var state : StatesBaseCharacter.Idle   = StatesBaseCharacter.Idle  .new(self, character_owner)
+	var state : StatesBaseCharacter.Idle   = StatesBaseCharacter.Idle  .new(self)
 	set_state(state)
 	pass
 
-func Attack(skill : WarpedSkill, to_cell : Vector2i) -> void:
-	var state : StatesBaseCharacter.Attack = StatesBaseCharacter.Attack.new(self, character_owner, to_cell, skill)
+func Attack(skill : WarpedSkillCharacter, to_cell : Vector2i) -> void:
+	var state : StatesBaseCharacter.Attack = StatesBaseCharacter.Attack.new(self, to_cell, skill)
 	set_state(state)
 	pass
 
 func Move(to_cell : Vector2i) -> void:
-	var state : StatesBaseCharacter.Move   = StatesBaseCharacter.Move  .new(self, character_owner, to_cell)
+	var state : StatesBaseCharacter.Move   = StatesBaseCharacter.Move  .new(self, to_cell)
 	set_state(state)
 	pass
 
 func Hurt(damage : DamageContext) -> void:
-	var state : StatesBaseCharacter.Hurt   = StatesBaseCharacter.Hurt  .new(self, character_owner, damage)
+	var state : StatesBaseCharacter.Hurt   = StatesBaseCharacter.Hurt  .new(self, damage)
 	set_state(state)
 	pass
 
 func Death() -> void:
-	var state : StatesBaseCharacter.Death  = StatesBaseCharacter.Death .new(self, character_owner)
+	var state : StatesBaseCharacter.Death  = StatesBaseCharacter.Death .new(self)
 	set_state(state)
 	pass

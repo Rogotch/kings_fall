@@ -32,13 +32,22 @@ func GetCurrentCharacter() -> BaseCharacter:
 	return character
 	pass
 
-func CancelSelectingCharacterSkill(character : BaseCharacter) -> void:
-	input_sm.SelectCellSingleBase(character)
+func CancelSelectingSkill() -> void:
+	input_sm.Base()
 	pass
 
 func SelectCharacterSkill(character : BaseCharacter, index : int) -> void:
-	input_sm.SelectCellSingleSkill(character, character.skills_manager.skills[index])
+	input_sm.SelectSkillCharacter(character.skills_manager.skills[index])
 	pass
+
+func SelectHeroSkill(index : int) -> void:
+	var hero : BattleControllerHero = heroes.hero_player
+	input_sm.SelectSkillHero(hero.skills_manager.skills[index])
+	pass
+
+#func SelectCharacterSkill(character : BaseCharacter, index : int) -> void:
+#	input_sm.SelectCellSingleSkill(character, character.skills_manager.skills[index])
+#	pass
 
 func EndTurn() -> void:
 	var character : BaseCharacter = turns_sm.GetCurrentCharacter()

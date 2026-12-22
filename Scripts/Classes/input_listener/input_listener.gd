@@ -103,7 +103,6 @@ func UnfocusCharacter(character : BaseCharacter) -> void:
 
 func change_action(new_action : InputAction) -> InputAction:
 	if current_input != null && current_input != new_action:
-		cancel()
 		current_input.Exit()
 	current_input = new_action
 	action_changed.emit(current_input)

@@ -71,7 +71,7 @@ func GetAffectedCells(context : SkillContext) -> Array[Vector2i]:
 	pass
 
 func get_skill_context(selected_cell : Vector2i) -> SkillContext:
-	var context : SkillContext = context_factory.CreateContextCharacter(character_owner)
+	var context : SkillContext = context_factory.CreateContextHero()
 	context.selected_cell = selected_cell
 	return context
 	pass

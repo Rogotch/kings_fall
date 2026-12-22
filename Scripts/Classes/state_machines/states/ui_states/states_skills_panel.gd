@@ -1,6 +1,8 @@
 @abstract
+## Только логика поведения интерфейса, логика взаимодействия с другими системами в states_battle_interface
 class_name StatesSkillsPanel
 extends RefCounted
+
 
 signal skill_focused(index : int)
 signal skill_unfocused(index : int)
@@ -12,11 +14,6 @@ var panel     : SkillsPanel:
 	set(value): return
 	get:
 		return null if state_machine == null else state_machine.panel
-
-var bridge    : DataBridgeBattle:
-	set(value): return
-	get:
-		return null if state_machine == null else state_machine.bridge
 
 var events    : BattleEvents:
 	set(value): return
@@ -136,7 +133,7 @@ class SetOwnerData     extends StatesSkillsPanel:
 		pass
 	
 	func set_skills(skills : SkillsManager) -> void:
-		panel.skills_container.SetSkills(skills)
+		panel.skills_container .SetSkills(skills)
 		pass
 	
 	func set_avatar_img(img : Texture2D) -> void:
@@ -182,7 +179,7 @@ class StateHeroPanel      extends SetOwnerData:
 	
 	func Enter() -> void:
 		super.Enter()
-		set_skills(hero.skills)
+		set_skills(hero.skills_manager)
 		if hero.hero_data.hero_avatar.is_empty():
 			set_avatar_img(hero.hero_data.avatar_texture)
 		else:
@@ -209,27 +206,9 @@ class StateCharacterPanel extends SetOwnerData:
 			set_avatar_entity(character.data.avatar_entity)
 		pass
 	
-	func skill_selected(select_flag : bool, index : int) -> void:
-		super.skill_selected(select_flag, index)
-		if select_flag:
-			bridge.SelectCharacterSkill(character, index)
-		else:
-			bridge.CancelSelectingCharacterSkill(character)
-		pass
-	
-	func cancel() -> void:
-		super.cancel()
-		bridge.CancelSelectingCharacterSkill(character)
-		pass
-		
 	func skill_used_index(index : int) -> void:
 		var skill : WarpedSkill = character.skills_manager.skills[index]
 		skill_used(index, skill)
-		pass
-	
-	func skill_used(index : int, skill : WarpedSkill) -> void:
-		super.skill_used(index, skill)
-		bridge.CancelSelectingCharacterSkill(character)
 		pass
 	
 	func has_skill_by_index(index : int) -> bool:
@@ -242,12 +221,12 @@ class StateCharacterPanel extends SetOwnerData:
 	
 	func connect_events() -> void:
 		super.connect_events()
-		events.skill_used_index.connect(skill_used)
+		events.skill_used_index.connect(skill_used_index)
 		pass
 	
 	func disconnect_events() -> void:
 		super.disconnect_events()
-		events.skill_used_index.disconnect(skill_used)
+		events.skill_used_index.disconnect(skill_used_index)
 		pass
 	pass
 

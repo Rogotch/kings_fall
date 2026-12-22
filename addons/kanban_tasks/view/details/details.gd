@@ -88,8 +88,10 @@ func update() -> void:
 # Workaround for godotengine/godot#70451
 func popup_centered_ratio_no_fullscreen(ratio: float = 0.8) -> void:
 	var viewport: Viewport = get_parent().get_viewport()
-	popup_centered()
-	#popup(Rect2i(Vector2(viewport.position) + viewport.size / 2.0 - viewport.size * ratio / 2.0, viewport.size * ratio))
+	if EditorInterface.is_multi_window_enabled():
+		popup(Rect2i(Vector2(viewport.position) + viewport.size / 2.0 - viewport.size * ratio / 2.0, viewport.size * ratio))
+	else:
+		popup_centered()
 
 
 func edit_step_details(step: __StepData) -> void:

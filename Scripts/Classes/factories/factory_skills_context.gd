@@ -13,7 +13,7 @@ func CreateContextCharacter(character : BaseCharacter) -> SkillContextCharacter:
 	return context
 	pass
 	
-func CreateContextHero(character : BaseCharacter) -> SkillContextHero:
+func CreateContextHero() -> SkillContextHero:
 	var context : SkillContextHero = container.resolve(SkillContextHero)
 	return context
 	pass
