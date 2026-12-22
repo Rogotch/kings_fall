@@ -74,15 +74,15 @@ func unfocus_cell() -> void:
 	pass
 
 func FocusCell() -> InputAction.IAFocusCell:
-	return change_action(InputAction.IAFocusCell.new())
+	return change_action(InputAction.IAFocusCell.new(self))
 	pass
 
 func SelectCell() -> InputAction.IASelectCell:
-	return change_action(InputAction.IASelectCell.new())
+	return change_action(InputAction.IASelectCell.new(self))
 	pass
 
 func Drag() -> InputAction.IADrag:
-	return change_action(InputAction.IADrag.new())
+	return change_action(InputAction.IADrag.new(self))
 	pass
 #endregion
 

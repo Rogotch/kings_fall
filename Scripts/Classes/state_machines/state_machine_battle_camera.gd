@@ -43,12 +43,19 @@ func BattleStart() -> void:
 	pass
 
 func OnCharacter(character : BaseCharacter) -> void:
+	print()
+	print_stack()
 	var new_state : StatesBattleCamera.OnCharacter = StatesBattleCamera.OnCharacter.new(self, character)
 	change_state(new_state)
 	pass
 
 func Manual() -> void:
 	var new_state : StatesBattleCamera.Manual      = StatesBattleCamera.Manual.new(self)
+	change_state(new_state)
+	pass
+
+func AimOnCell() -> void:
+	var new_state : StatesBattleCamera.AimOnCell   = StatesBattleCamera.AimOnCell.new(self)
 	change_state(new_state)
 	pass
 

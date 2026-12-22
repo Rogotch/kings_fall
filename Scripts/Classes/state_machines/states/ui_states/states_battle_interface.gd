@@ -149,11 +149,11 @@ class PlayerTurn extends CharacterTurn:
 		
 	func connect_panel_character() -> void:
 		panel_character.skill_selected.connect(skill_selected_character)
-		events.skill_used_index.connect(skill_used_index)
+		events.skill_used_index_character.connect(skill_used_index)
 		pass
 	func disconnect_panel_character() -> void:
 		panel_character.skill_selected.disconnect(skill_selected_character)
-		events.skill_used_index.disconnect(skill_used_index)
+		events.skill_used_index_character.disconnect(skill_used_index)
 		pass
 	
 	func skill_used_index(index : int) -> void:
@@ -163,9 +163,11 @@ class PlayerTurn extends CharacterTurn:
 	
 	func connect_panel_hero() -> void:
 		panel_hero.skill_selected.connect(skill_selected_hero)
+		events.skill_used_index_hero.connect(skill_used_index)
 		pass
 	func disconnect_panel_hero() -> void:
 		panel_hero.skill_selected.disconnect(skill_selected_hero)
+		events.skill_used_index_hero.disconnect(skill_used_index)
 		pass
 	
 	func skill_selected_character(select_flag : bool, index : int) -> void:

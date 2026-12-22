@@ -185,6 +185,29 @@ class StateHeroPanel      extends SetOwnerData:
 		else:
 			set_avatar_entity(hero.hero_data.hero_avatar)
 		pass
+	
+	func skill_used_index(index : int) -> void:
+		var skill : WarpedSkill = hero.skills_manager.skills[index]
+		skill_used(index, skill)
+		pass
+	
+	func has_skill_by_index(index : int) -> bool:
+		return hero.skills_manager.skills.size() > index
+		pass
+	
+	func get_skill_by_index(index : int) -> WarpedSkill:
+		return hero.skills_manager.skills[index]
+		pass
+	
+	func connect_events() -> void:
+		super.connect_events()
+		events.skill_used_index_hero.connect(skill_used_index)
+		pass
+	
+	func disconnect_events() -> void:
+		super.disconnect_events()
+		events.skill_used_index_hero.disconnect(skill_used_index)
+		pass
 	pass
 
 class StateCharacterPanel extends SetOwnerData:
@@ -221,12 +244,12 @@ class StateCharacterPanel extends SetOwnerData:
 	
 	func connect_events() -> void:
 		super.connect_events()
-		events.skill_used_index.connect(skill_used_index)
+		events.skill_used_index_character.connect(skill_used_index)
 		pass
 	
 	func disconnect_events() -> void:
 		super.disconnect_events()
-		events.skill_used_index.disconnect(skill_used_index)
+		events.skill_used_index_character.disconnect(skill_used_index)
 		pass
 	pass
 

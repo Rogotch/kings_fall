@@ -11,5 +11,6 @@ signal round_changed(number : int)
 signal skill_focused(index  : int)
 signal skill_toggled(index  : int, toggled_on : bool)
 signal skill_used(skill_tag  : String)
-signal skill_used_index(index : int)
+signal skill_used_index_hero(index : int)
+signal skill_used_index_character(index : int)
 signal cancel

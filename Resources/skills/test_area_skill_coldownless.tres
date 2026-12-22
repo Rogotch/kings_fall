@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="BaseSkill" format=3 uid="uid://ibiso8udyjq8"]
+
+[ext_resource type="Texture2D" uid="uid://dlnwxm4ha3dw2" path="res://Sprites/External/at_icons/comet.svg" id="1_jkuev"]
+[ext_resource type="Script" uid="uid://byfq1peo832la" path="res://Scripts/Resources/skills/mechanics/_base_mechanic.gd" id="2_rsj72"]
+[ext_resource type="Script" uid="uid://c2sj3noml4raw" path="res://Scripts/Resources/skills/mechanics/mechanics_damage.gd" id="3_ec4a2"]
+[ext_resource type="Script" uid="uid://dsmep11l0d54p" path="res://Scripts/Resources/skills/skill_vfx_settings.gd" id="4_h3818"]
+[ext_resource type="Script" uid="uid://of26tspsi3f3" path="res://Scripts/Resources/skills/_base_skill.gd" id="5_sxlfx"]
+[ext_resource type="Script" uid="uid://dl3r6xhlctlm" path="res://Scripts/Resources/skills/range/distance.gd" id="6_5an0k"]
+[ext_resource type="Script" uid="uid://dbfx76tsglpk6" path="res://Scripts/Resources/skills/target_type/any_cell.gd" id="7_khotr"]
+[ext_resource type="Script" uid="uid://dt6181cbykjpl" path="res://Scripts/Resources/skills/targeting/area_shapes/skill_area_radius.gd" id="8_o3b7o"]
+[ext_resource type="Script" uid="uid://wru86q2s7hr7" path="res://Scripts/Resources/skills/targeting/targeting_area.gd" id="9_nx33p"]
+[ext_resource type="Script" uid="uid://b6jw2lxuuyly8" path="res://Scripts/Resources/skills/target_type/character.gd" id="10_85q5l"]
+
+[sub_resource type="Resource" id="Resource_lq6ai"]
+script = ExtResource("4_h3818")
+vfx_scene = "uid://xsl2cc5ba8ym"
+playing_target = 1
+delay_to_hit = 0.2
+randomed_delay = true
+delay_rand_to = 0.2
+randomed_speed_scale = true
+speed_scale_rand_from = 0.9
+speed_scale_rand_to = 1.1
+metadata/_custom_type_script = "uid://dsmep11l0d54p"
+
+[sub_resource type="Resource" id="Resource_w2j7e"]
+script = ExtResource("3_ec4a2")
+damage = 1
+vfx_settings = SubResource("Resource_lq6ai")
+metadata/_custom_type_script = "uid://c2sj3noml4raw"
+
+[sub_resource type="Resource" id="Resource_m8seu"]
+script = ExtResource("7_khotr")
+metadata/_custom_type_script = "uid://dbfx76tsglpk6"
+
+[sub_resource type="Resource" id="Resource_ls6hx"]
+script = ExtResource("6_5an0k")
+max_distance = 2
+min_distance = -1
+target_type = SubResource("Resource_m8seu")
+metadata/_custom_type_script = "uid://dl3r6xhlctlm"
+
+[sub_resource type="Resource" id="Resource_xcbuv"]
+script = ExtResource("8_o3b7o")
+radius = 1
+metadata/_custom_type_script = "uid://dt6181cbykjpl"
+
+[sub_resource type="Resource" id="Resource_xjuky"]
+script = ExtResource("10_85q5l")
+metadata/_custom_type_script = "uid://b6jw2lxuuyly8"
+
+[sub_resource type="Resource" id="Resource_ojuw0"]
+script = ExtResource("9_nx33p")
+area = SubResource("Resource_xcbuv")
+target_type = SubResource("Resource_xjuky")
+metadata/_custom_type_script = "uid://wru86q2s7hr7"
+
+[resource]
+script = ExtResource("5_sxlfx")
+tag = "test_area_skill_coldownless"
+icon = ExtResource("1_jkuev")
+char_animation_key = 1
+skill_range = SubResource("Resource_ls6hx")
+targeting = SubResource("Resource_ojuw0")
+mechanics = Array[ExtResource("2_rsj72")]([SubResource("Resource_w2j7e")])
+metadata/_custom_type_script = "uid://of26tspsi3f3"

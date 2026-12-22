@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://of26tspsi3f3" path="res://Scripts/Resources/skills/_base_skill.gd" id="2_r1fju"]
 [ext_resource type="Resource" uid="uid://dvmj3qb5htryb" path="res://Resources/skills/test_area_skill.tres" id="3_eb577"]
 [ext_resource type="Resource" uid="uid://dux6o0i5iyo75" path="res://Resources/skills/test_skill.tres" id="4_xt6g3"]
+[ext_resource type="Resource" uid="uid://ibiso8udyjq8" path="res://Resources/skills/test_area_skill_coldownless.tres" id="5_xt6g3"]
 
 [resource]
 script = ExtResource("1_6k18y")
-skills = Array[ExtResource("2_r1fju")]([ExtResource("3_eb577"), ExtResource("4_xt6g3")])
+skills = Array[ExtResource("2_r1fju")]([ExtResource("3_eb577"), ExtResource("4_xt6g3"), ExtResource("5_xt6g3")])
 metadata/_custom_type_script = "uid://bocv4pj47f638"

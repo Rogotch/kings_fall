@@ -6,6 +6,12 @@ signal activated
 signal performed
 signal canceled
 
+var input_listener : InputListener
+
+func _init(listener : InputListener) -> void:
+	input_listener = listener
+	pass
+
 func Enter() -> void:
 	pass
 
@@ -31,6 +37,9 @@ func FullCancel()  -> void:
 func ReciveRelative(relative : Vector2)  -> void:
 	pass
 
+#func ReciveInput(event : InputEvent) -> void:
+#	pass
+
 class IAFocusCell  extends  InputAction:
 	signal cell_focused  (cell : Vector2i)
 	signal cell_unfocused(cell : Vector2i)
@@ -50,6 +59,10 @@ class IAFocusCell  extends  InputAction:
 		unfocused = true
 		cell_unfocused.emit(focused_cell)
 		pass
+	
+	func _to_string() -> String:
+		return &"IAFocusCell"
+		pass
 	pass
 
 class IASelectCell extends  IAFocusCell:
@@ -57,6 +70,10 @@ class IASelectCell extends  IAFocusCell:
 	func Activate() -> void:
 		super.Activate()
 		cell_selected.emit(focused_cell)
+		pass
+	
+	func _to_string() -> String:
+		return &"IASelectCell"
 		pass
 	pass
 
@@ -84,5 +101,9 @@ class IADrag extends  InputAction:
 	func ReciveRelative(relative : Vector2)  -> void:
 		if draging:
 			relative_drag.emit(relative)
+		pass
+	
+	func _to_string() -> String:
+		return &"IADrag"
 		pass
 	pass

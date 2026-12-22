@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://oe747mlgdlvf"]
+
+[node name="Control" type="MarginContainer" unique_id=1766768190]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=807632738]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=270396062]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer" unique_id=1899483711]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter path here"
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1363960932]
+layout_mode = 2
+text = "open"

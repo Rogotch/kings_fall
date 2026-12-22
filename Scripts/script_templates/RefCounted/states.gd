@@ -19,6 +19,10 @@ func Exit():
 	pass
 
 class FirstState extends MainState:
+	func _to_string() -> String:
+		return &"FirstState"
+		pass
+	
 	func _init(state_machine : StateMachine) -> void:
 		super._init(state_machine)
 		pass
@@ -33,6 +37,10 @@ class FirstState extends MainState:
 	pass
 
 class SecondState extends MainState:
+	func _to_string() -> String:
+		return &"SecondState"
+		pass
+	
 	func _init(state_machine : StateMachine) -> void:
 		super._init(state_machine)
 		pass
@@ -47,6 +55,10 @@ class SecondState extends MainState:
 	pass
 
 class ThirdState extends MainState:
+	func _to_string() -> String:
+		return &"ThirdState"
+		pass
+	
 	func _init(state_machine : StateMachine) -> void:
 		super._init(state_machine)
 		pass

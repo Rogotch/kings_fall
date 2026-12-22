@@ -115,7 +115,7 @@ class Manual extends StatesBattleCamera:
 		pass
 	pass
 
-class SkillAim extends CharacterFocused:
+class AimOnCell extends StatesBattleCamera:
 	var action : InputAction.IASelectCell
 	func Enter():
 		camera.weight = configs.camera_lerp_weight_aim_ability
@@ -142,6 +142,19 @@ class SkillAim extends CharacterFocused:
 		if  action is not InputAction.IASelectCell:
 			return
 		action.cell_focused.disconnect(cell_focused)
+		pass
+	
+	func cell_focused(cell : Vector2i) -> void:
+		var cell_position : Vector2 = move_system.GetPositionByMap(cell)
+		camera.SetTarget(cell_position)
+		pass
+	pass
+
+class SkillAim  extends AimOnCell:
+	var character : BaseCharacter
+	func _init(state_machine : SMBattleCamera, focused_character : BaseCharacter) -> void:
+		super._init(state_machine)
+		character = focused_character
 		pass
 	
 	func cell_focused(cell : Vector2i) -> void:

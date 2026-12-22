@@ -63,7 +63,6 @@ func Focus() -> void:
 	pass
 
 func TurnInput(character : BaseCharacter) -> void:
-	push_warning("TurnInput")
 	var hero : BattleControllerHero = heroes.hero_player
 	change_current_input(StatesBattleInput.TurnInput                .new(self, character, hero))
 	pass

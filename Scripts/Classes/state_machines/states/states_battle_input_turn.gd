@@ -241,6 +241,10 @@ class SkillSelect           extends SelectCellSingle:
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_FOCUS)
 		displayer.ClearTypeCells(CellsDrawer.CELL_TYPE.ATTACK_SELECTED)
 		pass
+	
+	func drag_request() -> void:
+		camera_sm.Manual()
+		pass
 	pass
 
 class Base                  extends SelectCellSingle:
@@ -322,7 +326,7 @@ class SkillCharacter        extends SkillSelect:
 	
 	func Enter()  -> void:
 		super.Enter()
-		camera_sm.SkillAim(character)
+		#camera_sm.SkillAim(character)
 		skill_context = skill.FocusCell(character.move_service.map_position)
 		cells_displayer.SetDrawingCells(CellsDrawer.CELL_TYPE.ATTACK_RANGE, skill.GetRangeCells(skill_context))
 		pass
@@ -340,6 +344,11 @@ class SkillCharacter        extends SkillSelect:
 	pass
 
 class SkillHero             extends SkillSelect:
+	func Enter()  -> void:
+		super.Enter()
+		#camera_sm.AimOnCell()
+		pass
+	
 	func select_cell(cell : Vector2i) -> void:
 		if can_use_skill(skill, cell):
 			state_machine_hero.SkillActivate(skill, cell)

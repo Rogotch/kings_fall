@@ -77,7 +77,7 @@ class SkillActivate extends HeroAction:
 		super.Enter()
 		skill.Activate(target)
 		events.skill_used.emit(skill.skill.tag)
-		events.skill_used_index.emit(hero.skills_manager.skills.find(skill))
+		events.skill_used_index_hero.emit(hero.skills_manager.skills.find(skill))
 		#visual.SetDirection(move_service.GetDirection(target))
 		#visual.SetState(skill.skill.char_animation_key)
 		##visual.SetState(BaseCharacterVisual.ANIMATION_STATE.HURT)
@@ -90,11 +90,11 @@ class SkillActivate extends HeroAction:
 		#visual.attack_hitted.disconnect(attack_hitted)
 		pass
 	
-	func attack_hitted() -> void:
-		skill.Activate(target)
-		events.skill_used.emit(skill.skill.tag)
-		events.skill_used_index.emit(hero.skills_manager.skills.find(skill))
-		pass
+	#func attack_hitted() -> void:
+	#	skill.Activate(target)
+	#	events.skill_used.emit(skill.skill.tag)
+	#	events.skill_used_index.emit(hero.skills_manager.skills.find(skill))
+	#	pass
 	
 	func anim_ended(state : BaseCharacterVisual.ANIMATION_STATE) -> void:
 		main_state_machine.Active()
