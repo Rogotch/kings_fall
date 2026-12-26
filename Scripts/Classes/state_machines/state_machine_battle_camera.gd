@@ -4,22 +4,26 @@ extends    RefCounted
 var current_state  : StatesBattleCamera
 var camera         : BattleCamera
 var move_system    : BattleMoveSystem
+var parameters     : BattleSceneParameters
 var input_listener : InputListener
 var configs        : RunConfigsBattle
 
 static func get_dependencies() -> Array:
 	return [
 			BattleMoveSystem,
+			BattleSceneParameters,
 			InputListener,
 			RunConfigsBattle,
 		]
 
 func _init(
 		m_system       : BattleMoveSystem,
+		params         : BattleSceneParameters,
 		_input         : InputListener,
 		battle_configs : RunConfigsBattle,
 	) -> void:
 	move_system    = m_system
+	parameters     = params
 	input_listener = _input
 	configs        = battle_configs
 	pass
@@ -43,8 +47,6 @@ func BattleStart() -> void:
 	pass
 
 func OnCharacter(character : BaseCharacter) -> void:
-	print()
-	print_stack()
 	var new_state : StatesBattleCamera.OnCharacter = StatesBattleCamera.OnCharacter.new(self, character)
 	change_state(new_state)
 	pass

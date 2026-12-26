@@ -76,6 +76,8 @@ func ClearDrawingCellsByType(type : CELL_TYPE) -> void:
 	pass
 
 func draw() -> void:
+	if battlefield_parameters == null:
+		return
 	for type in battlefield_parameters.draw_order:
 		if !drawing_cells.has(type):
 			continue

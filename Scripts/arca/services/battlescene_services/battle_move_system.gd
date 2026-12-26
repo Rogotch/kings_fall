@@ -24,11 +24,20 @@ func set_up_pathfinding() -> void:
 	pathfinding = AStarGrid2D.new()
 	pathfinding.cell_shape                = AStarGrid2D.CELL_SHAPE_ISOMETRIC_DOWN
 	pathfinding.cell_size                 = map.tile_set.tile_size
-	pathfinding.region                    = parameters.battle_field_parameters.get_filled_rect()
+	
+	var full_rect : Rect2i = parameters.battle_field_parameters.GetFullRect()
+	pathfinding.region                    = full_rect
 	
 	pathfinding.diagonal_mode             = AStarGrid2D.DIAGONAL_MODE_NEVER
 	pathfinding.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	pathfinding.update()
+	
+	print("full_rect ", full_rect)
+	pathfinding.fill_solid_region(full_rect, true)
+	for rect in parameters.battle_field_parameters.field_rects:
+		print("fill_rect ", rect)
+		pathfinding.fill_solid_region(rect, false)
+	print("pathfinding.region ", pathfinding.region)
 	pass
 
 func GetAreaCells(start_cell : Vector2i, cost : int, min_cost : int, ignore_solid : bool) -> Array[Vector2i]:
@@ -91,12 +100,6 @@ func GetMapByPosition(position : Vector2i) -> Vector2i:
 
 func GetPositionByMap(map_cell : Vector2i) -> Vector2:
 	return map.map_to_local(map_cell)
-	pass
-
-func GetCenterPosition() -> Vector2:
-	var rect : Rect2i = parameters.battle_field_parameters.get_filled_rect()
-	#var rect : Rect2 = Rect2(parameters.battle_field_parameters.get_filled_rect())
-	return GetPositionByMap(rect.get_center())
 	pass
 
 func GetCharacterByMap(map_cell : Vector2i) -> BaseCharacter:

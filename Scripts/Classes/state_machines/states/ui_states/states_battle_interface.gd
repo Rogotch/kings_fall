@@ -158,7 +158,6 @@ class PlayerTurn extends CharacterTurn:
 	
 	func skill_used_index(index : int) -> void:
 		#var skill : WarpedSkill = character.skills_manager.skills[index]
-		bridge.CancelSelectingSkill()
 		pass
 	
 	func connect_panel_hero() -> void:

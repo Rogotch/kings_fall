@@ -20,6 +20,12 @@ func set_battlefield_parameters(params : BattleFieldParameters) -> void:
 	battlefield_parameters = params
 	pass
 
+static func get_inject_dependencies() -> Array:
+	return [
+			ScenePathesBattle,
+			MapDisplayer,
+		]
+
 func inject_dependencies(
 		pathes_node        : ScenePathesBattle,
 		displayer          : MapDisplayer,
@@ -39,7 +45,18 @@ func set_up(
 	drawer                 = _drawer
 	parameters             = params
 	battlefield_parameters = battlefield_params
+	update_parameters.call_deferred()
+	pass
+
+func update_parameters() -> void:
+	super.update_parameters()
+	if battlefield_parameters == null || field_params == null || field_params.field_drawer == null:
+		return
+	field_params.field_drawer.update(drawer, battlefield_parameters)
 	pass
 
 func draw() -> void:
+	if battlefield_parameters == null || field_params == null || field_params.field_drawer == null:
+		return
+	field_params.field_drawer.draw(drawer, battlefield_parameters)
 	pass

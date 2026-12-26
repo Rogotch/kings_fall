@@ -34,17 +34,26 @@ func SpawnSquadsByParams() -> void:
 	pass
 
 func spawn_squads(squad : SquadData, is_player : bool) -> void:
-	for character_data in squad.squad_members:
-		var spawn_position      : Vector2i
+	var used_cells : Array[Vector2i]
+	for spawn_data in squad.squad_members:
+		var character_data : CharacterData = spawn_data.GetCharacterForSpawn()
+		var spawn_position : Vector2i
+		var spawn_rects : Array[SpawnRect] = 	battle_params.battle_field_parameters.GetCommonSpawnRects(is_player)
 		
-		var field_size          : Vector2i = battle_params.battle_field_parameters.field_size
-		var field_direction     : Vector2i = Vector2i(0, 1)
-		var face_direction      : Vector2i = field_direction if !is_player else -field_direction
-		if is_player:
-			spawn_position = (field_size * field_direction - field_direction) - character_data.start_position
-		else:
-			spawn_position = character_data.start_position
-		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, face_direction, is_player)
+		var selected_rect       : SpawnRect = spawn_rects.pick_random()
+		
+		var spawn_cells         : Array[Vector2i] = selected_rect.GetAllCells()
+		while true:
+			spawn_position = spawn_cells.pick_random()
+			if !used_cells.has(spawn_position):
+				used_cells.append(spawn_position)
+				break
+		var field_direction     : Vector2i  = selected_rect.direction
+		#if is_player:
+		#	spawn_position = (selected_rect.size * field_direction - field_direction) - spawn_data.spawn_position
+		#else:
+		#	spawn_position = spawn_data.spawn_position
+		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, field_direction, is_player)
 		characters_all.append(character)
 		(characters_player
 		 if is_player else 

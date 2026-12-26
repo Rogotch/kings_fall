@@ -10,6 +10,9 @@ var camera         : BattleCamera:
 var move_system    : BattleMoveSystem:
 	set(value): return null
 	get:        return null if camera_state_machine == null else camera_state_machine.move_system
+var parameters     : BattleSceneParameters:
+	set(value): return null
+	get:        return null if camera_state_machine == null else camera_state_machine.parameters
 var input_listener : InputListener:
 	set(value): return null
 	get:        return null if camera_state_machine == null else camera_state_machine.input_listener
@@ -45,7 +48,7 @@ class BattleStart extends StatesBattleCamera:
 	
 	func Enter():
 		super.Enter()
-		var center : Vector2 = move_system.GetCenterPosition()
+		var center : Vector2 = parameters.battle_field_parameters.GetCenterPosition(move_system.GetPositionByMap)
 		camera.weight   = configs.camera_lerp_weight_start_battle
 		camera.position = center + configs.camera_start_battle_offset
 		camera.SetTarget(center)

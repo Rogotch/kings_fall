@@ -18,8 +18,7 @@ const STATE_MACHINE_BATLLE_CAMERA   := preload("uid://csgsr3cawjnlc")
 
 # Drawers
 const DRAWER_CELLS                  := preload("uid://cnktn0e0plssk")
-const DRAWER_FIELD_GRID             := preload("uid://dbpp5inmko2p8")
-const DRAWER_FIELD_CELLS            := preload("uid://dhnlydoop31i4")
+const DRAWER_FIELD                  := preload("uid://bot4jfwkyhcjd")
 
 # Factories
 const FACTORY_VISUAL                := preload("uid://dco8vt4w63en6")
@@ -49,8 +48,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	
 	
 	container.bind(DRAWER_CELLS)                 .as_transient()
-	container.bind(DRAWER_FIELD_GRID)            .as_transient()
-	container.bind(DRAWER_FIELD_CELLS)           .as_transient()
+	container.bind(DRAWER_FIELD)                 .as_transient()
 	
 	# Factories
 	container.bind(FACTORY_VISUAL)               .as_single()

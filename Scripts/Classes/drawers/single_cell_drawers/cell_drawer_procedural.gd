@@ -30,7 +30,7 @@ func draw_cell_on_position(
 			drawer          : MapDisplayer, 
 			cell            : Vector2i,
 		) -> void:
-	if cell_shape == null || draw_method == null:
+	if cell_shape == null || draw_method == null || drawer == null:
 		return
 	var half_size       : Vector2 = Vector2(cell_size) / 2.0
 	var vertexes : PackedVector2Array = cell_shape.get_vertexes(drawer.GetCellPosition(cell), half_size)

@@ -7,9 +7,6 @@ var drawer              : MapDisplayer
 var draw_flag           : bool            = true
 var parameters          : DrawerParameters : set = set_parameters
 
-var cell_position_lamda : Callable = func (cell : Vector2i) -> Vector2:
-	return layer.map_to_local.call(cell) - drawer.position
-
 func set_parameters(new_parameters : DrawerParameters) -> void:
 	if  parameters != null && parameters != new_parameters:
 		parameters.parameters_changed.disconnect(update_parameters)

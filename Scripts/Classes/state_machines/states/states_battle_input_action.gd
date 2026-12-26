@@ -38,7 +38,31 @@ func ReciveRelative(relative : Vector2)  -> void:
 	pass
 
 #func ReciveInput(event : InputEvent) -> void:
+#	if event.is_action("battle_camera_drag"):
+#		action_battle_camera_drag(event)
+#	if event.is_action_released("battle_cancel_action"):
+#		action_battle_cancel_action()
+#	if event.is_action_released("battle_select_cell"):
+#		action_battle_select_cell()
 #	pass
+#
+#func action_battle_camera_drag(event : InputEventAction) -> void:
+#	if event.is_pressed():
+#		input_listener.start_hold()
+#	else:
+#		input_listener.stop_hold()
+#	pass
+#
+#func action_battle_cancel_action() -> void:
+#	Cancel()
+#	pass
+#
+#func action_battle_select_cell() -> void:
+#	if !battle_field_parameters.field_has_point(focused_cell):
+#		return
+#	select_cell()
+#	pass
+
 
 class IAFocusCell  extends  InputAction:
 	signal cell_focused  (cell : Vector2i)
@@ -101,6 +125,9 @@ class IADrag extends  InputAction:
 	func ReciveRelative(relative : Vector2)  -> void:
 		if draging:
 			relative_drag.emit(relative)
+		pass
+	
+	func Cancel()  -> void:
 		pass
 	
 	func _to_string() -> String:

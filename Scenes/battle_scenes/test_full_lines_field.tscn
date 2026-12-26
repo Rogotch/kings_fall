@@ -1,0 +1,708 @@
+[gd_scene format=3 uid="uid://bpq23qr58akpv"]
+
+[ext_resource type="Script" uid="uid://r6858dxustxw" path="res://Scripts/Scenes/battle_scene.gd" id="1_syosi"]
+[ext_resource type="Script" uid="uid://l4sx0duq733s" path="res://Scripts/arca/contextes/context_battle.gd" id="2_u2o58"]
+[ext_resource type="Script" uid="uid://dv6qcg5b38evj" path="res://Scripts/Entities/instruments/battle_scene_pathes.gd" id="3_lfubc"]
+[ext_resource type="Script" uid="uid://cxtohpgxebqib" path="res://Scripts/arca/services/battlescene_services/battle_scene_parameters.gd" id="4_4wckk"]
+[ext_resource type="Script" uid="uid://br2p213qnwtxc" path="res://Scripts/arca/services/battlescene_services/battle_field_parameters.gd" id="5_nijvr"]
+[ext_resource type="Script" uid="uid://duc72f3buc2e0" path="res://Scripts/Classes/battle/spawn_rect.gd" id="6_lfubc"]
+[ext_resource type="Script" uid="uid://d0aerkcm0gy5b" path="res://Scripts/Classes/drawers/field_drawers/field_drawer_single_grid.gd" id="6_syosi"]
+[ext_resource type="Script" uid="uid://bgtj6hhv5adnp" path="res://Scripts/Classes/drawers/field_drawers/field_grid_types/field_grid_isometric.gd" id="6_u2o58"]
+[ext_resource type="Script" uid="uid://crmjbxo3os8sf" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_drawer_single.gd" id="7_syosi"]
+[ext_resource type="Script" uid="uid://u32mo4h08uhp" path="res://Scripts/Classes/drawers/parameters/cells_drawer_parameters.gd" id="8_u2o58"]
+[ext_resource type="Resource" uid="uid://dvoxlfs4dasux" path="res://Resources/battle_grid_parameters/cells/cell_select_base.tres" id="10_8b0rd"]
+[ext_resource type="Script" uid="uid://c0kl16n1eufk4" path="res://Scripts/Classes/drawers/parameters/field_drawer_parameters.gd" id="10_syosi"]
+[ext_resource type="Resource" uid="uid://b3ke8vmviy0g2" path="res://Resources/battle_grid_parameters/cells/move_point.tres" id="11_v7ku5"]
+[ext_resource type="Resource" uid="uid://db8r8wquhcktu" path="res://Resources/battle_grid_parameters/cells/move_zone.tres" id="12_iyl5n"]
+[ext_resource type="Resource" uid="uid://crd83v5d2gs4p" path="res://Resources/battle_grid_parameters/cells/attack_zone_focus.tres" id="13_iy35p"]
+[ext_resource type="Resource" uid="uid://7bsgxi8ef0hn" path="res://Resources/battle_grid_parameters/cells/attack_zone_range.tres" id="14_ttr4r"]
+[ext_resource type="Resource" uid="uid://c7tu1pxe6phi5" path="res://Resources/battle_grid_parameters/cells/attack_targets_potential.tres" id="15_imc1o"]
+[ext_resource type="Resource" uid="uid://75cknnbpmgej" path="res://Resources/battle_grid_parameters/cells/attack_targets_selected.tres" id="16_p5jdm"]
+[ext_resource type="Script" uid="uid://donhigb155mw8" path="res://Scripts/Classes/drawers/single_cell_drawers/cells_shape/isometric_cell.gd" id="17_4wckk"]
+[ext_resource type="Script" uid="uid://bavhq7vw1yinw" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_draw_method/cell_border_draw.gd" id="18_nijvr"]
+[ext_resource type="Script" uid="uid://cqxwgmie8rqv3" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_drawer_procedural.gd" id="19_s26hj"]
+[ext_resource type="Script" uid="uid://dia8p81ilu3sl" path="res://Scripts/Entities/instruments/timers_provider.gd" id="20_soskg"]
+[ext_resource type="Texture2D" uid="uid://cr7p6ia0acwlr" path="res://Sprites/mine/64_32_isometric_cells.png" id="21_s83dm"]
+[ext_resource type="Texture2D" uid="uid://fjb4uqkomr0r" path="res://Sprites/mine/64_32_isometric_cells_animation.png" id="22_mwmip"]
+[ext_resource type="Script" uid="uid://biy6ke73a0nav" path="res://Scripts/Entities/instruments/grid_displayer.gd" id="23_cdnvm"]
+[ext_resource type="Script" uid="uid://b00l4i3svk610" path="res://Scripts/Entities/entities/skill_vfx_player.gd" id="24_hlyfq"]
+[ext_resource type="Script" uid="uid://dwiq1rg2qdwk1" path="res://Scripts/Entities/entities/battle_camera.gd" id="25_k4sg1"]
+
+[sub_resource type="Resource" id="Resource_mimai"]
+resource_name = "Player Spawn"
+script = ExtResource("6_lfubc")
+player_spawn = true
+rect = Rect2i(0, 6, 4, 2)
+direction = Vector2i(0, -1)
+color = Color(0.25504118, 0.5457198, 0.23898435, 1)
+metadata/_custom_type_script = "uid://duc72f3buc2e0"
+
+[sub_resource type="Resource" id="Resource_vamt0"]
+resource_name = "Enemy Spawn"
+script = ExtResource("6_lfubc")
+rect = Rect2i(0, 0, 4, 2)
+direction = Vector2i(0, 1)
+metadata/_custom_type_script = "uid://duc72f3buc2e0"
+
+[sub_resource type="Resource" id="Resource_tnimv"]
+script = ExtResource("5_nijvr")
+field_rects = Array[Rect2i]([Rect2i(0, 0, 4, 8), Rect2i(4, 0, 3, 3)])
+custom_center_point_cell = Vector2i(2, 3)
+spawn_rects = Array[ExtResource("6_lfubc")]([SubResource("Resource_mimai"), SubResource("Resource_vamt0")])
+draw_order = Array[int]([2, 7, 4, 5, 3, 6, 1, 0])
+metadata/_custom_type_script = "uid://br2p213qnwtxc"
+
+[sub_resource type="Resource" id="Resource_vv6gt"]
+script = ExtResource("6_u2o58")
+metadata/_custom_type_script = "uid://bgtj6hhv5adnp"
+
+[sub_resource type="Resource" id="Resource_36cux"]
+script = ExtResource("6_syosi")
+grid_type = SubResource("Resource_vv6gt")
+metadata/_custom_type_script = "uid://d0aerkcm0gy5b"
+
+[sub_resource type="Resource" id="Resource_imj6f"]
+resource_name = "Fields"
+script = ExtResource("10_syosi")
+field_drawer = SubResource("Resource_36cux")
+metadata/_custom_type_script = "uid://c0kl16n1eufk4"
+
+[sub_resource type="Resource" id="Resource_wx15d"]
+script = ExtResource("17_4wckk")
+metadata/_custom_type_script = "uid://donhigb155mw8"
+
+[sub_resource type="Resource" id="Resource_my6kg"]
+script = ExtResource("18_nijvr")
+metadata/_custom_type_script = "uid://bavhq7vw1yinw"
+
+[sub_resource type="Resource" id="Resource_w4hmb"]
+script = ExtResource("19_s26hj")
+cell_size = Vector2i(40, 20)
+cell_shape = SubResource("Resource_wx15d")
+draw_method = SubResource("Resource_my6kg")
+cell_color = Color(0.98550504, 0.6247915, 0.28591114, 1)
+metadata/_custom_type_script = "uid://cqxwgmie8rqv3"
+
+[sub_resource type="Resource" id="Resource_ex51q"]
+resource_name = "Cells"
+script = ExtResource("8_u2o58")
+base_variant = ExtResource("10_8b0rd")
+cells_variants = Dictionary[int, ExtResource("7_syosi")]({
+1: ExtResource("11_v7ku5"),
+2: ExtResource("12_iyl5n"),
+3: ExtResource("13_iy35p"),
+4: ExtResource("14_ttr4r"),
+5: ExtResource("15_imc1o"),
+6: ExtResource("16_p5jdm"),
+7: SubResource("Resource_w4hmb")
+})
+metadata/_custom_type_script = "uid://u32mo4h08uhp"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i0miu"]
+texture = ExtResource("21_s83dm")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/top_right_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/top_left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/bottom_left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/bottom_right_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/top_left_side = 0
+1:1/0/terrains_peering_bit/top_right_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/bottom_left_side = 0
+2:1/0/terrains_peering_bit/top_left_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_right_side = 0
+3:1/0/terrains_peering_bit/bottom_left_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/bottom_right_side = 0
+0:2/0/terrains_peering_bit/top_right_side = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/bottom_left_side = 0
+1:2/0/terrains_peering_bit/top_right_side = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/bottom_right_side = 0
+2:2/0/terrains_peering_bit/top_left_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/bottom_right_side = 0
+3:2/0/terrains_peering_bit/top_left_side = 0
+3:2/0/terrains_peering_bit/top_right_side = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/bottom_right_side = 0
+0:3/0/terrains_peering_bit/bottom_left_side = 0
+0:3/0/terrains_peering_bit/top_left_side = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/terrains_peering_bit/bottom_right_side = 0
+1:3/0/terrains_peering_bit/bottom_left_side = 0
+1:3/0/terrains_peering_bit/top_right_side = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/terrains_peering_bit/bottom_left_side = 0
+2:3/0/terrains_peering_bit/top_left_side = 0
+2:3/0/terrains_peering_bit/top_right_side = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/terrains_peering_bit/bottom_right_side = 0
+3:3/0/terrains_peering_bit/bottom_left_side = 0
+3:3/0/terrains_peering_bit/top_left_side = 0
+3:3/0/terrains_peering_bit/top_right_side = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_soh27"]
+texture = ExtResource("22_mwmip")
+texture_region_size = Vector2i(64, 32)
+0:0/animation_columns = 10
+0:0/animation_frame_0/duration = 0.1
+0:0/animation_frame_1/duration = 0.1
+0:0/animation_frame_2/duration = 0.1
+0:0/animation_frame_3/duration = 0.1
+0:0/animation_frame_4/duration = 0.1
+0:0/animation_frame_5/duration = 0.1
+0:0/animation_frame_6/duration = 0.1
+0:0/animation_frame_7/duration = 0.1
+0:0/animation_frame_8/duration = 0.1
+0:0/animation_frame_9/duration = 0.1
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 1
+0:1/animation_columns = 10
+0:1/animation_frame_0/duration = 0.1
+0:1/animation_frame_1/duration = 0.1
+0:1/animation_frame_2/duration = 0.1
+0:1/animation_frame_3/duration = 0.1
+0:1/animation_frame_4/duration = 0.1
+0:1/animation_frame_5/duration = 0.1
+0:1/animation_frame_6/duration = 0.1
+0:1/animation_frame_7/duration = 0.1
+0:1/animation_frame_8/duration = 0.1
+0:1/animation_frame_9/duration = 0.1
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 1
+0:1/0/terrains_peering_bit/bottom_right_side = 1
+0:1/0/terrains_peering_bit/bottom_left_side = 1
+0:1/0/terrains_peering_bit/top_left_side = 1
+0:2/animation_columns = 10
+0:2/animation_frame_0/duration = 0.1
+0:2/animation_frame_1/duration = 0.1
+0:2/animation_frame_2/duration = 0.1
+0:2/animation_frame_3/duration = 0.1
+0:2/animation_frame_4/duration = 0.1
+0:2/animation_frame_5/duration = 0.1
+0:2/animation_frame_6/duration = 0.1
+0:2/animation_frame_7/duration = 0.1
+0:2/animation_frame_8/duration = 0.1
+0:2/animation_frame_9/duration = 0.1
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 1
+0:2/0/terrains_peering_bit/bottom_right_side = 1
+0:2/0/terrains_peering_bit/bottom_left_side = 1
+0:2/0/terrains_peering_bit/top_right_side = 1
+0:3/animation_columns = 10
+0:3/animation_frame_0/duration = 0.1
+0:3/animation_frame_1/duration = 0.1
+0:3/animation_frame_2/duration = 0.1
+0:3/animation_frame_3/duration = 0.1
+0:3/animation_frame_4/duration = 0.1
+0:3/animation_frame_5/duration = 0.1
+0:3/animation_frame_6/duration = 0.1
+0:3/animation_frame_7/duration = 0.1
+0:3/animation_frame_8/duration = 0.1
+0:3/animation_frame_9/duration = 0.1
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 1
+0:3/0/terrains_peering_bit/bottom_right_side = 1
+0:3/0/terrains_peering_bit/top_left_side = 1
+0:3/0/terrains_peering_bit/top_right_side = 1
+0:4/animation_columns = 10
+0:4/animation_frame_0/duration = 0.1
+0:4/animation_frame_1/duration = 0.1
+0:4/animation_frame_2/duration = 0.1
+0:4/animation_frame_3/duration = 0.1
+0:4/animation_frame_4/duration = 0.1
+0:4/animation_frame_5/duration = 0.1
+0:4/animation_frame_6/duration = 0.1
+0:4/animation_frame_7/duration = 0.1
+0:4/animation_frame_8/duration = 0.1
+0:4/animation_frame_9/duration = 0.1
+0:4/0 = 0
+0:4/0/terrain_set = 0
+0:4/0/terrain = 1
+0:4/0/terrains_peering_bit/bottom_left_side = 1
+0:4/0/terrains_peering_bit/top_left_side = 1
+0:4/0/terrains_peering_bit/top_right_side = 1
+0:5/animation_columns = 10
+0:5/animation_frame_0/duration = 0.1
+0:5/animation_frame_1/duration = 0.1
+0:5/animation_frame_2/duration = 0.1
+0:5/animation_frame_3/duration = 0.1
+0:5/animation_frame_4/duration = 0.1
+0:5/animation_frame_5/duration = 0.1
+0:5/animation_frame_6/duration = 0.1
+0:5/animation_frame_7/duration = 0.1
+0:5/animation_frame_8/duration = 0.1
+0:5/animation_frame_9/duration = 0.1
+0:5/0 = 0
+0:5/0/terrain_set = 0
+0:5/0/terrain = 1
+0:5/0/terrains_peering_bit/bottom_right_side = 1
+0:5/0/terrains_peering_bit/bottom_left_side = 1
+0:6/animation_columns = 10
+0:6/animation_frame_0/duration = 0.1
+0:6/animation_frame_1/duration = 0.1
+0:6/animation_frame_2/duration = 0.1
+0:6/animation_frame_3/duration = 0.1
+0:6/animation_frame_4/duration = 0.1
+0:6/animation_frame_5/duration = 0.1
+0:6/animation_frame_6/duration = 0.1
+0:6/animation_frame_7/duration = 0.1
+0:6/animation_frame_8/duration = 0.1
+0:6/animation_frame_9/duration = 0.1
+0:6/0 = 0
+0:6/0/terrain_set = 0
+0:6/0/terrain = 1
+0:6/0/terrains_peering_bit/bottom_right_side = 1
+0:6/0/terrains_peering_bit/top_right_side = 1
+0:7/animation_columns = 10
+0:7/animation_frame_0/duration = 0.1
+0:7/animation_frame_1/duration = 0.1
+0:7/animation_frame_2/duration = 0.1
+0:7/animation_frame_3/duration = 0.1
+0:7/animation_frame_4/duration = 0.1
+0:7/animation_frame_5/duration = 0.1
+0:7/animation_frame_6/duration = 0.1
+0:7/animation_frame_7/duration = 0.1
+0:7/animation_frame_8/duration = 0.1
+0:7/animation_frame_9/duration = 0.1
+0:7/0 = 0
+0:7/0/terrain_set = 0
+0:7/0/terrain = 1
+0:7/0/terrains_peering_bit/top_left_side = 1
+0:7/0/terrains_peering_bit/top_right_side = 1
+0:8/animation_columns = 10
+0:8/animation_frame_0/duration = 0.1
+0:8/animation_frame_1/duration = 0.1
+0:8/animation_frame_2/duration = 0.1
+0:8/animation_frame_3/duration = 0.1
+0:8/animation_frame_4/duration = 0.1
+0:8/animation_frame_5/duration = 0.1
+0:8/animation_frame_6/duration = 0.1
+0:8/animation_frame_7/duration = 0.1
+0:8/animation_frame_8/duration = 0.1
+0:8/animation_frame_9/duration = 0.1
+0:8/0 = 0
+0:8/0/terrain_set = 0
+0:8/0/terrain = 1
+0:8/0/terrains_peering_bit/bottom_left_side = 1
+0:8/0/terrains_peering_bit/top_left_side = 1
+0:9/animation_columns = 10
+0:9/animation_frame_0/duration = 0.1
+0:9/animation_frame_1/duration = 0.1
+0:9/animation_frame_2/duration = 0.1
+0:9/animation_frame_3/duration = 0.1
+0:9/animation_frame_4/duration = 0.1
+0:9/animation_frame_5/duration = 0.1
+0:9/animation_frame_6/duration = 0.1
+0:9/animation_frame_7/duration = 0.1
+0:9/animation_frame_8/duration = 0.1
+0:9/animation_frame_9/duration = 0.1
+0:9/0 = 0
+0:9/0/terrain_set = 0
+0:9/0/terrain = 1
+0:9/0/terrains_peering_bit/bottom_right_side = 1
+0:9/0/terrains_peering_bit/top_left_side = 1
+0:10/animation_columns = 10
+0:10/animation_frame_0/duration = 0.1
+0:10/animation_frame_1/duration = 0.1
+0:10/animation_frame_2/duration = 0.1
+0:10/animation_frame_3/duration = 0.1
+0:10/animation_frame_4/duration = 0.1
+0:10/animation_frame_5/duration = 0.1
+0:10/animation_frame_6/duration = 0.1
+0:10/animation_frame_7/duration = 0.1
+0:10/animation_frame_8/duration = 0.1
+0:10/animation_frame_9/duration = 0.1
+0:10/0 = 0
+0:10/0/terrain_set = 0
+0:10/0/terrain = 1
+0:10/0/terrains_peering_bit/bottom_left_side = 1
+0:10/0/terrains_peering_bit/top_right_side = 1
+0:11/animation_columns = 10
+0:11/animation_frame_0/duration = 0.1
+0:11/animation_frame_1/duration = 0.1
+0:11/animation_frame_2/duration = 0.1
+0:11/animation_frame_3/duration = 0.1
+0:11/animation_frame_4/duration = 0.1
+0:11/animation_frame_5/duration = 0.1
+0:11/animation_frame_6/duration = 0.1
+0:11/animation_frame_7/duration = 0.1
+0:11/animation_frame_8/duration = 0.1
+0:11/animation_frame_9/duration = 0.1
+0:11/0 = 0
+0:11/0/terrain_set = 0
+0:11/0/terrain = 1
+0:11/0/terrains_peering_bit/bottom_left_side = 1
+0:12/animation_columns = 10
+0:12/animation_frame_0/duration = 0.1
+0:12/animation_frame_1/duration = 0.1
+0:12/animation_frame_2/duration = 0.1
+0:12/animation_frame_3/duration = 0.1
+0:12/animation_frame_4/duration = 0.1
+0:12/animation_frame_5/duration = 0.1
+0:12/animation_frame_6/duration = 0.1
+0:12/animation_frame_7/duration = 0.1
+0:12/animation_frame_8/duration = 0.1
+0:12/animation_frame_9/duration = 0.1
+0:12/0 = 0
+0:12/0/terrain_set = 0
+0:12/0/terrain = 1
+0:12/0/terrains_peering_bit/top_right_side = 1
+0:13/animation_columns = 10
+0:13/animation_frame_0/duration = 0.1
+0:13/animation_frame_1/duration = 0.1
+0:13/animation_frame_2/duration = 0.1
+0:13/animation_frame_3/duration = 0.1
+0:13/animation_frame_4/duration = 0.1
+0:13/animation_frame_5/duration = 0.1
+0:13/animation_frame_6/duration = 0.1
+0:13/animation_frame_7/duration = 0.1
+0:13/animation_frame_8/duration = 0.1
+0:13/animation_frame_9/duration = 0.1
+0:13/0 = 0
+0:13/0/terrain_set = 0
+0:13/0/terrain = 1
+0:13/0/terrains_peering_bit/top_left_side = 1
+0:14/animation_columns = 10
+0:14/animation_frame_0/duration = 0.1
+0:14/animation_frame_1/duration = 0.1
+0:14/animation_frame_2/duration = 0.1
+0:14/animation_frame_3/duration = 0.1
+0:14/animation_frame_4/duration = 0.1
+0:14/animation_frame_5/duration = 0.1
+0:14/animation_frame_6/duration = 0.1
+0:14/animation_frame_7/duration = 0.1
+0:14/animation_frame_8/duration = 0.1
+0:14/animation_frame_9/duration = 0.1
+0:14/0 = 0
+0:14/0/terrain_set = 0
+0:14/0/terrain = 1
+0:14/0/terrains_peering_bit/bottom_right_side = 1
+0:15/0 = 0
+0:15/0/terrain_set = 0
+0:15/0/terrain = 1
+0:15/0/terrains_peering_bit/bottom_right_side = 1
+0:15/0/terrains_peering_bit/bottom_left_side = 1
+0:15/0/terrains_peering_bit/top_left_side = 1
+0:15/0/terrains_peering_bit/top_right_side = 1
+
+[sub_resource type="TileSet" id="TileSet_lxrbl"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(64, 32)
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "zones"
+terrain_set_0/terrain_0/color = Color(0.15154782, 0.40739614, 0.5873702, 1)
+terrain_set_0/terrain_1/name = "pulse_zone"
+terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
+sources/1 = SubResource("TileSetAtlasSource_i0miu")
+sources/2 = SubResource("TileSetAtlasSource_soh27")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bfml"]
+texture = ExtResource("21_s83dm")
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/top_right_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/top_left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/bottom_left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/bottom_right_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/top_left_side = 0
+1:1/0/terrains_peering_bit/top_right_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/bottom_left_side = 0
+2:1/0/terrains_peering_bit/top_left_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_right_side = 0
+3:1/0/terrains_peering_bit/bottom_left_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/bottom_right_side = 0
+0:2/0/terrains_peering_bit/top_right_side = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/bottom_left_side = 0
+1:2/0/terrains_peering_bit/top_right_side = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/bottom_right_side = 0
+2:2/0/terrains_peering_bit/top_left_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/bottom_right_side = 0
+3:2/0/terrains_peering_bit/top_left_side = 0
+3:2/0/terrains_peering_bit/top_right_side = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/bottom_right_side = 0
+0:3/0/terrains_peering_bit/bottom_left_side = 0
+0:3/0/terrains_peering_bit/top_left_side = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/terrains_peering_bit/bottom_right_side = 0
+1:3/0/terrains_peering_bit/bottom_left_side = 0
+1:3/0/terrains_peering_bit/top_right_side = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/terrains_peering_bit/bottom_left_side = 0
+2:3/0/terrains_peering_bit/top_left_side = 0
+2:3/0/terrains_peering_bit/top_right_side = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/terrains_peering_bit/bottom_right_side = 0
+3:3/0/terrains_peering_bit/bottom_left_side = 0
+3:3/0/terrains_peering_bit/top_left_side = 0
+3:3/0/terrains_peering_bit/top_right_side = 0
+
+[sub_resource type="TileSet" id="TileSet_egjww"]
+tile_shape = 1
+tile_size = Vector2i(64, 32)
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "zone"
+terrain_set_0/terrain_0/color = Color(0.26101863, 0.37275782, 0.6412707, 1)
+sources/0 = SubResource("TileSetAtlasSource_6bfml")
+
+[sub_resource type="GDScript" id="GDScript_vamt0"]
+resource_name = "test_rotation"
+script/source = "@tool
+extends Node2D
+
+@export var tilemap : TileMapLayer
+@export var rect    : Rect2i
+@export var cells   : Dictionary[Vector2i, Color]
+@export var dir     : Vector2i
+
+var rotation_counter : int
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	queue_redraw()
+	pass
+
+func _draw() -> void:
+	draw_border()
+	draw_points()
+	pass
+
+func draw_border() -> void:
+	var drawed_rect : Rect2i = get_rotated_rect()
+	var tile_size : Vector2 = tilemap.tile_set.tile_size
+	var border_points : Array[Vector2] = [
+		tilemap.map_to_local(drawed_rect.position)\\
+			- Vector2(0, tile_size.y / 2),
+		tilemap.map_to_local(drawed_rect.position\\
+			+ Vector2i(drawed_rect.position.x + drawed_rect.size.x, drawed_rect.position.y)) + Vector2(tile_size.x / 2, 0),
+		tilemap.map_to_local(drawed_rect.end)\\
+			+ Vector2(0, tile_size.y / 2),
+		tilemap.map_to_local(drawed_rect.position\\
+			+ Vector2i(drawed_rect.position.x, drawed_rect.position.y + drawed_rect.size.y)) - Vector2(tile_size.x / 2, 0),
+	]
+	border_points.append(border_points[0])
+	draw_polyline(border_points, Color.AQUAMARINE, 1)
+	pass
+
+func draw_points() -> void:
+	var drawed_rect : Rect2i = get_rotated_rect()
+	var _cells : Dictionary[Vector2i, Color] = rotate_cells_to_orientation(cells, drawed_rect, dir)
+	for cell in _cells:
+		var color : Color = _cells[cell]
+		draw_circle(tilemap.map_to_local(cell), 1, color)
+	pass
+
+func get_rotated_rect() -> Rect2i:
+	match dir:
+		Vector2i.LEFT, Vector2i.RIGHT:
+			return Rect2i(rect.position, Vector2i(rect.size.y, rect.size.x))
+		_:
+			return rect
+	pass
+
+func get_rotated_cell(cell : Vector2i) -> Vector2i:
+	var drawed_rect : Rect2i = get_rotated_rect()
+	var test_cell : Vector2i = (drawed_rect.size * dir) - cell
+	match dir:
+		Vector2i.LEFT:
+			return Vector2i(test_cell.y, test_cell.x)
+		Vector2i.DOWN:
+			return (drawed_rect.size * dir) - cell + drawed_rect.size
+		Vector2i.RIGHT:
+			return Vector2i(-test_cell.y, test_cell.x)
+		_:
+			return cell
+	pass
+
+## WARNING ИИшная хрень - разобраться, как работает и удалить, переработать
+func rotate_cells_to_orientation(
+	_cells: Dictionary[Vector2i, Color],
+	_rect: Rect2i,
+	orientation: Vector2i
+) -> Dictionary[Vector2i, Color]:
+	
+	var result: Dictionary[Vector2i, Color]
+	var w := _rect.size.x
+	var h := _rect.size.y
+	
+	for cell in cells:
+		# Переводим в локальные координаты (0..w-1, 0..h-1)
+		var local := cell - _rect.position
+		var rotated := local
+		
+		match orientation:
+			Vector2i.RIGHT:   # 90° по часовой
+				rotated = Vector2i(local.y, w - 1 - local.x)
+			Vector2i.DOWN:    # 180°
+				rotated = Vector2i(w - 1 - local.x, h - 1 - local.y)
+			Vector2i.LEFT:    # 90° против часовой
+				rotated = Vector2i(h - 1 - local.y, local.x)
+			Vector2i.UP:      # 0°
+				rotated = local
+			_:
+				push_warning(\"Неизвестная ориентация: %s\" % orientation)
+		
+		result[rotated + _rect.position] = _cells[cell]
+	
+	return result
+	pass
+"
+
+[node name="test_scene" type="Node2D" unique_id=778120956 node_paths=PackedStringArray("battle_context")]
+script = ExtResource("1_syosi")
+battle_context = NodePath("Context")
+
+[node name="Context" type="Node" parent="." unique_id=1886788445 node_paths=PackedStringArray("scene_pathes", "displayer", "scene_parameters", "vfx_player", "timers_provider", "battle_camera")]
+script = ExtResource("2_u2o58")
+scene_pathes = NodePath("../Pathes")
+displayer = NodePath("../main_map/grid_displayer")
+scene_parameters = NodePath("../Parameters")
+vfx_player = NodePath("../VFXPlayer")
+timers_provider = NodePath("../TimersProvider")
+battle_camera = NodePath("../Camera2D")
+installers_path = Array[String](["uid://l8b0aaa0ml1i", "uid://f738fhuglusu", "uid://b7ogcat3aye7x", "uid://bn2ykdswolt7f", "uid://ihcb5kulf4bs"])
+metadata/_custom_type_script = "uid://l4sx0duq733s"
+
+[node name="Pathes" type="Node" parent="." unique_id=559637497 node_paths=PackedStringArray("main_map", "characters_node")]
+script = ExtResource("3_lfubc")
+main_map = NodePath("../main_map")
+characters_node = NodePath("../characters")
+metadata/_custom_type_script = "uid://dv6qcg5b38evj"
+
+[node name="Parameters" type="Node" parent="." unique_id=475643531 node_paths=PackedStringArray("grid_displayer")]
+script = ExtResource("4_4wckk")
+battle_field_parameters = SubResource("Resource_tnimv")
+field_drawer_parameters = SubResource("Resource_imj6f")
+cells_drawer_parameters = SubResource("Resource_ex51q")
+grid_displayer = NodePath("../main_map/grid_displayer")
+metadata/_custom_type_script = "uid://cxtohpgxebqib"
+
+[node name="TimersProvider" type="Node" parent="." unique_id=1671329638]
+script = ExtResource("20_soskg")
+metadata/_custom_type_script = "uid://dia8p81ilu3sl"
+
+[node name="main_map" type="TileMapLayer" parent="." unique_id=977545984]
+tile_set = SubResource("TileSet_lxrbl")
+
+[node name="grid_displayer" type="Node2D" parent="main_map" unique_id=400164686]
+script = ExtResource("23_cdnvm")
+
+[node name="focus_zones_map" type="TileMapLayer" parent="main_map" unique_id=1587445370]
+tile_set = SubResource("TileSet_egjww")
+
+[node name="Node2D" type="Node2D" parent="main_map" unique_id=2040269879 node_paths=PackedStringArray("tilemap")]
+script = SubResource("GDScript_vamt0")
+tilemap = NodePath("..")
+rect = Rect2i(0, 0, 2, 4)
+cells = Dictionary[Vector2i, Color]({
+Vector2i(0, 0): Color(0.8352635, 0.8541608, 0.07612256, 1),
+Vector2i(1, 0): Color(0.7943987, 2.2621452e-06, 0, 1),
+Vector2i(1, 1): Color(0.7719728, 0.56640023, 0.9708467, 1),
+Vector2i(2, 0): Color(0.26849082, 0.86254984, 0.59548944, 1)
+})
+dir = Vector2i(-1, 0)
+
+[node name="characters" type="Node2D" parent="." unique_id=1717323850]
+y_sort_enabled = true
+
+[node name="VFXPlayer" type="Node2D" parent="." unique_id=1382342037]
+script = ExtResource("24_hlyfq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1409351287]
+position = Vector2(-18, 72)
+zoom = Vector2(3.47, 3.47)
+script = ExtResource("25_k4sg1")

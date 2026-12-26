@@ -15,18 +15,19 @@ func unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion:
 		current_input.ReciveRelative(event.relative)
-	match event:
-		_ when event.is_action("battle_camera_drag"):
-			if event.is_pressed():
-				start_hold()
-			else:
-				stop_hold()
-		_ when event.is_action_released("battle_cancel_action"):
+		if  hold_checker.active:
+			drag_add_relative(event.relative)
+	if event.is_action_released("battle_cancel_action"):
 			cancel()
-		_ when event.is_action_released("battle_select_cell"):
-			if !battle_field_parameters.field_has_point(focused_cell):
-				return
-			select_cell()
+	if event.is_action("battle_camera_drag"):
+		if event.is_pressed():
+			start_hold()
+		else:
+			stop_hold()
+	if event.is_action_released("battle_select_cell"):
+		if !battle_field_parameters.field_has_point(focused_cell):
+			return
+		select_cell()
 	pass
 
 func get_raw_focused_cell() -> Vector2i:

@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_qvrhe"]
 script = ExtResource("5_gp5da")
-scene_path = "uid://bpq23qr58akpv"
+scene_path = "uid://c1umth5i0d6ae"
 enemy = ExtResource("2_40ev1")
 player = ExtResource("2_40ev1")
 metadata/_custom_type_script = "uid://b3j0bgq8bm6ke"

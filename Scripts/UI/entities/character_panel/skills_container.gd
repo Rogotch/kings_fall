@@ -24,6 +24,7 @@ func SetSkills(skills_manager : SkillsManager) -> void:
 			continue
 		var skill : WarpedSkill = skills_manager.skills[skill_index]
 		button.ShowButtonNum(true)
+		# TODO Забиндить кнопки
 		# TODO Показывать актуальную кнопку, если она перебинжена
 		# TODO Не показывать у героя, показывать уникальные
 		# TODO Не зеркалить кнопки

@@ -38,8 +38,8 @@ func _init(
 	configs                 = battle_configs
 	
 	hold_checker = HoldChecker.new()
-	hold_checker.hold_time  = configs.camera_drag_hold_timer
-	hold_checker.timeout.connect(holded_activate)
+	hold_checker.SetUp(battle_configs.camera_drag_hold_timer, battle_configs.camera_drag_activation_length)
+	hold_checker.activated.connect(holded_activate)
 	pass
 
 func physics_tick(delta: float) -> void:
@@ -139,31 +139,59 @@ func holded_activate() -> void:
 	start_draging_request.emit()
 	pass
 
+func drag_add_relative(relative : Vector2) -> void:
+	if  hold_checker.active:
+		hold_checker.drag_add_relative(relative)
+	pass
+
 class HoldChecker:
-	signal timeout
-	var hold_time      : float
-	var remaining_time : float
-	var active         : bool
+	signal activated
+	var relative_summ     : Vector2
+	var activation_length : float
+	var hold_time         : float
+	var remaining_time    : float
+	var active            : bool
 	
-	func SetUp(time : float) -> void:
-		hold_time      = time
-		remaining_time = time
+	func SetUp(
+			time              : float,
+			activation_border : float,
+		) -> void:
+		hold_time         = time
+		remaining_time    = time
+		activation_length = activation_border
+		pass
+	
+	func reset() -> void:
+		relative_summ  = Vector2.ZERO
+		remaining_time = hold_time
 		pass
 	
 	func Start() -> void:
-		remaining_time = hold_time
+		reset()
 		active = true
 		pass
 	
 	func Stop() -> void:
-		remaining_time = hold_time
+		reset()
 		active = false
 		pass
 	
 	func Tick(delta : float) -> void:
-		remaining_time -= delta
-		if remaining_time <= 0:
-			timeout.emit()
+		if  remaining_time > 0:
+			remaining_time -= delta
+		if  remaining_time <= 0:
+			activation_check()
+		pass
+	
+	func drag_add_relative(relative : Vector2) -> void:
+		relative_summ += relative
+		if  relative_summ.length() > activation_length:
+			activation_check()
+		pass
+	
+	func activation_check() -> void:
+		if remaining_time <= 0 && relative_summ.length() > activation_length:
+			activated.emit()
 			Stop()
 		pass
 	pass
