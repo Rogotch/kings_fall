@@ -1,9 +1,12 @@
+## Параметры битвы, которые можно передавть в триггеры, события и прочее, чтобы определять, какой будет битва
 class_name BattleParameters 
 extends Resource
 
 @export_file("*.tscn") var scene_path : String
-@export var enemy  : SquadData
-@export var player : SquadData
+@export var enemy              : SquadData
+@export var player             : SquadData
+@export var victory_conditions : Array[BattleEndConditions]
+@export var loosing_conditions : Array[BattleEndConditions]
 
 var battle    : BattleService
 var preloader : PreloaderService

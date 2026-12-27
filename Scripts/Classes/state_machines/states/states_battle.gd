@@ -4,6 +4,10 @@ extends RefCounted
 
 var battle_controller     : SMBattle
 
+var battle_service        : BattleService:
+	set(value): return null
+	get():      return battle_controller.battle_service
+
 var battle_turns          : SMBattleTurns:
 	set(value): return null
 	get():      return battle_controller.battle_turns
@@ -73,6 +77,10 @@ class StartBattle   extends StatesBattle:
 class Battle        extends StatesBattle:
 	func Enter() -> void:
 		battle_turns.NewRound()
+		pass
+	
+	func check_conditions() -> void:
+		battle_service
 		pass
 	pass
 

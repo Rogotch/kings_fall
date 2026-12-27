@@ -8,8 +8,6 @@ var battle_params     : BattleSceneParameters
 var battle_service    : BattleService
 
 var characters_all    : Array[BaseCharacter]
-var characters_player : Array[BaseCharacter]
-var characters_enemy  : Array[BaseCharacter]
 
 static func get_dependencies() -> Array:
 	return [
@@ -55,11 +53,15 @@ func spawn_squads(squad : SquadData, is_player : bool) -> void:
 		#	spawn_position = spawn_data.spawn_position
 		var character : BaseCharacter = spawner.spawn(character_data, spawn_position, field_direction, is_player)
 		characters_all.append(character)
-		(characters_player
-		 if is_player else 
-		 characters_enemy
-			).append(character)
 		connect_character(character)
+	pass
+
+func get_characters_player() -> Array[BaseCharacter]:
+	return characters_all.filter(func(character : BaseCharacter): return character.IsAlive())
+	pass
+
+func get_characters_enemy() -> Array[BaseCharacter]:
+	return characters_all.filter(func(character : BaseCharacter): return character.IsAlive())
 	pass
 
 func connect_character(character : BaseCharacter) -> void:

@@ -13,4 +13,5 @@ signal skill_toggled(index  : int, toggled_on : bool)
 signal skill_used(skill_tag  : String)
 signal skill_used_index_hero(index : int)
 signal skill_used_index_character(index : int)
+signal skill_used_base
 signal cancel

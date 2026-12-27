@@ -87,3 +87,7 @@ func disable_character() -> void:
 func GetPosition() -> Vector2i:
 	return move_service.map_position
 	pass
+
+func IsAlive() -> bool:
+	return parameters.IsAlive()
+	pass

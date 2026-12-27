@@ -32,12 +32,9 @@ func set_up_pathfinding() -> void:
 	pathfinding.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	pathfinding.update()
 	
-	print("full_rect ", full_rect)
 	pathfinding.fill_solid_region(full_rect, true)
 	for rect in parameters.battle_field_parameters.field_rects:
-		print("fill_rect ", rect)
 		pathfinding.fill_solid_region(rect, false)
-	print("pathfinding.region ", pathfinding.region)
 	pass
 
 func GetAreaCells(start_cell : Vector2i, cost : int, min_cost : int, ignore_solid : bool) -> Array[Vector2i]:

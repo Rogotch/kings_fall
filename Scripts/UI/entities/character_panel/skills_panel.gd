@@ -37,6 +37,14 @@ func _ready() -> void:
 		skills_container.set_left_orientation(left)
 	pass # Replace with function body.
 
+func SetSkills(skills_manager : SkillsManager) -> void:
+	skills_container.SetSkills(skills_manager)
+	pass
+
+func AddSkillButton(skill_button : SkillButtonBattle, index : int) -> SkillButtonBattle:
+	return skills_container.AddSkillButton(skill_button, index)
+	pass
+
 func UpdateButton(index : int, skill : WarpedSkill) -> void:
 	skills_container.UpdateButton(index, skill)
 	pass

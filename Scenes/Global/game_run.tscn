@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://dyhtxgt2dnwbk" path="res://Scripts/Scenes/Global/game_run.gd" id="1_umnxx"]
 [ext_resource type="Resource" uid="uid://ww4iu4attwku" path="res://Resources/squads/test_squad.tres" id="2_40ev1"]
 [ext_resource type="Script" uid="uid://ckprp3md1fgpn" path="res://Scripts/Classes/configs/run_configs/run_configs_node.gd" id="2_khkeu"]
+[ext_resource type="Script" uid="uid://0p34dbty34jc" path="res://Scripts/Resources/data/battle_end_checkers/battle_end_conditiuons.gd" id="3_0xerq"]
 [ext_resource type="Resource" uid="uid://p7o63jiip6ul" path="res://Resources/configs/run_configs/UIConfig.tres" id="3_22ux5"]
-[ext_resource type="Script" uid="uid://b3j0bgq8bm6ke" path="res://Scripts/Entities/instruments/next_battle_params.gd" id="5_gp5da"]
+[ext_resource type="Script" uid="uid://b3j0bgq8bm6ke" path="res://Scripts/Resources/data/next_battle_params.gd" id="5_gp5da"]
 [ext_resource type="Resource" uid="uid://eje4ldqnta2e" path="res://Resources/configs/run_configs/BattlesConfig.tres" id="8_4hb4o"]
 
 [sub_resource type="Resource" id="Resource_qvrhe"]

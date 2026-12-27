@@ -57,7 +57,6 @@ func GetFullRect() -> Rect2i:
 	var min_position : Vector2i = field_rects[0].position
 	var max_position : Vector2i = field_rects[0].end
 	for rect in field_rects:
-		print(rect.position, rect.end)
 		if rect.position.x < min_position.x:
 			min_position.x = rect.position.x
 		if rect.position.y < min_position.y:

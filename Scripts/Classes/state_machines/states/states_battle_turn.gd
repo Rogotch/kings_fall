@@ -2,21 +2,21 @@
 class_name StatesBattleTurn
 extends RefCounted
 
-var battle_state_machine : SMBattleTurns
+var battle_state_machine  : SMBattleTurns
 
-var  input_state_machine : SMBattleInput:
+var  input_state_machine  : SMBattleInput:
 	set(value): return
 	get():      return battle_state_machine.input_sm
 
-var  initiative          : InitiativeService:
+var  initiative           : InitiativeService:
 	set(value): return
 	get():      return battle_state_machine.initiative
 
-var  events              : BattleEvents:
+var  events               : BattleEvents:
 	set(value): return
 	get():      return battle_state_machine.events
 
-var  map_displayer       : MapDisplayer:
+var  map_displayer        : MapDisplayer:
 	set(value): return
 	get():      return battle_state_machine.map_displayer
 
@@ -31,6 +31,10 @@ var  timers_provider      : TimersProvider:
 var  configs              : RunConfigsBattle:
 	set(value): return
 	get():      return battle_state_machine.battle_configs
+
+var  heroes               : AllHeroesController:
+	set(value): return
+	get():      return battle_state_machine.heroes
 
 
 func _init(
@@ -142,6 +146,7 @@ class NewRound  extends StatesBattleTurn:
 	func Enter() -> void:
 		super.Enter()
 		initiative.NewRound()
+		heroes.Cooldown()
 		events.round_changed.emit(initiative.current_num_round)
 		timers_provider.GetTimer(configs.battle_timer_new_round).timeout.connect(run_next_turn)
 		pass

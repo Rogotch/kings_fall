@@ -133,7 +133,7 @@ class SetOwnerData     extends StatesSkillsPanel:
 		pass
 	
 	func set_skills(skills : SkillsManager) -> void:
-		panel.skills_container .SetSkills(skills)
+		panel.SetSkills(skills)
 		pass
 	
 	func set_avatar_img(img : Texture2D) -> void:

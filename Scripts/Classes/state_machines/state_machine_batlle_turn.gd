@@ -8,7 +8,7 @@ var map_displayer        : MapDisplayer
 var camera_state_machine : SMBattleCamera
 var timers_provider      : TimersProvider
 var battle_configs       : RunConfigsBattle
-
+var heroes               : AllHeroesController
 
 var current_state : StatesBattleTurn
 
@@ -21,6 +21,7 @@ static func get_dependencies() -> Array:
 			SMBattleCamera,
 			TimersProvider,
 			RunConfigsBattle,
+			AllHeroesController,
 		]
 
 func _init(
@@ -31,6 +32,7 @@ func _init(
 		camera_controller  : SMBattleCamera,
 		timers             : TimersProvider,
 		configs            : RunConfigsBattle,
+		heroes_controller  : AllHeroesController,
 	) -> void:
 	input_sm             = input_listener
 	initiative           = initiative_service
@@ -39,6 +41,7 @@ func _init(
 	camera_state_machine = camera_controller
 	timers_provider      = timers
 	battle_configs       = configs
+	heroes               = heroes_controller
 	pass
 
 func change_state(new_state : StatesBattleTurn) -> void:

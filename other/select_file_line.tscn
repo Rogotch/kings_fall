@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://oe747mlgdlvf"]
+
+[ext_resource type="Script" uid="uid://7sidpb04fd2q" path="res://other/select_file_line.gd" id="1_vsmj2"]
+
+[node name="Control" type="MarginContainer" unique_id=1766768190]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vsmj2")
+
+[node name="background" type="Panel" parent="." unique_id=807632738]
+layout_mode = 2
+
+[node name="content" type="MarginContainer" parent="." unique_id=811907413]
+layout_mode = 2
+
+[node name="content_box" type="VBoxContainer" parent="content" unique_id=266402713]
+layout_mode = 2
+
+[node name="line_box" type="HBoxContainer" parent="content/content_box" unique_id=270396062]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="content/content_box/line_box" unique_id=1899483711]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter path here"
+
+[node name="Button" type="Button" parent="content/content_box/line_box" unique_id=1363960932]
+layout_mode = 2
+text = "open"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="content/content_box" unique_id=1751219121]
+custom_minimum_size = Vector2(0, 90.545)
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="ItemList" type="ItemList" parent="content/content_box/ScrollContainer" unique_id=1210565522]
+layout_mode = 2
+size_flags_horizontal = 3
+auto_height = true
+item_count = 3
+same_column_width = true
+item_0/text = "var script_editor := EditorInterface.get_script_editor()"
+item_1/text = "SDAS"
+item_2/text = "AASD"

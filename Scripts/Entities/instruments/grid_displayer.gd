@@ -261,6 +261,5 @@ func draw_arrow(on_position : Vector2, direction : Vector2i, color : Color) -> v
 	
 	draw_line(on_position, tip, color, width)
 	var points : PackedVector2Array = PackedVector2Array([top_wing, tip, bottom_wing])
-	#print(points)
 	draw_polyline(points, color, width)
 	pass

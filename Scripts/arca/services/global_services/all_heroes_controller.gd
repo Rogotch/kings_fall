@@ -32,3 +32,8 @@ func CreateHeroes() -> void:
 	hero_player = create_hero(battle_service.squad_player)
 	hero_enemy  = create_hero(battle_service.squad_enemy)
 	pass
+
+func Cooldown() -> void:
+	hero_player.skills_manager.Cooldown()
+	hero_enemy.skills_manager.Cooldown()
+	pass

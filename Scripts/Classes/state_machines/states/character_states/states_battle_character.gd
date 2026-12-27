@@ -91,7 +91,10 @@ class Attack                 extends StatesBaseCharacter:
 	func attack_hitted() -> void:
 		skill.Activate(target)
 		events.skill_used.emit(skill.skill.tag)
-		events.skill_used_index_character.emit(character.skills_manager.skills.find(skill))
+		if character.skills_manager.base_skill == skill:
+			events.skill_used_base.emit()
+		else:
+			events.skill_used_index_character.emit(character.skills_manager.skills.find(skill))
 		pass
 	
 	func anim_ended(state : BaseCharacterVisual.ANIMATION_STATE) -> void:
