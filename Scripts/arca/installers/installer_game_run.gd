@@ -13,6 +13,7 @@ func install(container: ArcaContainer, ctx) -> void:
 	var run_context : ContextGameRun = ctx as ContextGameRun
 	
 	container.bind(SERVICE_BATTLE)    .as_single()
+	#container.bind(SERVICE_BATTLE)    .as_single(func(c : ArcaContainer): return SERVICE_BATTLE.new(c))
 	container.bind(BATTLE_EVENTS)     .as_single()
 	container.bind(DATA_BRIDGE_BATTLE).as_single()
 	container.bind(RUN_CONFIGS_UI)    .from_instance(run_context.run_configs.ConfigUI)

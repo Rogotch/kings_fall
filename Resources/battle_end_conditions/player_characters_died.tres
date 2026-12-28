@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BEC_AllCharacterDied" format=3 uid="uid://bv041npegofd5"]
+
+[ext_resource type="Script" uid="uid://cya3e4jkms46r" path="res://Scripts/Resources/data/battle_end_checkers/bec_all_characters_died.gd" id="1_cgllv"]
+
+[resource]
+resource_name = "Player's characters died"
+script = ExtResource("1_cgllv")
+player = true
+metadata/_custom_type_script = "uid://cya3e4jkms46r"

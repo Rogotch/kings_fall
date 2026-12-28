@@ -38,7 +38,7 @@ var  timers_provider      : TimersProvider:
 
 var  configs              : RunConfigsBattle:
 	set(value): return
-	get():      return battle_controller.battle_configs
+	get():      return battle_controller.global_battle_configs
 
 func _init(
 		battle_sm : SMBattle
@@ -47,14 +47,24 @@ func _init(
 	pass
 
 func Enter() -> void:
+	connect_signals()
 	pass
 
 func Exit() -> void:
+	disconnect_signals()
+	pass
+
+func connect_signals() -> void:
+	pass
+
+func disconnect_signals() -> void:
 	pass
 
 # TODO Start Battle
 class StartBattle   extends StatesBattle:
 	func Enter() -> void:
+		super.Enter()
+		battle_service.InjectAllConditions()
 		camera_state_machine.BattleStart()
 		battle_turns.input_sm.LockInput()
 		controller_characters.SpawnSquadsByParams()
@@ -69,6 +79,7 @@ class StartBattle   extends StatesBattle:
 		pass
 	
 	func Exit() -> void:
+		super.Exit()
 		events.battle_started.emit()
 		pass
 	pass
@@ -76,24 +87,43 @@ class StartBattle   extends StatesBattle:
 # TODO Battle
 class Battle        extends StatesBattle:
 	func Enter() -> void:
+		super.Enter()
 		battle_turns.NewRound()
 		pass
 	
+	func connect_signals() -> void:
+		controller_characters.character_died.connect(check_conditions)
+		pass
+
+	func disconnect_signals() -> void:
+		controller_characters.character_died.disconnect(check_conditions)
+		pass
+
 	func check_conditions() -> void:
-		battle_service
+		var victory : bool = battle_service.CheckVictory()
+		var loosing : bool = battle_service.CheckLoosing()
+		print("check victory and ")
+		if victory:
+			battle_controller.Victory()
+		if loosing:
+			battle_controller.Defeat()
 		pass
 	pass
 
 # TODO Victory
 class Victory       extends StatesBattle:
 	func Enter() -> void:
+		super.Enter()
 		events.battle_winned.emit()
+		print("Victory")
 		pass
 	pass
 
 # TODO Lose
-class Lose          extends StatesBattle:
+class Defeat        extends StatesBattle:
 	func Enter() -> void:
+		super.Enter()
 		events.battle_losed.emit()
+		print("Defeat")
 		pass
 	pass

@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="RunConfigsBattle" format=3 uid="uid://eje4ldqnta2e"]
 
+[ext_resource type="Script" uid="uid://0p34dbty34jc" path="res://Scripts/Resources/data/battle_end_checkers/battle_end_conditiuons.gd" id="1_4u3ic"]
 [ext_resource type="Script" uid="uid://dr6woaijs3488" path="res://Scripts/Classes/configs/run_configs/run_configs_battle.gd" id="1_ls4xa"]
+[ext_resource type="Resource" uid="uid://bv041npegofd5" path="res://Resources/battle_end_conditions/player_characters_died.tres" id="2_c8f1i"]
+[ext_resource type="Resource" uid="uid://ccqqmr537tdvb" path="res://Resources/battle_end_conditions/enemy_characters_died.tres" id="3_k7u2e"]
 
 [resource]
 script = ExtResource("1_ls4xa")
@@ -8,4 +11,10 @@ camera_lerp_weight_start_battle = 0.03
 camera_lerp_weight_on_character = 0.04
 camera_lerp_weight_aim_ability = 0.06
 camera_start_battle_offset = Vector2(0, 20)
+conditions_battle_victory = Dictionary[int, ExtResource("1_4u3ic")]({
+0: ExtResource("3_k7u2e")
+})
+conditions_battle_defeat = Dictionary[int, ExtResource("1_4u3ic")]({
+1: ExtResource("2_c8f1i")
+})
 metadata/_custom_type_script = "uid://dr6woaijs3488"

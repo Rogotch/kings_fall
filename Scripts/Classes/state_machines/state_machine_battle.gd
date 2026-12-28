@@ -68,6 +68,6 @@ func Victory()     -> void:
 	change_state(StatesBattle.Victory.new(self))
 	pass
 
-func Lose()        -> void:
-	change_state(StatesBattle.Lose.new(self))
+func Defeat()        -> void:
+	change_state(StatesBattle.Defeat.new(self))
 	pass

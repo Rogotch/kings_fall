@@ -18,6 +18,9 @@ var move_service   : BattleCharacterMoveService   :
 var events         : BattleEvents   : 
 	set(value): return
 	get       : return null if state_machine == null else state_machine.events
+var all_characters : AllCharactersController   : 
+	set(value): return
+	get       : return null if character     == null else state_machine.all_characters
 var skills_manager : SkillsManager   : 
 	set(value): return
 	get       : return null if character     == null else character.skills_manager
@@ -193,6 +196,7 @@ class Death  extends StatesBaseCharacter:
 		super.Enter()
 		move_service.Died()
 		visual.SetState(BaseCharacterVisual.ANIMATION_STATE.DEATH)
+		all_characters.CharacterDied(character)
 		pass
 	
 	func Exit()   -> void :

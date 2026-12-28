@@ -19,12 +19,12 @@ var face_direction : Vector2i
 
 static func get_inject_dependencies() -> Array:
 	return [
-		FactoryBattleMovement,
-		FactoryVisual,
-		FactoryBattleControllers,
-		FactoryCharacterParameters,
-		FactorySkillsManagers,
-		InputListener,
+			FactoryBattleMovement,
+			FactoryVisual,
+			FactoryBattleControllers,
+			FactoryCharacterParameters,
+			FactorySkillsManagers,
+			InputListener,
 		]
 	pass
 

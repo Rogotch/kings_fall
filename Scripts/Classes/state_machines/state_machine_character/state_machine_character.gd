@@ -7,25 +7,29 @@ var MoveSystem          : BattleMoveSystem
 var displayer           : MapDisplayer
 var character_owner     : BaseCharacter
 var events              : BattleEvents
+var all_characters      : AllCharactersController
 
 var current_state       : StatesBaseCharacter
 
 static func get_inject_dependencies() -> Array:
 	return [
-		BattleMoveSystem,
-		MapDisplayer,
-		BattleEvents,
+			BattleMoveSystem,
+			MapDisplayer,
+			BattleEvents,
+			AllCharactersController,
 		]
 
 func inject_dependencies(
 		move_system     : BattleMoveSystem,
 		map_displayer   : MapDisplayer,
 		battle_events   : BattleEvents,
+		characters_all  : AllCharactersController,
 		characters_body : BaseCharacter,
 	) -> void:
 	MoveSystem      = move_system
 	displayer       = map_displayer
 	events          = battle_events
+	all_characters  = characters_all
 	character_owner = characters_body
 	character_owner.controller.state_machine = self
 	pass

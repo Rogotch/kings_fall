@@ -17,3 +17,46 @@ extends Resource
 @export var battle_timer_start_battle            : float = 1
 @export var battle_timer_new_round               : float = 1
 @export var battle_timer_enemy_turn_delay        : float = 1
+#@export_group("Battle End Conditions", "condi")
+@export var conditions_battle_victory            : Dictionary[BattleEndConditions.CONDITIONS_TYPES, BattleEndConditions]
+@export var conditions_battle_defeat             : Dictionary[BattleEndConditions.CONDITIONS_TYPES, BattleEndConditions]
+
+#func GetConditionsBattleVictoryKeys(
+#	) -> Array[BattleEndConditions.CONDITIONS_TYPES]:
+#	return get_conditions_keys(conditions_battle_victory)
+#	pass
+#
+#func GetConditionsBattleLoosingKeys(
+#	) -> Array[BattleEndConditions.CONDITIONS_TYPES]:
+#	return get_conditions_keys(conditions_battle_defeat)
+#	pass
+
+func GetConditionsBattleVictory(
+		exeptions : Array[BattleEndConditions.CONDITIONS_TYPES] = [],
+	) -> Array[BattleEndConditions]:
+	return get_conditions_arr(conditions_battle_victory, exeptions)
+	pass
+
+func GetConditionsBattleDefeat(
+		exeptions : Array[BattleEndConditions.CONDITIONS_TYPES] = [],
+	) -> Array[BattleEndConditions]:
+	return get_conditions_arr(conditions_battle_defeat, exeptions)
+	pass
+
+func get_conditions_arr(
+		dictionary : Dictionary[BattleEndConditions.CONDITIONS_TYPES, BattleEndConditions],
+		exeptions : Array[BattleEndConditions.CONDITIONS_TYPES] = [],
+	) -> Array[BattleEndConditions]:
+	var final_arr : Array[BattleEndConditions]
+	for key in dictionary:
+		if exeptions.has(key):
+			continue
+		final_arr.append(dictionary[key])
+	return final_arr
+	pass
+
+func get_conditions_keys(
+		dictionary : Dictionary[BattleEndConditions.CONDITIONS_TYPES, BattleEndConditions],
+	) -> Array[BattleEndConditions.CONDITIONS_TYPES]:
+	return Array(dictionary.keys(), TYPE_INT, "", null)
+	pass

@@ -31,6 +31,10 @@ func SpawnSquadsByParams() -> void:
 	spawn_squads(battle_service.squad_enemy, false)
 	pass
 
+func CharacterDied(character : BaseCharacter) -> void:
+	character_died.emit()
+	pass
+
 func spawn_squads(squad : SquadData, is_player : bool) -> void:
 	var used_cells : Array[Vector2i]
 	for spawn_data in squad.squad_members:
