@@ -2,8 +2,8 @@
 class_name BattleRoundLabel
 extends MarginContainer
 
-const BATTLE_START_KEY           : String = "СХВАТКА!"
-const ROUND_TEXT_KEY             : String = "РАУНД "
+const BATTLE_START_KEY           : String = "EN GARDE!"
+const ROUND_TEXT_KEY             : String = "ROUND "
 const ROUND_NUM_TEXT_KEY         : String = "%-2s"
 const ROUND_NUM_TEXT_SPECIAL_KEY : String = "[color=%s]%-2s[/color]"
 #const ROUND_TEXT_KEY         : String = "ROUND %-2s"

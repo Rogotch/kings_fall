@@ -4,7 +4,7 @@ extends ArcaInstaller
 const SERVICE_BATTLE_INITIATIVE     := preload("uid://bb5ndvirp27sv")
 const SERVICE_MOVE                  := preload("uid://dmuqidyrvwv7q")
 const ALL_CHARACTERS_CONTROLLER     := preload("uid://cjhlw8ty5mp2b")
-const DATA_PROVIDER_BATTLE          := preload("uid://d2i88u7xr5fgd")
+#const DATA_PROVIDER_BATTLE          := preload("uid://d2i88u7xr5fgd")
 
 # Input
 const INPUT_LISTENER                := preload("uid://lgrvmfd3n7p8")

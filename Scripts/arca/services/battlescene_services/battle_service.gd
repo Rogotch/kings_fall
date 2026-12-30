@@ -8,6 +8,8 @@ var victory_conditions_base : Array[BattleEndConditions]
 var defeat_conditions       : Array[BattleEndConditions]
 var defeat_conditions_base  : Array[BattleEndConditions]
 
+var container : ArcaContainer
+
 static func get_dependencies() -> Array:
 	return 	[
 			]
@@ -16,6 +18,16 @@ func _init(
 	) -> void:
 	pass
 	
+static func get_inject_dependencies() -> Array:
+	return [
+		]
+
+func inject_dependencies(
+		_container : ArcaContainer,
+	) -> void:
+	container = _container
+	pass
+
 func CheckVictory() -> bool:
 	return check_conditions(victory_conditions, victory_conditions_base)
 	pass
@@ -61,8 +73,8 @@ func InjectAllConditions() -> void:
 	pass
 
 func inject_conditions(conditions : Array[BattleEndConditions]) -> void:
-	#for condition in conditions:
-	#	container.inject(condition)
+	for condition in conditions:
+		container.inject(condition)
 	pass
 
 func SetEnemySquad(squad : SquadData) -> void:

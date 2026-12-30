@@ -91,3 +91,7 @@ func GetPosition() -> Vector2i:
 func IsAlive() -> bool:
 	return parameters.IsAlive()
 	pass
+
+func IsPlayer() -> bool:
+	return controller.is_player
+	pass

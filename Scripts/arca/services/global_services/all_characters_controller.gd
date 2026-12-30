@@ -60,12 +60,22 @@ func spawn_squads(squad : SquadData, is_player : bool) -> void:
 		connect_character(character)
 	pass
 
-func get_characters_player() -> Array[BaseCharacter]:
-	return characters_all.filter(func(character : BaseCharacter): return character.IsAlive())
+func GetAliveCharactersPlayer() -> Array[BaseCharacter]:
+	var characters : Array[BaseCharacter] = get_characters_team(characters_all, true)
+	return get_characters_alive(characters, true)
 	pass
 
-func get_characters_enemy() -> Array[BaseCharacter]:
-	return characters_all.filter(func(character : BaseCharacter): return character.IsAlive())
+func GetAliveCharactersEnemy() -> Array[BaseCharacter]:
+	var characters : Array[BaseCharacter] = get_characters_team(characters_all, false)
+	return get_characters_alive(characters, true)
+	pass
+
+func get_characters_team(characters : Array[BaseCharacter], player_team : bool) -> Array[BaseCharacter]:
+	return characters.filter(func(character : BaseCharacter): return character.IsPlayer() == player_team)
+	pass
+
+func get_characters_alive(characters : Array[BaseCharacter], alive_flag : bool) -> Array[BaseCharacter]:
+	return characters.filter(func(character : BaseCharacter): return character.IsAlive() == alive_flag)
 	pass
 
 func connect_character(character : BaseCharacter) -> void:

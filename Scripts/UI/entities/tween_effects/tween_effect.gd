@@ -25,3 +25,6 @@ func stop_tween() -> void:
 		main_tween.stop()
 		main_tween.kill()
 	pass
+
+func nodes_updated(nodes : Dictionary[String, Node]) -> void:
+	pass

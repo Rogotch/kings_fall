@@ -16,13 +16,10 @@ func inject_dependencies(
 	pass
 
 func Check() -> bool:
-	var target_characters : Array[BaseCharacter] =\
-		characters.get_characters_player()\
+	var alive_characters : Array[BaseCharacter] =\
+		characters.GetAliveCharactersPlayer()\
 		if player else\
-		characters.get_characters_enemy()
+		characters.GetAliveCharactersEnemy()
 	
-	var alive_characters  : Array[BaseCharacter] = target_characters.filter(
-		func(character : BaseCharacter): return character.IsAlive())
-	
-	return alive_characters.size() > 0
+	return alive_characters.size() == 0
 	pass

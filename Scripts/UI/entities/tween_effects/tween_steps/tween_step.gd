@@ -6,8 +6,9 @@ extends Resource
 @abstract
 func modify_tween(tween : Tween) -> Tween
 
-var owner : Object
+var nodes : Dictionary[String, Node]
 
-func set_owner(new_owner : Object) -> void:
-	owner = new_owner
+func set_nodes(new_nodes : Dictionary[String, Node]) -> void:
+	nodes = new_nodes
+	notify_property_list_changed()
 	pass

@@ -101,8 +101,7 @@ class Battle        extends StatesBattle:
 
 	func check_conditions() -> void:
 		var victory : bool = battle_service.CheckVictory()
-		var loosing : bool = battle_service.CheckLoosing()
-		print("check victory and ")
+		var loosing : bool = battle_service.CheckDefeat()
 		if victory:
 			battle_controller.Victory()
 		if loosing:
@@ -114,8 +113,8 @@ class Battle        extends StatesBattle:
 class Victory       extends StatesBattle:
 	func Enter() -> void:
 		super.Enter()
+		battle_turns.input_sm.LockInput()
 		events.battle_winned.emit()
-		print("Victory")
 		pass
 	pass
 
@@ -123,7 +122,7 @@ class Victory       extends StatesBattle:
 class Defeat        extends StatesBattle:
 	func Enter() -> void:
 		super.Enter()
+		battle_turns.input_sm.LockInput()
 		events.battle_losed.emit()
-		print("Defeat")
 		pass
 	pass

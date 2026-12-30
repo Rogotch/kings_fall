@@ -27,7 +27,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Enter path here"
 
-[node name="Button" type="Button" parent="content/content_box/line_box" unique_id=1363960932]
+[node name="add_button" type="Button" parent="content/content_box/line_box" unique_id=1363960932]
 layout_mode = 2
 text = "open"
 
@@ -45,3 +45,6 @@ same_column_width = true
 item_0/text = "var script_editor := EditorInterface.get_script_editor()"
 item_1/text = "SDAS"
 item_2/text = "AASD"
+
+[connection signal="text_changed" from="content/content_box/line_box/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="content/content_box/line_box/add_button" to="." method="_on_add_button_pressed"]
