@@ -18,6 +18,11 @@
 [ext_resource type="Script" uid="uid://donhigb155mw8" path="res://Scripts/Classes/drawers/single_cell_drawers/cells_shape/isometric_cell.gd" id="14_6kxrr"]
 [ext_resource type="Script" uid="uid://bavhq7vw1yinw" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_draw_method/cell_border_draw.gd" id="15_1dccv"]
 [ext_resource type="Script" uid="uid://cqxwgmie8rqv3" path="res://Scripts/Classes/drawers/single_cell_drawers/cell_drawer_procedural.gd" id="16_6vyds"]
+[ext_resource type="Script" uid="uid://oqx8awohmtqs" path="res://Scripts/UI/entities/tween_effects/tweener_node.gd" id="19_b0uen"]
+[ext_resource type="Script" uid="uid://c01aoljn7kcgs" path="res://Scripts/UI/entities/tween_effects/tween_effect_resource.gd" id="20_i30ph"]
+[ext_resource type="Script" uid="uid://ckno3gnfp8tux" path="res://Scripts/UI/entities/tween_effects/tween_steps/tween_step.gd" id="21_0fhf0"]
+[ext_resource type="Script" uid="uid://bh0rv423vhesl" path="res://Scripts/UI/entities/tween_effects/tween_modificators/property/tween_property_modificator.gd" id="22_ejxvy"]
+[ext_resource type="Script" uid="uid://bq561yncba6w4" path="res://Scripts/UI/entities/tween_effects/tween_steps/ts_property.gd" id="23_kps5m"]
 
 [sub_resource type="Resource" id="Resource_vv6gt"]
 resource_name = "Enemy spawn"
@@ -107,9 +112,37 @@ cells_variants = Dictionary[int, ExtResource("4_iao7i")]({
 })
 metadata/_custom_type_script = "uid://u32mo4h08uhp"
 
+[sub_resource type="Resource" id="Resource_ejxvy"]
+script = ExtResource("23_kps5m")
+final_value = null
+target_node = "gfgf"
+modifying_property = "position:x"
+final_value = null
+nodes_keys = Array[String](["gfgf", "wrew"])
+metadata/_custom_type_script = "uid://bq561yncba6w4"
+
+[sub_resource type="Resource" id="Resource_5elqh"]
+script = ExtResource("20_i30ph")
+nodes_keys = Array[String](["gfgf", "wrew"])
+steps = Array[ExtResource("21_0fhf0")]([SubResource("Resource_ejxvy")])
+metadata/_custom_type_script = "uid://c01aoljn7kcgs"
+
 [node name="battle_scene" unique_id=778120956 instance=ExtResource("1_cfg3a")]
 
 [node name="Parameters" parent="." index="2" unique_id=475643531]
 battle_field_parameters = SubResource("Resource_iao7i")
 field_drawer_parameters = SubResource("Resource_36cux")
 cells_drawer_parameters = SubResource("Resource_v2uy1")
+
+[node name="TweenerNode" type="Node" parent="." index="8" unique_id=2061332214]
+script = ExtResource("19_b0uen")
+tweened_nodes = Dictionary[String, NodePath]({})
+metadata/_custom_type_script = "uid://oqx8awohmtqs"
+
+[node name="TweenerNode2" type="Node" parent="." index="9" unique_id=535918274]
+script = ExtResource("19_b0uen")
+tweener = SubResource("Resource_5elqh")
+tweened_nodes = Dictionary[String, NodePath]({
+"gfgf": NodePath("../characters")
+})
+metadata/_custom_type_script = "uid://oqx8awohmtqs"

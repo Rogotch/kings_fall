@@ -3,6 +3,10 @@ extends RefCounted
 
 static func get_enum_line_from_keys_arr(keys_arr : Array) -> String:
 	var keys : Array[String] = Array(keys_arr, TYPE_STRING, "", null)
+	return get_enum_line_from_strings_arr(keys)
+	pass
+
+static func get_enum_line_from_strings_arr(keys : Array[String]) -> String:
 	var final_line : String = ""
 	for key in keys:
 		if !final_line.is_empty():
